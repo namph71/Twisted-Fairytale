@@ -115,7 +115,7 @@ public class SaveManager : MonoBehaviour
         Debug.Log($"[Save] Đã lưu:\n{json}");
     }
 
-    private UserData ReadFromPrefs()
+    public UserData ReadFromPrefs()
     {
         if (!HasSave()) return null;
 
@@ -146,7 +146,7 @@ public class SaveManager : MonoBehaviour
         if (Data.StarsCollected == null) Data.StarsCollected = new List<Star>();
         if (Data.WeaponLevels == null) Data.WeaponLevels = new List<WeaponLevel>();
         if (Data.DroppedStars == null) Data.DroppedStars = new List<Star>();
-
+        if (Data.FreedGuardians == null) Data.FreedGuardians = new List<string>();
         foreach (StatType type in Enum.GetValues(typeof(StatType)))
         {
             if (Data.StarsCollected.Find(s => s.Type == type) == null)

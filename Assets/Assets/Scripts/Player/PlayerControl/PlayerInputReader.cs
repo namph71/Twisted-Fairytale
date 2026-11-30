@@ -49,15 +49,15 @@ public class PlayerInputReader : MonoBehaviour
         Move = Vector2.ClampMagnitude(new Vector2(raw.x + raw.y, raw.y - raw.x) * 0.70710678f, 1f);
         if (kb.cKey.wasPressedThisFrame)
         {
-            if (PlayerController.Instance.currentStateName == "PlayerRunState")
+            if (PlayerController.Instance.currentStateName == "PlayerRunState" || PlayerController.Instance.currentStateName == "PlayerDashState")
             {
                 if (!PlayerController.Instance.PlayerStamina.IsTired(10)) dashTime = Time.time;
-                SoundManager.Instance.PlaySFX("dash");
+                SoundManager.Instance.PlaySFX(SoundManager.Instance.Dash_Sound);
             }
             else
             {
                 if (!PlayerController.Instance.PlayerStamina.IsTired(10)) dodgeTime = Time.time;
-                SoundManager.Instance.PlaySFX("dodge");
+                SoundManager.Instance.PlaySFX(SoundManager.Instance.Dodge_Sound);
             }
             playerWeapon.PerformAttack?.Invoke(PlayerController.Instance.dashDuration, AttackType.Dash);
         }

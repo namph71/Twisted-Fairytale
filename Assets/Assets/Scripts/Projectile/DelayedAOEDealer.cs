@@ -9,6 +9,7 @@ public class DelayedAOEDealer : HitDealer
     [SerializeField] private float delay = 1f;
     [Tooltip("Sau khi nổ, ai bước vào vùng trong khoảng này vẫn trúng. 0 = chỉ nổ 1 lần rồi biến mất")]
     [SerializeField] private float activeDuration = 0f;
+    [SerializeField] private AudioClip DetonateSound;
     // Vùng nổ = tất cả collider trên object này và object con (vd: từng lưỡi của FeatherFang)
     private Collider2D[] areas;
     private float timer;
@@ -53,6 +54,7 @@ public class DelayedAOEDealer : HitDealer
             // Đứng ở chỗ 2 lưỡi chồng nhau vẫn chỉ trúng 1 lần: TryHit đã nhớ ai trúng rồi
             foreach (var col in overlaps) TryHit(col);
         }
+        SoundManager.Instance.PlaySFX(DetonateSound);
         Destroy(gameObject, activeDuration); // 0 = huỷ cuối frame này
     }
     protected override void OnTriggerEnter2D(Collider2D col)

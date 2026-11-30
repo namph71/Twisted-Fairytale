@@ -12,8 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a303c043fb0ee84490d150de77815eb, type: 3}
   m_Name: Sword
   m_EditorClassIdentifier: 
+  Type: 0
   NormalAttack: {fileID: 11400000, guid: 11e910d607e1fe74aafb87419bcdcd7a, type: 2}
   HeavyAttack: {fileID: 11400000, guid: 4eca86ed2f1345d47823bb830c066a2d, type: 2}
   Ultimate: {fileID: 11400000, guid: c8196e0053651bb448ed79fc87790d49, type: 2}
   UltimateCooldown: 5
   UltimateAOELifespan: 4
+  MaxLevel: 0
+  NormalAttackSound: {fileID: 8300000, guid: c8f219bb66f4f89408b163cd00c59706, type: 3}
+  HeavyTransformSound: {fileID: 8300000, guid: 9fb2085538d1bfe41abcb2b5c317517f, type: 3}
+  HeavyAttackSound: {fileID: 8300000, guid: 97a93348ae9ec424a9b78f55944f74b0, type: 3}
+  UltimateSound: {fileID: 8300000, guid: 4ef7f9a06ad08d041b28ac8d6d9e9238, type: 3}

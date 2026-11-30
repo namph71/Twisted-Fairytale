@@ -1,0 +1,432 @@
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using DG.Tweening;
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public enum StoryPhase { Distorted = 0, TrueStory = 1, Finished = 2 }
+
+[Serializable]
+public class Puzzle
+{
+    [Tooltip("Asset PuzzleData của puzzle này. Save đối chiếu qua tên asset nên không lo gõ sai chuỗi")]
+    public PuzzleData Data;
+    [Tooltip("Object chứa toàn bộ puzzle: vùng PuzzleShow, vật thể cần nhặt/chặt, Blockers")]
+    public GameObject PuzzleGroup;
+    public string Id => Data != null ? Data.name : "";
+}
+
+/// <summary>
+/// Điều phối câu chuyện: giai đoạn hiện tại, đổi map, cutscene khi hạ boss, puzzle đã hoàn thành,
+/// Guardian đã giải thoát. Đọc từ save lúc vào game để dựng lại đúng thế giới.
+/// </summary>
+// Sau SaveManager (-150), trước PlayerController (-75): thế giới phải dựng xong trước khi player được đặt vào
+[DefaultExecutionOrder(-120)]
+public class StoryManager : MonoBehaviour
+{
+    public static StoryManager Instance { get; private set; }
+
+    [Header("Map")]
+    [SerializeField] private GameObject FalseMap;
+    [SerializeField] private GameObject TrueMap;
+    [Tooltip("Điểm hồi sinh ở cuối map, dùng từ khi bước vào góc nhìn thật")]
+    [SerializeField] private Transform TrueStorySpawnPoint;
+    [Tooltip("Chờ bao lâu sau khi hạ boss mới bắt đầu cutscene")]
+    [SerializeField] private float DelayBeforeCutscene = 5f;
+
+    [Header("Puzzle (đăng ký toàn bộ puzzle trong scene)")]
+    [SerializeField] private List<Puzzle> Puzzles = new List<Puzzle>();
+
+    [Header("Cutscene khi hạ boss (art sẽ thay giao diện sau)")]
+    [Tooltip("CanvasGroup của 1 Image đen phủ kín màn hình, alpha ban đầu = 0")]
+    [SerializeField] private CanvasGroup BlackScreen;
+    [SerializeField] private TextMeshProUGUI DialogueText;
+    [TextArea][SerializeField] private string[] DialogueLines;
+    [SerializeField] private float FadeDuration = 1f;
+    [SerializeField] private float LineDuration = 2.5f;
+
+    [Header("Enemy ở góc nhìn thật (không hồi sinh, phải giải thoát hết)")]
+    [Tooltip("Guardian: hiện tiến độ trên banner. Save lưu theo đường dẫn Hierarchy, đừng đổi tên/di chuyển sau khi có save")]
+    [SerializeField] private BaseEnemy[] Guardians;
+    [Tooltip("Quái thường: cũng phải giải thoát nhưng tính ngầm, không hiện banner mỗi con")]
+    [SerializeField] private BaseEnemy[] OtherEnemies;
+    [Tooltip("{freed} và {total}: số Guardian đã giải thoát / tổng")]
+    [SerializeField] private string FreeProgressMessage = "Free the Guardians ({freed}/{total})";
+    [Tooltip("Hiện khi đã xong hết Guardian mà vẫn còn quái thường. {left}: số quái còn lại")]
+    [SerializeField] private string RemainingMessage = "The corruption lingers... ({left} creatures remain)";
+
+    // ===== Dựng thế giới theo giai đoạn =====
+
+    [Header("Boss cuối")]
+    [Tooltip("Để TẮT sẵn trong scene. StoryManager bật ở Distorted và Finished, giữ tắt ở TrueStory")]
+    [SerializeField] private BaseEnemy FinalBoss;
+
+    [Header("Kết thúc (giải thoát hết quái)")]
+    [Tooltip("Chờ bao lâu sau khi hạ con cuối mới phủ màn đen")]
+    [SerializeField] private float DelayBeforeEnding = 3f;
+    [Tooltip("Lời thoại hiện trên màn đen trước khi tải lại game (để trống nếu chưa có)")]
+    [TextArea][SerializeField] private string[] EndingLines;
+
+    public StoryPhase Phase { get; private set; }
+    public bool IsPlayingCutscene { get; private set; }
+    public event Action<StoryPhase> PhaseChanged;
+    /// <summary>Guardian cuối cùng vừa được giải thoát (dùng cho hội thoại ending ở bước sau).</summary>
+    public event Action AllGuardiansFreed;
+
+    public int GuardianCount => Guardians != null ? Guardians.Length : 0;
+    public int FreedGuardianCount => CountFreed(Guardians);
+    public int TotalEnemyCount => GuardianCount + (OtherEnemies != null ? OtherEnemies.Length : 0);
+    public int FreedEnemyCount => FreedGuardianCount + CountFreed(OtherEnemies);
+
+    private static UserData Data => SaveManager.Instance != null ? SaveManager.Instance.Data : null;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+
+        Phase = Data != null ? (StoryPhase)Data.StoryPhase : StoryPhase.Distorted;
+        WarnDuplicateNames();
+        ApplyWorld();
+        ApplyPuzzles();
+
+        if (BlackScreen != null) { BlackScreen.alpha = 0f; BlackScreen.blocksRaycasts = false; }
+        if (DialogueText != null) DialogueText.text = "";
+    }
+
+    private void Start()
+    {
+        // Góc nhìn thật: dựng lại các enemy chưa được giải thoát
+        if (Phase == StoryPhase.TrueStory)
+        {
+            SpawnGuardians();
+            AnnounceProgress();
+        }
+        // Đã xong game: mọi enemy trong danh sách đều có mặt và hồi sinh bình thường
+        else if (Phase == StoryPhase.Finished)
+        {
+            SpawnAllEnemies();
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+    }
+
+    private void ApplyWorld()
+    {
+        bool truth = Phase >= StoryPhase.TrueStory;
+        if (FalseMap != null) FalseMap.SetActive(!truth);
+        if (TrueMap != null) TrueMap.SetActive(truth);
+
+        // Góc nhìn thật: boss đã thành companion, không xuất hiện
+        if (FinalBoss != null) FinalBoss.gameObject.SetActive(Phase != StoryPhase.TrueStory);
+    }
+
+    public bool AllowSpawn(BaseEnemy enemy)
+    {
+        if (Phase != StoryPhase.TrueStory) return true;
+        if (enemy == FinalBoss) return false;
+        return !IsFreed(enemy);
+    }
+
+    /// <summary>
+    /// PlayerController.GetRespawnPosition hỏi hàm này trước.
+    /// Chỉ ở góc nhìn thật: luôn hồi sinh ở cuối map. Finished: về vị trí ban đầu như bình thường.
+    /// </summary>
+    public bool TryGetSpawnOverride(out Vector2 position)
+    {
+        if (Phase == StoryPhase.TrueStory && TrueStorySpawnPoint != null)
+        {
+            position = TrueStorySpawnPoint.position;
+            return true;
+        }
+        position = default;
+        return false;
+    }
+
+    // ===== Puzzle =====
+
+    public bool IsPuzzleCompleted(PuzzleData puzzle) =>
+        puzzle != null && Data != null && Data.CompletedPuzzles.Contains(puzzle.name);
+
+    /// <summary>PuzzleObserver gọi khi hoàn thành: ghi vào save ngay.</summary>
+    public void CompletePuzzle(PuzzleData puzzle)
+    {
+        if (puzzle == null || Data == null || Data.CompletedPuzzles.Contains(puzzle.name)) return;
+        Data.CompletedPuzzles.Add(puzzle.name);
+        SaveManager.Instance.WriteToPrefs();
+    }
+
+    // Puzzle đã xong: tắt cả nhóm. Góc nhìn thật: không còn puzzle nào
+    private void ApplyPuzzles()
+    {
+        bool truth = Phase >= StoryPhase.TrueStory;
+        foreach (Puzzle p in Puzzles)
+        {
+            if (p.PuzzleGroup == null) continue;
+            if (truth || IsPuzzleCompleted(p.Data)) p.PuzzleGroup.SetActive(false);
+        }
+    }
+
+    // ===== Enemy ở góc nhìn thật =====
+
+    public bool IsFreed(BaseEnemy enemy) =>
+        enemy != null && Data != null && Data.FreedGuardians.Contains(EnemyId(enemy));
+
+    /// <summary>
+    /// ID lưu vào save: đường dẫn đầy đủ trong Hierarchy, vd "SmallEnemies (1)/SmallEnemy (5)".
+    /// Không dùng tên object vì các nhóm quái có con trùng tên.
+    /// </summary>
+    public static string EnemyId(BaseEnemy enemy)
+    {
+        Transform t = enemy.transform;
+        string path = t.name;
+        for (t = t.parent; t != null; t = t.parent) path = t.name + "/" + path;
+        return path;
+    }
+
+    private static bool Contains(BaseEnemy[] list, BaseEnemy enemy) => list != null && Array.IndexOf(list, enemy) >= 0;
+
+    private int CountFreed(BaseEnemy[] list)
+    {
+        if (list == null) return 0;
+        int n = 0;
+        foreach (BaseEnemy e in list) if (IsFreed(e)) n++;
+        return n;
+    }
+
+    // Duyệt cả Guardian lẫn quái thường
+    private IEnumerable<BaseEnemy> AllStoryEnemies()
+    {
+        if (Guardians != null) foreach (BaseEnemy e in Guardians) if (e != null) yield return e;
+        if (OtherEnemies != null) foreach (BaseEnemy e in OtherEnemies) if (e != null) yield return e;
+    }
+
+    // Chưa giải thoát: đưa vào trận với máu thức tỉnh. Đã giải thoát: giữ tắt
+    private void SpawnGuardians()
+    {
+        foreach (BaseEnemy enemy in AllStoryEnemies())
+        {
+            if (IsFreed(enemy))
+            {
+                enemy.gameObject.SetActive(false);
+                continue;
+            }
+
+            SpawnEnemy(enemy);
+        }
+    }
+
+    // Finished: không quan tâm đã giải thoát hay chưa, đưa tất cả vào trận
+    private void SpawnAllEnemies()
+    {
+        foreach (BaseEnemy enemy in AllStoryEnemies()) SpawnEnemy(enemy);
+    }
+
+    private static void SpawnEnemy(BaseEnemy enemy)
+    {
+        // Con chỉ hiện khi mọi object cha đều bật: nhóm quái (SmallEnemies...) đang tắt thì bật lên trước
+        ActivateParents(enemy.transform);
+
+        // Enemy tắt sẵn từ đầu chưa chạy Awake nên InitialPosition còn (0,0): dùng vị trí đặt trong scene
+        Vector2 pos = enemy.HomeSpawner != null && SpawnerManager.Instance != null
+            ? SpawnerManager.Instance.GetSpawnPosition(enemy)
+            : (Vector2)enemy.transform.position;
+        enemy.ForceSpawn(pos);
+    }
+
+    private static void ActivateParents(Transform t)
+    {
+        for (Transform p = t.parent; p != null; p = p.parent)
+            if (!p.gameObject.activeSelf) p.gameObject.SetActive(true);
+    }
+
+    /// <summary>
+    /// BaseEnemy.Die gọi. Trả về true nếu đây là enemy của góc nhìn thật vừa được giải thoát:
+    /// đã ghi vào save, enemy KHÔNG được hẹn hồi sinh.
+    /// </summary>
+    public bool TryFreeEnemy(BaseEnemy enemy)
+    {
+        if (Phase != StoryPhase.TrueStory || Data == null) return false;
+        bool isGuardian = Contains(Guardians, enemy);
+        if (!isGuardian && !Contains(OtherEnemies, enemy)) return false;
+        string id = EnemyId(enemy);
+        if (Data.FreedGuardians.Contains(id)) return true;
+
+        Data.FreedGuardians.Add(id);
+        SoundManager.Instance.PlayUI(SoundManager.Instance.ObjectiveUpdate_Sound);
+        SaveManager.Instance.WriteToPrefs();
+
+        // Guardian: luôn báo tiến độ. Quái thường: chỉ báo khi đã xong hết Guardian (nhắc còn bao nhiêu)
+        if (isGuardian || FreedGuardianCount >= GuardianCount) AnnounceProgress();
+
+        if (FreedEnemyCount >= TotalEnemyCount)
+        {
+            AllGuardiansFreed?.Invoke();
+            StartCoroutine(EndingSequence());
+        }
+        return true;
+    }
+
+    // [SỬA] Tiến độ hiện trên dòng ghim cố định ở ô đầu của StarAnnouncement thay vì banner tự biến mất
+    private void AnnounceProgress()
+    {
+        string msg;
+        int left = TotalEnemyCount - FreedEnemyCount;
+
+        if (FreedGuardianCount < GuardianCount)
+            msg = FreeProgressMessage;
+        else if (left > 0)
+            msg = RemainingMessage;
+        else
+        {
+            StarAnnouncement.Instance?.ClearPinned(); // xong hết: bỏ dòng ghim
+            return;
+        }
+
+        if (string.IsNullOrEmpty(msg)) return;
+        StarAnnouncement.Instance?.SetPinned(msg
+            .Replace("{freed}", FreedGuardianCount.ToString())
+            .Replace("{total}", GuardianCount.ToString())
+            .Replace("{left}", left.ToString()));
+    }
+
+    // Save lưu theo đường dẫn Hierarchy: trùng đường dẫn (2 con cùng tên trong cùng 1 nhóm) sẽ bị tính chung
+    private void WarnDuplicateNames()
+    {
+        var seen = new HashSet<string>();
+        foreach (BaseEnemy e in AllStoryEnemies())
+        {
+            string id = EnemyId(e);
+            if (!seen.Add(id))
+                Debug.LogWarning($"[StoryManager] Trùng đường dẫn enemy '{id}'. Đổi tên cho khác nhau trong cùng nhóm.", e);
+        }
+    }
+
+    // ===== Hạ boss: chuyển sang góc nhìn thật =====
+
+    /// <summary>Gọi khi boss cuối chết. Gọi nhiều lần cũng chỉ chạy 1 lần.</summary>
+    public void EnterTrueStory()
+    {
+        if (Phase >= StoryPhase.TrueStory || IsPlayingCutscene) return;
+        StartCoroutine(TrueStoryCutscene());
+    }
+
+    private IEnumerator TrueStoryCutscene()
+    {
+        IsPlayingCutscene = true;
+
+        // Lưu ngay từ đầu: lỡ người chơi tắt game giữa chừng thì lần sau vẫn ở góc nhìn thật
+        SetPhase(StoryPhase.TrueStory);
+        // Cho người chơi nhìn boss gục ngã vài giây trước khi màn đen phủ xuống
+        yield return new WaitForSeconds(DelayBeforeCutscene);
+
+        float oldTimeScale = Time.timeScale;
+        Time.timeScale = 0f; // dừng mọi thứ trong lúc cutscene, tween và chờ đều chạy theo giờ thật
+
+        // Object UI có thể đang tắt sẵn trong scene: bật lên cho cutscene
+        if (BlackScreen != null) { BlackScreen.alpha = 0f; BlackScreen.gameObject.SetActive(true); }
+        if (DialogueText != null) { DialogueText.text = ""; DialogueText.gameObject.SetActive(true); }
+
+        // 1. Màn đen phủ xuống
+        if (BlackScreen != null)
+        {
+            BlackScreen.blocksRaycasts = true;
+            yield return BlackScreen.DOFade(1f, FadeDuration).SetUpdate(true).WaitForCompletion();
+        }
+
+        // 2. Đổi map khi màn hình đang đen
+        ApplyWorld();
+        ApplyPuzzles();
+
+        // 3. Từng câu thoại hiện lên rồi mờ đi
+        if (DialogueText != null && DialogueLines != null)
+        {
+            foreach (string line in DialogueLines)
+            {
+                DialogueText.text = line;
+                DialogueText.alpha = 0f;
+                yield return DialogueText.DOFade(1f, 0.4f).SetUpdate(true).WaitForCompletion();
+                yield return new WaitForSecondsRealtime(LineDuration);
+                yield return DialogueText.DOFade(0f, 0.4f).SetUpdate(true).WaitForCompletion();
+            }
+            DialogueText.text = "";
+        }
+
+        // 4. Màn đen tan ra, map thật hiện lên
+        if (BlackScreen != null)
+        {
+            yield return BlackScreen.DOFade(0f, FadeDuration).SetUpdate(true).WaitForCompletion();
+            BlackScreen.blocksRaycasts = false;
+        }
+
+        // 5. Đưa các Guardian vào trận với máu thức tỉnh
+        SpawnGuardians();
+
+        // Trả UI về trạng thái tắt như ban đầu
+        if (DialogueText != null) DialogueText.gameObject.SetActive(false);
+        if (BlackScreen != null) BlackScreen.gameObject.SetActive(false);
+
+        Time.timeScale = oldTimeScale > 0f ? oldTimeScale : 1f;
+        IsPlayingCutscene = false;
+
+        AnnounceProgress();
+    }
+
+    // ===== Giải thoát hết: kết thúc =====
+
+    private IEnumerator EndingSequence()
+    {
+        if (IsPlayingCutscene) yield break;
+        IsPlayingCutscene = true;
+
+        // Lưu ngay: lỡ tắt game giữa chừng thì lần sau vào vẫn ở Finished
+        SetPhase(StoryPhase.Finished);
+        yield return new WaitForSeconds(DelayBeforeEnding);
+
+        Time.timeScale = 0f;
+        if (BlackScreen != null) { BlackScreen.alpha = 0f; BlackScreen.gameObject.SetActive(true); BlackScreen.blocksRaycasts = true; }
+        if (DialogueText != null) { DialogueText.text = ""; DialogueText.gameObject.SetActive(true); }
+
+        // Màn đen phủ xuống và GIỮ NGUYÊN (sau này sẽ chuyển sang menu)
+        if (BlackScreen != null)
+            yield return BlackScreen.DOFade(1f, FadeDuration).SetUpdate(true).WaitForCompletion();
+
+        if (DialogueText != null && EndingLines != null)
+        {
+            foreach (string line in EndingLines)
+            {
+                DialogueText.text = line;
+                DialogueText.alpha = 0f;
+                yield return DialogueText.DOFade(1f, 0.4f).SetUpdate(true).WaitForCompletion();
+                yield return new WaitForSecondsRealtime(LineDuration);
+                yield return DialogueText.DOFade(0f, 0.4f).SetUpdate(true).WaitForCompletion();
+            }
+        }
+
+        // Lưu trạng thái player rồi tải lại menu
+        SaveManager.Instance?.Save();
+        DOTween.KillAll();
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Menu");
+    }
+
+    private void SetPhase(StoryPhase phase)
+    {
+        Phase = phase;
+        if (Data != null)
+        {
+            Data.StoryPhase = (int)phase;
+            SaveManager.Instance.WriteToPrefs();
+        }
+        PhaseChanged?.Invoke(phase);
+    }
+}

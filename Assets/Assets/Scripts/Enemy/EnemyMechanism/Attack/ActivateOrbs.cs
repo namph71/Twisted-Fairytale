@@ -25,7 +25,7 @@ public class ActivateOrbs : BaseBossAbility
     {
         while (true)
         {
-            if (enemy.TargetPlayer != null)
+            if (CanUse && enemy.TargetPlayer != null)
             {
                 Orb orb = ActivateRandomOrb();
                 if (orb != null) AddOrb(orb);

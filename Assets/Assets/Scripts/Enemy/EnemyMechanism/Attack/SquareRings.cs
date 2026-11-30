@@ -27,7 +27,7 @@ public class SquareRings : BaseBossAbility
     [SerializeField] private float activeDuration = 0.6f;
     [SerializeField] private Color flashColor = Color.white;
     [SerializeField] private float flashDuration = 0.15f;
-
+    [SerializeField] private AudioClip BlastSound;
     [Header("Pha tắt")]
     [SerializeField] private float fadeOutDuration = 0.3f;
     [Tooltip("Ring trượt tiếp lên bao nhiêu đơn vị khi tan biến")]
@@ -81,7 +81,7 @@ public class SquareRings : BaseBossAbility
     {
         while (true)
         {
-            if (enemy.TargetPlayer != null)
+            if (CanUse && enemy.TargetPlayer != null)
             {
                 int current = -1;
 
@@ -134,6 +134,7 @@ public class SquareRings : BaseBossAbility
         t.DOLocalMove(basePos, appear).SetEase(Ease.OutCubic).SetLink(t.gameObject);
         sr.DOFade(warnPulseAlpha, warnPulseSpeed).SetDelay(appear)
             .SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine).SetLink(sr.gameObject);
+        SoundManager.Instance.PlaySFX(BlastSound);
         yield return new WaitForSeconds(warnDuration);
 
         // ===== Nổ: loé sáng rồi chuyển mượt về màu gốc đặc, bật hitbox =====

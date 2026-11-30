@@ -47,6 +47,7 @@ public class PlayerInformation : MonoBehaviour
         HealthPotionAmount--;
         SyncToSave();
         RefreshUI();
+        SoundManager.Instance.PlayUI(SoundManager.Instance.UsePotion_Sound);
     }
 
     public void OnUseStaminaPotion()
@@ -55,6 +56,7 @@ public class PlayerInformation : MonoBehaviour
         StaminaPotionAmount--;
         SyncToSave();
         RefreshUI();
+        SoundManager.Instance.PlayUI(SoundManager.Instance.UsePotion_Sound);
     }
 
     // Cập nhật Data trong bộ nhớ ngay lập tức. Ổ đĩa được ghi ở lần WriteToPrefs/Save kế tiếp

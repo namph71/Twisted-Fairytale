@@ -21,14 +21,14 @@ public class GiveStar : MonoBehaviour
         // OnDisable còn chạy khi thoát game hoặc đổi scene: không phải boss chết, không cho sao
         if (isQuitting || !gameObject.scene.isLoaded) return;
 
+        // Bị tắt khi còn máu (StoryManager ẩn boss, spawner reset...): không phải chết, không cho sao
+        if (TryGetComponent(out IHealth health) && health.CurrentHealth > 0f) return;
+
         for (int i = 0; i < Amount; i++)
         {
-            // Giới hạn tổng nằm ở SaveManager.MaxStars
             if (StarManager.Instance != null && StarManager.Instance.IsStarsFull) return;
 
             StatType type = StatPool[UnityEngine.Random.Range(0, StatPool.Length)];
-
-            // Cộng vào save trước, chỉ báo sự kiện khi sao thực sự được cộng (không bị MaxStars chặn)
             int added = StarManager.Instance != null ? StarManager.Instance.AddStar(type) : 1;
             if (added > 0) GiveStatStar?.Invoke(type);
         }
