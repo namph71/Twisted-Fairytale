@@ -64,12 +64,19 @@ public class PlayerInputReader : MonoBehaviour
         if (kb.fKey.wasPressedThisFrame) blockTime = Time.time; // giữ nguyên: lúc bấm xuống để vào Block
         BlockHeld = kb.fKey.isPressed;                          // mới: giữ F thì còn block
         if (mouse != null) ReadAttackButton(mouse.leftButton);
-        // Change Weapon
+        // Nut so 1 2 3
         if (kb.digit1Key.wasPressedThisFrame) playerWeapon.DoChangeWeapon(0);
         if (kb.digit2Key.wasPressedThisFrame) playerWeapon.DoChangeWeapon(1);
         if (kb.digit3Key.wasPressedThisFrame) playerWeapon.DoChangeWeapon(2);
         // Ultimate
         if (kb.rKey.wasPressedThisFrame) playerWeapon.PerformUltimate();
+        // Bat stat
+        if (kb.bKey.wasPressedThisFrame) InGameManager.Instance.Stat();
+        // Bat weapon
+        if (kb.qKey.wasPressedThisFrame) InGameManager.Instance.ShowWeapons();
+        // Nut 4 5 
+        if (kb.digit4Key.wasPressedThisFrame) PlayerController.Instance.PlayerHP.UseHealthPotion();
+        if (kb.digit5Key.wasPressedThisFrame) PlayerController.Instance.PlayerStamina.UseStaminaPotion();
     }
 
     private void ReadAttackButton(ButtonControl lmb)
