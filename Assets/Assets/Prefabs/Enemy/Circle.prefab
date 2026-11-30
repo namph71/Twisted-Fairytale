@@ -278,6 +278,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Prefab: {fileID: 0}
   Cooldown: 6
+  RequireAwaken: 0
+  CastLock: 1
   HomingPrefab: {fileID: 3704105142975958944, guid: 41f1fa619cff10f498b63e4b81a0ec95, type: 3}
 --- !u!50 &314801576247400875
 Rigidbody2D:
@@ -358,8 +360,6 @@ MonoBehaviour:
   attackHitMask:
     serializedVersion: 2
     m_Bits: 64
-  canRespawn: 0
-  respawnCooldown: 0
   homeSpawner: {fileID: 0}
 --- !u!114 &2550808437287634127
 MonoBehaviour:
@@ -373,7 +373,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06da7cac90ce6e042a978c3ed18678ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HP: 30
   HurtColor: {r: 1, g: 0.7137255, b: 0.7137255, a: 1}
   HitEffect: {fileID: 8039240782379786856, guid: 6a31a9fc533fe3f4096ce870efc57859, type: 3}
 --- !u!114 &829042943637077924
@@ -410,26 +409,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2922605208218835004}
     m_Modifications:
-    - target: {fileID: 280058009841108256, guid: ce90db72fcd51d14989308bef62a7bb6, type: 3}
-      propertyPath: m_SortingOrder
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 410031094945127065, guid: ce90db72fcd51d14989308bef62a7bb6, type: 3}
-      propertyPath: m_SortingOrder
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3699608705693823274, guid: ce90db72fcd51d14989308bef62a7bb6, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3699608705693823274, guid: ce90db72fcd51d14989308bef62a7bb6, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3699608705693823274, guid: ce90db72fcd51d14989308bef62a7bb6, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 3699608705693823274, guid: ce90db72fcd51d14989308bef62a7bb6, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.012
@@ -469,10 +448,6 @@ PrefabInstance:
     - target: {fileID: 3699608705693823274, guid: ce90db72fcd51d14989308bef62a7bb6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5586207880087887033, guid: ce90db72fcd51d14989308bef62a7bb6, type: 3}
-      propertyPath: m_SortingOrder
-      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5763595671353742477, guid: ce90db72fcd51d14989308bef62a7bb6, type: 3}
       propertyPath: target

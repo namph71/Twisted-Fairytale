@@ -26,7 +26,7 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
         {
             originalColors[i] = EnemySpriteRenderers[i].color;
         }
-        HP = enemy.enemyData.MaxHP;
+        HP = MaxHealth;
         hitEffectArea = GetComponent<Collider2D>();
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -41,7 +41,12 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
 
     }
     public float CurrentHealth => HP;
-    public float MaxHealth => enemy.enemyData.MaxHP;
+    // Góc nhìn thật: máu tối đa là AwakenMaxHP, còn lại là MaxHP
+    public float MaxHealth =>
+        StoryManager.Instance != null && StoryManager.Instance.Phase != StoryPhase.Distorted
+            ? enemy.enemyData.AwakenMaxHP
+            : enemy.enemyData.MaxHP;
+    public float AwakenMaxHealth => enemy.enemyData.AwakenMaxHP;
     public bool IsPlayer => false;
     public void TakeDamage(float amount, GameObject source, bool Blockable)
     {
@@ -54,15 +59,22 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
             enemy.Die();
             return;
         }
-        HealthChanged?.Invoke(HP, enemy.enemyData.MaxHP, false);
+        HealthChanged?.Invoke(HP, MaxHealth, false);
         if (hurtRoutine != null) StopCoroutine(hurtRoutine);
         hurtRoutine = StartCoroutine(HurtEffect());
     }
+
     public void RegainHP(float amount)
     {
-        HP += amount;
-        if (HP > enemy.enemyData.MaxHP) HP = enemy.enemyData.MaxHP;
-        HealthChanged?.Invoke(HP, enemy.enemyData.MaxHP, false);
+        HP = Mathf.Min(HP + amount, MaxHealth);
+        HealthChanged?.Invoke(HP, MaxHealth, false);
+    }
+
+    /// <summary>Đầy máu theo giai đoạn hiện tại (hồi sinh, bước vào góc nhìn thật).</summary>
+    public void ResetHealth()
+    {
+        HP = MaxHealth;
+        HealthChanged?.Invoke(HP, MaxHealth, false);
     }
     private IEnumerator HurtEffect()
     {

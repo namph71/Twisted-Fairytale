@@ -4,6 +4,7 @@ using UnityEngine;
 public class EnemyData : ScriptableObject
 {
     public float MaxHP;
+    public float AwakenMaxHP;
     public float MoveSpeed;
     public bool canRespawn = true;
     public float RespawnCooldown;

@@ -23,7 +23,7 @@ public class PlayerRunState : PlayerGroundedState
         stepTimer -= Time.deltaTime;
         if (stepTimer <= 0f)
         {
-            SoundManager.Instance?.PlaySFX("footstep");
+            SoundManager.Instance?.PlaySFX(SoundManager.Instance.Footstep_Sound);
             stepTimer += player.footstepInterval;
         }
     }

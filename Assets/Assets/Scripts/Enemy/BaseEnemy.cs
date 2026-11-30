@@ -18,7 +18,6 @@ public class BaseEnemy : MonoBehaviour, IRespawnable
     public Vector2 InitialPosition { get; private set; }
     // Experience
     public static event Action<float> GiveWeaponExperience;
-
     protected virtual void Awake()
     {
         InitialPosition = transform.position;
@@ -30,9 +29,12 @@ public class BaseEnemy : MonoBehaviour, IRespawnable
         if (IsDead) return;
         IsDead = true;
         GiveWeaponExperience?.Invoke(enemyData.WeaponExperience);
-        if (enemyData.canRespawn)
+
+        // Guardian ở góc nhìn thật: được giải thoát vĩnh viễn, không hẹn hồi sinh
+        bool freed = StoryManager.Instance != null && StoryManager.Instance.TryFreeEnemy(this);
+
+        if (!freed && enemyData.canRespawn)
         {
-            // Hẹn giờ ở SpawnerManager: coroutine chạy trên chính enemy sẽ chết theo SetActive(false)
             if (SpawnerManager.Instance != null)
                 SpawnerManager.Instance.ScheduleRespawn(this, enemyData.RespawnCooldown);
             else
@@ -44,12 +46,21 @@ public class BaseEnemy : MonoBehaviour, IRespawnable
     public virtual void Respawn(Vector2 position)
     {
         if (!IsDead) return;
+        if (StoryManager.Instance != null && !StoryManager.Instance.AllowSpawn(this)) return;
 
         transform.position = position;
         IsDead = false;
         gameObject.SetActive(true);
-
-        if (TryGetComponent(out EnemyHP hp)) hp.RegainHP(hp.MaxHealth);
+        if (TryGetComponent(out EnemyHP hp)) hp.ResetHealth();
+    }
+    /// <summary>
+    /// StoryManager gọi khi sang góc nhìn thật: đưa enemy vào trận dù nó đang tắt sẵn từ đầu scene
+    /// (chưa từng chết, IsDead = false) hay đang chờ hồi sinh.
+    /// </summary>
+    public void ForceSpawn(Vector2 position)
+    {
+        IsDead = true;      // để Respawn không thoát sớm
+        Respawn(position);
     }
     public void StopToAttack()
     {

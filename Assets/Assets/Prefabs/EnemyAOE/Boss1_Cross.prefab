@@ -78,7 +78,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 8
   m_Sprite: {fileID: 7482667652216324306, guid: 7e9430688558c7d4f9cf9243713cb0cc, type: 3}
   m_Color: {r: 0.4918234, g: 0.6509434, b: 0, a: 1}
   m_FlipX: 0
@@ -347,7 +347,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 8
   m_Sprite: {fileID: 7482667652216324306, guid: 7e9430688558c7d4f9cf9243713cb0cc, type: 3}
   m_Color: {r: 0.4918234, g: 0.6509434, b: 0, a: 1}
   m_FlipX: 0
@@ -618,6 +618,7 @@ MonoBehaviour:
   <damage>k__BackingField: 18
   delay: 1.5
   activeDuration: 1
+  DetonateSound: {fileID: 8300000, guid: b7a210df23bd255428bdf4def67109f2, type: 3}
 --- !u!114 &2463648363837404890
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -715,7 +716,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 8
   m_Sprite: {fileID: 7482667652216324306, guid: 7e9430688558c7d4f9cf9243713cb0cc, type: 3}
   m_Color: {r: 0.4918234, g: 0.6509434, b: 0, a: 1}
   m_FlipX: 0
@@ -984,7 +985,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 8
   m_Sprite: {fileID: 7482667652216324306, guid: 7e9430688558c7d4f9cf9243713cb0cc, type: 3}
   m_Color: {r: 0.4918234, g: 0.6509434, b: 0, a: 1}
   m_FlipX: 0

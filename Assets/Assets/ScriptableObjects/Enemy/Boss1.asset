@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Boss1
   m_EditorClassIdentifier: 
   MaxHP: 200
+  AwakenMaxHP: 1500
   MoveSpeed: 0
   canRespawn: 1
   RespawnCooldown: 360
-  WeaponExperience: 1000
+  WeaponExperience: 1500

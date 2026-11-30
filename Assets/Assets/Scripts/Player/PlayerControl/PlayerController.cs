@@ -297,6 +297,7 @@ public class PlayerController : MonoBehaviour, IRespawnable
         CurrentStarDrop = Instantiate(StarDropPrefab, transform.position, Quaternion.identity);
         CurrentStarDrop.Init();
         StarAnnouncement.Instance.SpawnAny("Your pages scatter where you fell. Collect them again.");
+        SoundManager.Instance.PlaySFX(SoundManager.Instance.Block_Sound);
     }
 
     public void Revive(Vector2 position)
@@ -313,7 +314,11 @@ public class PlayerController : MonoBehaviour, IRespawnable
 
     // Vị trí hồi sinh hiện tại: checkpoint nếu có SpawnerManager, không thì chỗ đứng lúc vào scene
     public Vector2 GetRespawnPosition()
-        => SpawnerManager.Instance != null ? SpawnerManager.Instance.GetSpawnPosition(this) : InitialPosition;
+    {
+        if (StoryManager.Instance != null && StoryManager.Instance.TryGetSpawnOverride(out Vector2 storySpawn))
+            return storySpawn; // đã sang góc nhìn thật: luôn ở cuối map
+        return SpawnerManager.Instance != null ? SpawnerManager.Instance.GetSpawnPosition(this) : InitialPosition;
+    }
 
     private void HandleDeathSequenceFinished()
     {
