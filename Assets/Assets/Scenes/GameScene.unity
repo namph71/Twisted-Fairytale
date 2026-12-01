@@ -84852,7 +84852,7 @@ SpriteRenderer:
   m_Size: {x: 3.0175, y: 10.581917}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &922483274
@@ -123375,7 +123375,7 @@ SpriteRenderer:
   m_Size: {x: 3.0175, y: 10.581917}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &1369166263
@@ -180312,7 +180312,7 @@ SpriteRenderer:
   m_Size: {x: 3.0175, y: 10.581917}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &1983455137
