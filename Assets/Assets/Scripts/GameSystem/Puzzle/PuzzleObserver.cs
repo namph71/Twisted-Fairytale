@@ -1,38 +1,34 @@
-using System;
+﻿using System;
 using UnityEngine;
 
 public class PuzzleObserver : MonoBehaviour
 {
     [field: SerializeField] public PuzzleData puzzle { get; private set; }
     public int CurrentAmount { get; private set; }
-    public event Action OnCompleted;
-    void Start()
-    {
-        
-    }
+    public bool IsCompleted => CurrentAmount >= puzzle.CollectingAmount;
+    public event Action<string> OnCompleted;
 
-    // Update is called once per frame
-    void Update()
+    private void OnEnable() => PuzzleObject.AnyCollected += OnCollectionChanged;
+    private void OnDisable() => PuzzleObject.AnyCollected -= OnCollectionChanged;
+
+    private void OnCollectionChanged(string objectWord)
     {
-        
-    }
-    private void OnEnable()
-    {
-        PuzzleObject.AnyCollected += OnCollectionChanged;
-    }
-    private void OnDisable()
-    {
-        PuzzleObject.AnyCollected -= OnCollectionChanged;
-    }
-    private void OnCollectionChanged(string ObjectWord)
-    {
-        if (puzzle.CollectingKeyword == ObjectWord)
+        if (puzzle.CollectingKeyword != objectWord || IsCompleted) return; // xong rồi thì không đếm tiếp
+
+        CurrentAmount++;
+        string action = string.IsNullOrEmpty(puzzle.ActionName) ? "Collected" : puzzle.ActionName;
+        string items = $"{puzzle.CollectingKeyword}s";
+
+        Announce($"{action} {CurrentAmount}/{puzzle.CollectingAmount} {items}.");
+        SoundManager.Instance.PlayUI(SoundManager.Instance.PuzzleProgress_Sound);
+        if (IsCompleted)
         {
-            CurrentAmount += 1;
-            if (CurrentAmount == puzzle.CollectingAmount)
-            {
-                OnCompleted?.Invoke();
-            }
+            StoryManager.Instance?.CompletePuzzle(puzzle);  // lưu vào save
+            OnCompleted?.Invoke(puzzle.PuzzleName);
+            SoundManager.Instance.PlayUI(SoundManager.Instance.PuzzleComplete_Sound);
+            Announce($"{action} all {puzzle.CollectingAmount} {items}! A new page unlocked.");          
         }
     }
+
+    private static void Announce(string text) => StarAnnouncement.Instance?.SpawnAny(text);
 }

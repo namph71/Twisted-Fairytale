@@ -65,9 +65,22 @@ public class StarManager : MonoBehaviour
     /// <summary>Cộng sao, tự chặn ở MaxStars. Trả về số sao thực sự được cộng.</summary>
     public int AddStar(StatType type, int amount = 1)
     {
+        PlayerController p = PlayerController.Instance;
+        float oldMaxHP = p != null ? p.PlayerHP.MaxHealth : 0f;
+        float oldMaxST = p != null ? p.PlayerStamina.MaxStamina : 0f;
+
         int added = Mathf.Clamp(amount, 0, maxStars - TotalStars());
+        if (added <= 0) return 0;
         Data.StarsCollected.Find(s => s.Type == type).AmountCollected += added;
-        if (added > 0) StarsChanged?.Invoke();
+
+        // Tối đa tăng bao nhiêu thì máu/stamina hiện tại cũng tăng bấy nhiêu, rồi cập nhật UI
+        if (p != null)
+        {
+            p.PlayerHP.SetHealth(p.PlayerHP.CurrentHealth + (p.PlayerHP.MaxHealth - oldMaxHP));
+            p.PlayerStamina.SetStamina(p.PlayerStamina.Stamina + (p.PlayerStamina.MaxStamina - oldMaxST));
+        }
+        StarsChanged?.Invoke();
+        SoundManager.Instance.PlayUI(SoundManager.Instance.StarGet_Sound);
         return added;
     }
 
@@ -85,11 +98,13 @@ public class StarManager : MonoBehaviour
         if (!CanRemoveStar(type))
         {
             StarAnnouncement.Instance?.SpawnAny($"Cannot remove star. [{type} has no stars]");
+            SoundManager.Instance.PlayUI(SoundManager.Instance.Denied_Sound);
             return;
         }
         Data.StarsCollected.Find(s => s.Type == type).AmountCollected--;
         Data.HalfStarsLeft += 1;
         OnStarsModified();
+        SoundManager.Instance.PlayUI(SoundManager.Instance.StarRemove_Sound);
     }
 
     public void AssignStar(StatType type)
@@ -97,17 +112,20 @@ public class StarManager : MonoBehaviour
         if (IsStarsFull)
         {
             StarAnnouncement.Instance?.SpawnAny($"Cannot add star. [All {maxStars} stars are already assigned]");
+            SoundManager.Instance.PlayUI(SoundManager.Instance.Denied_Sound);
             return;
         }
         if (Data.HalfStarsLeft < 2)
         {
             StarAnnouncement.Instance?.SpawnAny($"Cannot add star. [Need 1 star left, you have {StarsLeft:0.#}]");
+            SoundManager.Instance.PlayUI(SoundManager.Instance.Denied_Sound);
             return;
         }
 
         Data.HalfStarsLeft -= 2;
         Data.StarsCollected.Find(s => s.Type == type).AmountCollected++;
         OnStarsModified();
+        SoundManager.Instance.PlayUI(SoundManager.Instance.StarAssign_Sound);
     }
 
     private void OnStarsModified()
@@ -161,7 +179,7 @@ public class StarManager : MonoBehaviour
         Data.DroppedStars.Clear();
         Data.DroppedHalfStarsLeft = 0;
         Data.HasStarDrop = false;
-
+        SoundManager.Instance.PlayUI(SoundManager.Instance.StarDropPickup_Sound);
         SaveManager.Instance.WriteToPrefs();
         OnStarsModified(); // MaxHealth/MaxStamina tăng lại: cập nhật thanh máu, stamina và bảng Stats
     }

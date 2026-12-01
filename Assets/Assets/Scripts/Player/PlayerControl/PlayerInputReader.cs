@@ -49,27 +49,34 @@ public class PlayerInputReader : MonoBehaviour
         Move = Vector2.ClampMagnitude(new Vector2(raw.x + raw.y, raw.y - raw.x) * 0.70710678f, 1f);
         if (kb.cKey.wasPressedThisFrame)
         {
-            if (PlayerController.Instance.currentStateName == "PlayerRunState")
+            if (PlayerController.Instance.currentStateName == "PlayerRunState" || PlayerController.Instance.currentStateName == "PlayerDashState")
             {
                 if (!PlayerController.Instance.PlayerStamina.IsTired(10)) dashTime = Time.time;
-                SoundManager.Instance.PlaySFX("dash");
+                SoundManager.Instance.PlaySFX(SoundManager.Instance.Dash_Sound);
             }
             else
             {
                 if (!PlayerController.Instance.PlayerStamina.IsTired(10)) dodgeTime = Time.time;
-                SoundManager.Instance.PlaySFX("dodge");
+                SoundManager.Instance.PlaySFX(SoundManager.Instance.Dodge_Sound);
             }
             playerWeapon.PerformAttack?.Invoke(PlayerController.Instance.dashDuration, AttackType.Dash);
         }
         if (kb.fKey.wasPressedThisFrame) blockTime = Time.time; // giữ nguyên: lúc bấm xuống để vào Block
         BlockHeld = kb.fKey.isPressed;                          // mới: giữ F thì còn block
         if (mouse != null) ReadAttackButton(mouse.leftButton);
-        // Change Weapon
+        // Nut so 1 2 3
         if (kb.digit1Key.wasPressedThisFrame) playerWeapon.DoChangeWeapon(0);
         if (kb.digit2Key.wasPressedThisFrame) playerWeapon.DoChangeWeapon(1);
         if (kb.digit3Key.wasPressedThisFrame) playerWeapon.DoChangeWeapon(2);
         // Ultimate
         if (kb.rKey.wasPressedThisFrame) playerWeapon.PerformUltimate();
+        // Bat stat
+        if (kb.bKey.wasPressedThisFrame) InGameManager.Instance.Stat();
+        // Bat weapon
+        if (kb.qKey.wasPressedThisFrame) InGameManager.Instance.ShowWeapons();
+        // Nut 4 5 
+        if (kb.digit4Key.wasPressedThisFrame) PlayerController.Instance.PlayerHP.UseHealthPotion();
+        if (kb.digit5Key.wasPressedThisFrame) PlayerController.Instance.PlayerStamina.UseStaminaPotion();
     }
 
     private void ReadAttackButton(ButtonControl lmb)

@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: SmallBat
   m_EditorClassIdentifier: 
   MaxHP: 15
+  AwakenMaxHP: 50
   MoveSpeed: 4
   canRespawn: 1
   RespawnCooldown: 30
-  WeaponExperience: 100
+  WeaponExperience: 45

@@ -36,7 +36,7 @@ public class PlayerBlockState : PlayerState
         {
             // đỡ trúng chỉ sinh thêm VFX quanh player
             Object.Destroy(Object.Instantiate(player.blockHitVFX, player.transform.position, Quaternion.identity), 1f);
-            SoundManager.Instance.PlaySFX("sword_block");
+            SoundManager.Instance.PlaySFX(SoundManager.Instance.Block_Sound);
         }
         return true;
     }

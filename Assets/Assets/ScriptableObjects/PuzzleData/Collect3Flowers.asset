@@ -12,5 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6d2636f4e6cea2429797c7fa049668d, type: 3}
   m_Name: Collect3Flowers
   m_EditorClassIdentifier: 
+  PuzzleName: collect3flowers
   CollectingKeyword: flower
   CollectingAmount: 3
+  ActionName: Collected

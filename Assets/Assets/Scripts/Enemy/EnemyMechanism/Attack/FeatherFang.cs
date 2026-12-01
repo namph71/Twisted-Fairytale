@@ -8,7 +8,7 @@ public class FeatherFang : BaseBossAbility
     {
         while (true)
         {
-            if (enemy.TargetPlayer != null)
+            if (CanUse && enemy.TargetPlayer != null)
             {
                 Vector2 d = enemy.TargetPlayer.Rb.position - (Vector2)enemy.transform.position;
                 float angle = Mathf.Atan2(d.y / 0.5f, d.x) * Mathf.Rad2Deg + 90f;

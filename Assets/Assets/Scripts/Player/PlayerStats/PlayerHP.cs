@@ -57,6 +57,7 @@ public class PlayerHP : MonoBehaviour, IDamageable, IHealth
         HealthChanged?.Invoke(HP, MaxHealth, true);
         if (hurtRoutine != null) StopCoroutine(hurtRoutine);
         hurtRoutine = StartCoroutine(HurtEffect());
+        SoundManager.Instance.PlaySFX(SoundManager.Instance.DamageSound);
     }
 
     public void RegainHP(float amount)
@@ -65,6 +66,7 @@ public class PlayerHP : MonoBehaviour, IDamageable, IHealth
         HP += amount;
         if (HP > MaxHealth) HP = MaxHealth;
         HealthChanged?.Invoke(HP, MaxHealth, true);
+        SoundManager.Instance.PlaySFX(SoundManager.Instance.Heal_Sound);
     }
 
     public void UseHealthPotion()

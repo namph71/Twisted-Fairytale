@@ -11,7 +11,7 @@ public class TripleTarget : BaseBossAbility
     {
         while (true)
         {
-            if (enemy.TargetPlayer != null)
+            if (CanUse && enemy.TargetPlayer != null)
             {
                 for (int i = 0; i < 3; i++)
                 {

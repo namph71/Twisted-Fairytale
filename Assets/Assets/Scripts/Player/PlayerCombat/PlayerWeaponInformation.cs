@@ -40,6 +40,7 @@ public class PlayerWeaponInformation : MonoBehaviour
         {
             currentExperience -= NextExperience; // giữ XP dư cho level sau
             level++;
+            SoundManager.Instance.PlayUI(SoundManager.Instance.LevelUp_Sound);
             DoLevelUp?.Invoke(level);
         }
 

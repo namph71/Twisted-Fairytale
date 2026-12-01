@@ -11,7 +11,7 @@ public class PlayerWeapon : MonoBehaviour
     public Action<float, AttackType> PerformAttack;
     private void Start()
     {
-        DoChangeWeapon(0);
+        ChangeWeapon(WeaponEquipped[SaveManager.Instance.Data.CurrentWeaponIndex]);
     }
     public void ChangeWeapon(PlayerWeaponData weaponData)
     {
@@ -24,6 +24,9 @@ public class PlayerWeapon : MonoBehaviour
     {
         if (WeaponEquipped.Length <= index) return;
         ChangeWeapon(WeaponEquipped[index]);
+        SaveManager.Instance.Data.CurrentWeaponIndex = index;
+        SaveManager.Instance.Save();
+        InGameManager.Instance.ShowWeapons();
     }
     public void PerformUltimate()
     {

@@ -17,6 +17,7 @@ public class UserData
 {
     public List<Star> StarsCollected = new List<Star>();
     public List<WeaponLevel> WeaponLevels = new List<WeaponLevel>();
+    public int CurrentWeaponIndex;
     public float CurrentHealth;
     public float CurrentStamina;
     public int CurrentHealthPotion;
@@ -27,4 +28,7 @@ public class UserData
     public Vector2 StarDropPosition;
     public List<Star> DroppedStars = new List<Star>();
     public int DroppedHalfStarsLeft;
+    public List<string> CompletedPuzzles = new List<string>(); // Luu puzzlename
+    public int StoryPhase; // 0: góc nhìn bóp méo, 1: góc nhìn thật, 2: đã xong game
+    public List<string> FreedGuardians = new List<string>(); // tên object của Guardian đã giải thoát
 }

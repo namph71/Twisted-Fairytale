@@ -15,7 +15,7 @@ public class PlayerAttackState : PlayerState
     private bool hasSpawnedAttack;
     private bool isUltimate;
     private readonly PlayerWeapon weapon;
-
+    private bool IsHeavy => current == weapon.CurrentWeaponEquipped.weaponData.HeavyAttack;
     public PlayerAttackState(PlayerController p, PlayerStateMachine m) : base(p, m)
     {
         weapon = p.GetComponent<PlayerWeapon>();
@@ -37,7 +37,7 @@ public class PlayerAttackState : PlayerState
         hasSpawnedAttack = false;
         player.PlayAnimation(current.AnimName, restart: true);
         player.currentStateName = "Attack";
-        PlaySfx(current.SwingSfx);              // lúc bắt đầu vung
+        if (!isUltimate && IsHeavy) SoundManager.Instance?.PlayWeaponSound(WeaponSound.HeavyTransform);
     }
 
     public override void LogicUpdate()
@@ -47,7 +47,13 @@ public class PlayerAttackState : PlayerState
         if (!hasSpawnedAttack && StateTime >= current.HitStart)
         {
             hasSpawnedAttack = true;
-            PlaySfx(current.HitSfx);            // đúng lúc hitbox bật
+
+            // Đúng lúc hitbox bật: phát âm theo loại đòn
+            WeaponSound hitSound = isUltimate ? WeaponSound.Ultimate
+                                 : IsHeavy ? WeaponSound.HeavyAttack
+                                 : WeaponSound.NormalAttack;
+            SoundManager.Instance?.PlayWeaponSound(hitSound);
+
             if (isUltimate) SpawnUltimate();
             else SpawnNormal();
         }
@@ -109,9 +115,5 @@ public class PlayerAttackState : PlayerState
     public override void Exit()
     {
         if (attackSpawned != null) Object.Destroy(attackSpawned.gameObject);
-    }
-    private static void PlaySfx(string id)
-    {
-        if (!string.IsNullOrEmpty(id)) SoundManager.Instance?.PlaySFX(id);
     }
 }

@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Guardian1
   m_EditorClassIdentifier: 
   MaxHP: 50
+  AwakenMaxHP: 1000
   MoveSpeed: 0
   canRespawn: 1
   RespawnCooldown: 120
-  WeaponExperience: 100
+  WeaponExperience: 400
