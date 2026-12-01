@@ -17,6 +17,7 @@ public class UserData
 {
     public List<Star> StarsCollected = new List<Star>();
     public List<WeaponLevel> WeaponLevels = new List<WeaponLevel>();
+    public int CurrentWeaponIndex;
     public float CurrentHealth;
     public float CurrentStamina;
     public int CurrentHealthPotion;
