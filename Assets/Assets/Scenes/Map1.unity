@@ -9815,6 +9815,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Prefab: {fileID: 1030775000044265808, guid: 11206346cd8a4f648a13e606c0bed03f, type: 3}
   Cooldown: 7
+  RequireAwaken: 0
 --- !u!114 &211181900
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9843,6 +9844,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Prefab: {fileID: -6978676313387393866, guid: 04d498e8275e39c4ba6d08125027b20a, type: 3}
   Cooldown: 1.5
+  RequireAwaken: 0
 --- !u!114 &211181902
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12531,9 +12533,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PuzzleMissionUI: {fileID: 0}
   PuzzleText: {fileID: 0}
-  Observer: {fileID: 958350552}
   Description: Collect ({collected}/{amount}) flowers to unlock this door!
+  Observer: {fileID: 958350552}
   Blockers: {fileID: 1676038437}
+  DoHideObjects: 0
+  TrueMap: {fileID: 0}
+  RevealDuration: 3
+  FadeDuration: 0.6
+  RevealCooldown: 5
 --- !u!212 &260257856
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -14483,7 +14490,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fillImage: {fileID: 177857743}
-  player: {fileID: 0}
   UnlockLevel: 5
   ChosenType: 1
 --- !u!1 &297274358
@@ -20688,6 +20694,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   runSpeed: 90
+  footstepInterval: 0.3
+  firstStepDelay: 0.1
   dashSpeed: 48
   dashDuration: 0.333
   dodgeSpeed: 24
@@ -23097,7 +23105,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fillImage: {fileID: 1556038916}
-  player: {fileID: 0}
   UnlockLevel: 1
   ChosenType: 0
 --- !u!1 &495488821
@@ -27974,6 +27981,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Prefab: {fileID: 0}
   Cooldown: 4
+  RequireAwaken: 0
   HomingPrefab: {fileID: 3386737913069049506, guid: 5065f0f904ddca541ad856e1a99c3d6a, type: 3}
 --- !u!114 &624406100
 MonoBehaviour:
@@ -27989,6 +27997,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Prefab: {fileID: 7286404369797911398, guid: ce008febf7cc45d4d8ddca2f7d47da9e, type: 3}
   Cooldown: 6
+  RequireAwaken: 0
   TargetInterval: 1
 --- !u!114 &624406101
 MonoBehaviour:
@@ -28572,7 +28581,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fillImage: {fileID: 1074581873}
-  player: {fileID: 0}
   UnlockLevel: 0
   ChosenType: 3
 --- !u!1 &633638716
@@ -32083,7 +32091,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 2
-      m_TileSpriteIndex: 86
+      m_TileSpriteIndex: 88
       m_TileMatrixIndex: 0
       m_TileColorIndex: 2
       m_TileObjectToInstantiateIndex: 65535
@@ -32093,7 +32101,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 4
-      m_TileSpriteIndex: 17
+      m_TileSpriteIndex: 86
       m_TileMatrixIndex: 0
       m_TileColorIndex: 2
       m_TileObjectToInstantiateIndex: 65535
@@ -32103,7 +32111,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 5
-      m_TileSpriteIndex: 12
+      m_TileSpriteIndex: 17
       m_TileMatrixIndex: 0
       m_TileColorIndex: 2
       m_TileObjectToInstantiateIndex: 65535
@@ -32113,7 +32121,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 6
-      m_TileSpriteIndex: 6
+      m_TileSpriteIndex: 12
       m_TileMatrixIndex: 0
       m_TileColorIndex: 2
       m_TileObjectToInstantiateIndex: 65535
@@ -32723,7 +32731,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 0
-      m_TileSpriteIndex: 5
+      m_TileSpriteIndex: 6
       m_TileMatrixIndex: 0
       m_TileColorIndex: 2
       m_TileObjectToInstantiateIndex: 65535
@@ -32783,7 +32791,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 1
-      m_TileSpriteIndex: 2
+      m_TileSpriteIndex: 5
       m_TileMatrixIndex: 0
       m_TileColorIndex: 2
       m_TileObjectToInstantiateIndex: 65535
@@ -33443,7 +33451,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 88
-      m_TileSpriteIndex: 1
+      m_TileSpriteIndex: 2
       m_TileMatrixIndex: 0
       m_TileColorIndex: 2
       m_TileObjectToInstantiateIndex: 65535
@@ -34530,18 +34538,18 @@ Tilemap:
   m_TileSpriteArray:
   - m_RefCount: 2
     m_Data: {fileID: -2014499093935171872, guid: a8356ef6103f51a44afb375660880b86, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 1
     m_Data: {fileID: 4152897398425627461, guid: 3f31f765bfd1b46c4b54619b40c51c2f, type: 3}
-  - m_RefCount: 1
-    m_Data: {fileID: 5821890469363282412, guid: 6df47eb42b3773e40b0260c7ff8a3d83, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: -5389423749444201852, guid: 3093707d10eec7c45856877801c567ce, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 6997744445207499349, guid: 99b51173098f21b4381d10f4b971cb0d, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -5876491137277689645, guid: 42b17e0bccc24d641ba2c940cec4c947, type: 3}
+    m_Data: {fileID: 5821890469363282412, guid: 6df47eb42b3773e40b0260c7ff8a3d83, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -7980997883227854495, guid: 12f82895e5bf11e4db787fa401c780c9, type: 3}
+    m_Data: {fileID: -5876491137277689645, guid: 42b17e0bccc24d641ba2c940cec4c947, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: -913830704981982793, guid: 06a272ad5d84a5a43b1fcf3545f8761b, type: 3}
   - m_RefCount: 3
@@ -34553,7 +34561,7 @@ Tilemap:
   - m_RefCount: 11
     m_Data: {fileID: 6578417663157006623, guid: b7d5ec1c6beb0924a87919e9b7b2d667, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -3191893966117378100, guid: 5e917115cf43c6b478bd71bb98419df1, type: 3}
+    m_Data: {fileID: -7980997883227854495, guid: 12f82895e5bf11e4db787fa401c780c9, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 1202553232266284956, guid: 7a265cfede9e5ad45bcfe542feacc082, type: 3}
   - m_RefCount: 3
@@ -34563,7 +34571,7 @@ Tilemap:
   - m_RefCount: 21
     m_Data: {fileID: 8294085195303970285, guid: 68c7027991308254a80d2ec77fc0434c, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -2770819603359389997, guid: e7c0131664800e44187fec7c4689ec0b, type: 3}
+    m_Data: {fileID: -3191893966117378100, guid: 5e917115cf43c6b478bd71bb98419df1, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: -8312169974439302892, guid: 01c2fef3e7ac0264799df03f67ca0cef, type: 3}
   - m_RefCount: 1
@@ -34701,11 +34709,11 @@ Tilemap:
   - m_RefCount: 2
     m_Data: {fileID: 1014070172664356588, guid: f4b1eab61286e4eae9ad294aca99c348, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -7114964767508524819, guid: d49d5d618054640c7ad9acc02bcef352, type: 3}
+    m_Data: {fileID: -2770819603359389997, guid: e7c0131664800e44187fec7c4689ec0b, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 3913880158466649148, guid: c729b72ffb966462eb473c230e34f7d7, type: 3}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: -7114964767508524819, guid: d49d5d618054640c7ad9acc02bcef352, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 5353972944037279315, guid: 5e7fb948f81554039bd200821e497ea8, type: 3}
   - m_RefCount: 1
@@ -44794,6 +44802,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Prefab: {fileID: 0}
   Cooldown: 4
+  RequireAwaken: 0
   HomingPrefab: {fileID: 3704105142975958944, guid: 41f1fa619cff10f498b63e4b81a0ec95, type: 3}
   Interval: 0.2
   BulletNumbers: 5
@@ -44811,6 +44820,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Prefab: {fileID: 0}
   Cooldown: 5
+  RequireAwaken: 0
   HomingPrefab: {fileID: 3386737913069049506, guid: 5065f0f904ddca541ad856e1a99c3d6a, type: 3}
 --- !u!114 &931734048
 MonoBehaviour:
@@ -50282,12 +50292,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Prefab: {fileID: 0}
   Cooldown: 15
+  RequireAwaken: 0
   squareRings:
   - {fileID: 1986385972}
   - {fileID: 1824177203}
   - {fileID: 2111719123}
   ringDuration: 1
   randomCount: 7
+  warnDuration: 0.8
+  appearPortion: 0.5
+  appearRise: 0.4
+  warnAlpha: 0.4
+  warnPulseAlpha: 0.18
+  warnPulseSpeed: 0.2
+  activeDuration: 0.6
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashDuration: 0.15
+  BlastSound: {fileID: 0}
+  fadeOutDuration: 0.3
+  fadeOutRise: 0.25
 --- !u!114 &1050971175
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50302,6 +50325,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Prefab: {fileID: 4574127862495368280, guid: 0d4c80251b2849141b80106da3349104, type: 3}
   Cooldown: 4
+  RequireAwaken: 0
 --- !u!114 &1050971176
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50316,6 +50340,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Prefab: {fileID: 0}
   Cooldown: 10
+  RequireAwaken: 0
   OrbPositions:
   - {fileID: 669718535}
   - {fileID: 38911952}
@@ -61054,7 +61079,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fillImage: {fileID: 1845946834}
-  player: {fileID: 0}
   UnlockLevel: 0
   ChosenType: 4
 --- !u!1 &1277972232
@@ -72368,7 +72392,7 @@ Transform:
   m_GameObject: {fileID: 1532668416}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -188.26692, y: 124.401146, z: -1.415841}
+  m_LocalPosition: {x: -192.89566, y: 124.9457, z: -1.415841}
   m_LocalScale: {x: 2.0315, y: 2.0315, z: 2.0315}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -83949,9 +83973,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PuzzleMissionUI: {fileID: 0}
   PuzzleText: {fileID: 0}
-  Observer: {fileID: 1373121660}
   Description: Cut down ({collected}/{amount}) trees to unlock this door!
+  Observer: {fileID: 1373121660}
   Blockers: {fileID: 845346494}
+  DoHideObjects: 0
+  TrueMap: {fileID: 0}
+  RevealDuration: 3
+  FadeDuration: 0.6
+  RevealCooldown: 5
 --- !u!61 &1833442054
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -95115,7 +95144,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fillImage: {fileID: 1080512251}
-  player: {fileID: 0}
   UnlockLevel: 10
   ChosenType: 2
 --- !u!1 &2040268320
