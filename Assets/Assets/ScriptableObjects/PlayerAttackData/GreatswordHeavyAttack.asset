@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: GreatswordHeavyAttack
   m_EditorClassIdentifier: 
   AnimName: Greatsword_Heavy
-  Duration: 0.5
-  HitStart: 0.12
-  HitEnd: 0.22
-  LungeSpeed: 1.5
-  Damage: 3
-  Prefab: {fileID: 4597594012428413419, guid: 2f551bfec98d1fb41b0fe5682024d686, type: 3}
+  Duration: 0.917
+  HitStart: 0.75
+  HitEnd: 1.75
+  LungeSpeed: 0
+  Damage: 15
+  SpawnForward: 0
+  Prefab: {fileID: 882982458785255627, guid: 3e769f77649cfd54daae4599c61912d8, type: 3}
+  PrefabDirections: []
+  SwingSfx: 
+  HitSfx: 

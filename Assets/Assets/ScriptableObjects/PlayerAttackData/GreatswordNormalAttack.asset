@@ -13,9 +13,29 @@ MonoBehaviour:
   m_Name: GreatswordNormalAttack
   m_EditorClassIdentifier: 
   AnimName: Greatsword_Normal
-  Duration: 0.4
-  HitStart: 0.12
-  HitEnd: 0.22
-  LungeSpeed: 1.5
-  Damage: 2
-  Prefab: {fileID: 4843126271447254351, guid: 21092229882d8dd4093d4c015a52d2e2, type: 3}
+  Duration: 0.75
+  HitStart: 0.5
+  HitEnd: 2
+  LungeSpeed: 3
+  Damage: 6
+  SpawnForward: 0
+  Prefab: {fileID: 8892472403873311889, guid: c07e7cb38edac414aa4af8886d0db3c2, type: 3}
+  PrefabDirections:
+  - direction: 0
+    rotation: {x: 0, y: 0, z: 0}
+  - direction: 1
+    rotation: {x: 0, y: 0, z: 30}
+  - direction: 2
+    rotation: {x: 0, y: 0, z: 90}
+  - direction: 3
+    rotation: {x: 0, y: 0, z: 150}
+  - direction: 4
+    rotation: {x: 0, y: 0, z: 180}
+  - direction: 5
+    rotation: {x: 0, y: 0, z: 210}
+  - direction: 6
+    rotation: {x: 0, y: 0, z: 270}
+  - direction: 7
+    rotation: {x: 0, y: 0, z: 300}
+  SwingSfx: 
+  HitSfx: 

@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: GreatswordUltimateAttack
   m_EditorClassIdentifier: 
   AnimName: Greatsword_Ultimate
-  Duration: 1
-  HitStart: 0.12
-  HitEnd: 0.22
-  LungeSpeed: 1.5
+  Duration: 1.25
+  HitStart: 0.417
+  HitEnd: 2.4
+  LungeSpeed: 0
   Damage: 30
-  Prefab: {fileID: 6715998737612387703, guid: 1898479e26c9da643ae9d83d05ee4411, type: 3}
+  SpawnForward: 0
+  Prefab: {fileID: 604676737863679331, guid: 91ae64986d00c2b45849c72e9447f90c, type: 3}
+  PrefabDirections: []
+  SwingSfx: 
+  HitSfx: 

@@ -3,6 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(menuName="Enemy/EnemyData")]
 public class EnemyData : ScriptableObject
 {
+    public string DisplayName;
     public float MaxHP;
     public float AwakenMaxHP;
     public float MoveSpeed;

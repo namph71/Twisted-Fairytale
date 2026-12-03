@@ -42,6 +42,7 @@ public class HitDealer : MonoBehaviour
     /// </summary>
     protected IDamageable GetTarget(Collider2D col)
     {
+        Debug.Log($"[HitDealer] {name} chạm {col.name} (layer {LayerMask.LayerToName(col.gameObject.layer)})", this);
         if ((hitMask.value & (1 << col.gameObject.layer)) == 0) return null;
         // owner có thể đã bị huỷ (enemy chết trước khi AOE nổ)
         if (owner != null && col.transform.IsChildOf(owner.transform)) return null;
@@ -72,4 +73,6 @@ public class HitDealer : MonoBehaviour
     public virtual bool Blockable => gameObject.layer != LayerMask.NameToLayer("Dodgeable");
 
     protected virtual void OnHit(IDamageable target) => target.TakeDamage(damage, owner, Blockable);
+    /// <summary>Quên ai đã trúng: lượt đánh mới đánh lại được mục tiêu cũ.</summary>
+    public void ClearHits() => alreadyHit.Clear();
 }

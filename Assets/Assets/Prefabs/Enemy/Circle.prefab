@@ -279,7 +279,6 @@ MonoBehaviour:
   Prefab: {fileID: 0}
   Cooldown: 6
   RequireAwaken: 0
-  CastLock: 1
   HomingPrefab: {fileID: 3704105142975958944, guid: 41f1fa619cff10f498b63e4b81a0ec95, type: 3}
 --- !u!50 &314801576247400875
 Rigidbody2D:

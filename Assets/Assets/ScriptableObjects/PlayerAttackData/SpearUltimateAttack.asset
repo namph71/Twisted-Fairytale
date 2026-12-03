@@ -17,9 +17,9 @@ MonoBehaviour:
   HitStart: 0.12
   HitEnd: 0.22
   LungeSpeed: 1.5
-  Damage: 10
+  Damage: 20
   SpawnForward: 0
-  Prefab: {fileID: 7523429129607922096, guid: 403b8e5df9c298a46b7fdb0a18ed2ef9, type: 3}
+  Prefab: {fileID: 8681450375235151308, guid: 996690a021c931c4b8820ebfa65cbfef, type: 3}
   PrefabDirections: []
   SwingSfx: 
   HitSfx: 

@@ -326,8 +326,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3699608705693823274}
-  - component: {fileID: 5763595671353742477}
   - component: {fileID: 8202822214392329999}
+  - component: {fileID: 5441768875757054393}
   m_Layer: 0
   m_Name: HealthBar
   m_TagString: Untagged
@@ -354,29 +354,6 @@ Transform:
   - {fileID: 2150615248949403522}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5763595671353742477
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6101532745666057842}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 23ce63d6a1af7f04ea277fc4cddaec3c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  target: {fileID: 0}
-  fillImage: {fileID: 0}
-  whiteImage: {fileID: 0}
-  HPText: {fileID: 0}
-  fillObject: {fileID: 2906284249250031111}
-  whiteObject: {fileID: 943820898445766025}
-  duration: 0.3
-  ease: 6
-  whiteDelay: 0.15
-  whiteDuration: 0.3
-  whiteEase: 5
 --- !u!210 &8202822214392329999
 SortingGroup:
   m_ObjectHideFlags: 0
@@ -389,6 +366,28 @@ SortingGroup:
   m_SortingLayer: 0
   m_SortingOrder: 7
   m_SortAtRoot: 0
+--- !u!114 &5441768875757054393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6101532745666057842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b986bd36d2374640bc2325a5bf726d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  duration: 0.3
+  ease: 6
+  whiteDelay: 0.15
+  whiteDuration: 0.3
+  whiteEase: 5
+  fillObject: {fileID: 2906284249250031111}
+  whiteObject: {fileID: 943820898445766025}
+  barMask: {fileID: 4806587061383419537}
+  frame: {fileID: 2150615248949403522}
+  hideWhenFull: 1
 --- !u!1 &7853381060308257315
 GameObject:
   m_ObjectHideFlags: 0

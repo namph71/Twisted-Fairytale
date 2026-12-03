@@ -94,7 +94,7 @@ public class PlayerAttackState : PlayerState
 
         // Biến cục bộ, không gán vào attackSpawned: ultimate tự sống theo UltimateAOELifespan,
         // Exit() khi hết đòn không được xoá nó (giữ như hành vi cũ của PlayerWeapon)
-        HitDealer spawned = Object.Instantiate(current.Prefab, player.AttackHitboxCenter, rot, player.transform);
+        HitDealer spawned = Object.Instantiate(current.Prefab, player.AttackHitboxCenter, rot);
         spawned.Init(player.gameObject, current.Damage * StarManager.Instance.GetStarsMultiplier(StatType.Damage) * weapon.CurrentWeaponEquipped.DamageMultiplier, player.attackHitMask, weapon.CurrentWeaponEquipped.weaponData.UltimateAOELifespan);
 
         if (spawned.TryGetComponent(out MovingProjectile projectile))
@@ -114,6 +114,6 @@ public class PlayerAttackState : PlayerState
 
     public override void Exit()
     {
-        if (attackSpawned != null) Object.Destroy(attackSpawned.gameObject);
+        
     }
 }

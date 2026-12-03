@@ -20,7 +20,7 @@ public class SpinningLines : BaseBossAbility
             {
                 // Line đầu tiên chĩa về phía player, các line sau xoay thêm angleStep mỗi lần
                 Vector2 d = enemy.TargetPlayer.Rb.position - (Vector2)enemy.transform.position;
-                float angle = Mathf.Atan2(d.y / 0.5f, d.x) * Mathf.Rad2Deg + 90f;
+                float angle = Mathf.Atan2(d.y / enemy.TargetPlayer.IsoYScale, d.x) * Mathf.Rad2Deg + 90f;
 
                 for (int i = 0; i < LineCount; i++)
                 {

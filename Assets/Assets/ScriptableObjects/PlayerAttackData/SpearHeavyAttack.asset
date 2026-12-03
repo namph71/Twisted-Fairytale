@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: SpearHeavyAttack
   m_EditorClassIdentifier: 
   AnimName: Spear_Heavy
-  Duration: 0.5
-  HitStart: 0.12
-  HitEnd: 0.22
+  Duration: 0.833
+  HitStart: 0
+  HitEnd: 1
   LungeSpeed: 1.5
-  Damage: 2
-  SpawnForward: 0
-  Prefab: {fileID: 5242934420031191614, guid: 4a577bcb4fb83e34cb3000ee31decc99, type: 3}
+  Damage: 3
+  SpawnForward: 4
+  Prefab: {fileID: 480045019516148148, guid: 9bebd602ae848da46bb224a1614968bb, type: 3}
   PrefabDirections: []
   SwingSfx: 
   HitSfx: 
