@@ -13,13 +13,29 @@ MonoBehaviour:
   m_Name: SpearNormalAttack
   m_EditorClassIdentifier: 
   AnimName: Spear_Normal
-  Duration: 0.4
-  HitStart: 0.12
-  HitEnd: 0.22
-  LungeSpeed: 1.5
-  Damage: 1
+  Duration: 0.417
+  HitStart: 0.083
+  HitEnd: 1.983
+  LungeSpeed: 4
+  Damage: 2
   SpawnForward: 0
-  Prefab: {fileID: 7177234309779502079, guid: 1ff259e84a442094dbdf32fd8e2a93b7, type: 3}
-  PrefabDirections: []
+  Prefab: {fileID: 8594988777456542516, guid: af5f76db07426334daf6ba00d673dfbd, type: 3}
+  PrefabDirections:
+  - direction: 0
+    rotation: {x: 0, y: 0, z: 0}
+  - direction: 1
+    rotation: {x: 0, y: 0, z: 30}
+  - direction: 2
+    rotation: {x: 0, y: 0, z: 90}
+  - direction: 3
+    rotation: {x: 0, y: 0, z: 150}
+  - direction: 4
+    rotation: {x: 0, y: 0, z: 180}
+  - direction: 5
+    rotation: {x: 0, y: 0, z: 210}
+  - direction: 6
+    rotation: {x: 0, y: 0, z: 270}
+  - direction: 7
+    rotation: {x: 0, y: 0, z: 330}
   SwingSfx: 
   HitSfx: 

@@ -52,7 +52,7 @@ MonoBehaviour:
   ExplodeEffect: {fileID: 1636806931387756, guid: 448e8d4f82f29da4298ec7ad31825184, type: 3}
   Speed: 35
   TurnSpeed: 180
-  isoYScale: 0.5
+  isoYScale: 0.615
   MaxLifetime: 5
   HitMask:
     serializedVersion: 2

@@ -4,6 +4,7 @@ using UnityEngine;
 public class PlayerWeapon : MonoBehaviour
 {
     public PlayerWeaponData[] WeaponEquipped;
+    public GameObject[] WeaponVisuals;
     [field: SerializeField] public PlayerWeaponInformation CurrentWeaponEquipped { get; private set; }
     private float ultimateReadyTime = -1f;
 
@@ -11,6 +12,10 @@ public class PlayerWeapon : MonoBehaviour
     public Action<float, AttackType> PerformAttack;
     private void Start()
     {
+        for (int i = 0; i < WeaponVisuals.Length; i++)
+        {
+            WeaponVisuals[i].SetActive(i == SaveManager.Instance.Data.CurrentWeaponIndex);
+        }
         ChangeWeapon(WeaponEquipped[SaveManager.Instance.Data.CurrentWeaponIndex]);
     }
     public void ChangeWeapon(PlayerWeaponData weaponData)
@@ -24,6 +29,10 @@ public class PlayerWeapon : MonoBehaviour
     {
         if (WeaponEquipped.Length <= index) return;
         ChangeWeapon(WeaponEquipped[index]);
+        for (int i = 0; i < WeaponVisuals.Length; i++)
+        {
+            WeaponVisuals[i].SetActive(i == index);
+        }
         SaveManager.Instance.Data.CurrentWeaponIndex = index;
         SaveManager.Instance.Save();
         InGameManager.Instance.ShowWeapons();
