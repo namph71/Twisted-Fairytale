@@ -117505,6 +117505,13 @@ MonoBehaviour:
   OldLevel: {fileID: 1922316347}
   NextLevel: {fileID: 433693882}
   WeaponName: {fileID: 1062994967}
+  WeaponIcons:
+  - type: 0
+    icon: {fileID: 2047114534}
+  - type: 1
+    icon: {fileID: 2141193738}
+  - type: 2
+    icon: {fileID: 1627304382}
   duration: 0.3
   ease: 6
   whiteDelay: 0.15

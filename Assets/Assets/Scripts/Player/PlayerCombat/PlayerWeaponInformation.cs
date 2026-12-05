@@ -7,7 +7,7 @@ public class PlayerWeaponInformation : MonoBehaviour
     public PlayerWeaponData weaponData;
 
     /// <summary>(XP hiện tại, XP cần lên cấp, level, tên vũ khí, nhảy ngay không tween)</summary>
-    public static event Action<float, float, int, string, bool> ChargeExperienceBar;
+    public static event Action<float, float, int, PlayerWeaponData, bool> ChargeExperienceBar;
     /// <summary>Vừa đổi sang vũ khí khác (level đã nạp xong): CooldownBar... cập nhật lại khoá kỹ năng.</summary>
     public static event Action<PlayerWeaponInformation> WeaponSwitched;
 
@@ -34,10 +34,6 @@ public class PlayerWeaponInformation : MonoBehaviour
 
     // Hệ số damage hiển thị ở bảng Stats (Weapon ×1.3...)
     public float DamageMultiplier => 1f + (level - 1) * damagePerLevel;
-
-    /// <summary>Tên hiện trên HUD: DisplayName của WeaponData nếu có, không thì tên loại vũ khí.</summary>
-    public string WeaponName => weaponData == null ? "" : weaponData.Type.ToString().ToUpper();
-
     /// <summary>
     /// PlayerWeapon gọi khi vào game và mỗi lần đổi vũ khí:
     /// gán vũ khí mới, nạp đúng level/XP của nó từ save, cập nhật thanh XP ngay.
@@ -82,5 +78,5 @@ public class PlayerWeaponInformation : MonoBehaviour
     }
 
     private void RaiseBar(bool instant) =>
-        ChargeExperienceBar?.Invoke(currentExperience, NextExperience, level, WeaponName, instant);
+        ChargeExperienceBar?.Invoke(currentExperience, NextExperience, level, weaponData, instant);
 }
