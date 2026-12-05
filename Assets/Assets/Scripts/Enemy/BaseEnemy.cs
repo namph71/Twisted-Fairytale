@@ -10,6 +10,9 @@ public class BaseEnemy : MonoBehaviour, IRespawnable
     [Tooltip("Spawner riêng của enemy này (bỏ tick isCheckpoint). Trống = hồi sinh tại vị trí đặt ban đầu")]
     [SerializeField] private Spawner homeSpawner;
     private EnemyChase enemyChase;
+    private static readonly int IdleAnimation = Animator.StringToHash("Base Layer.idle");
+    private int lastAttackAnimationFrame = -1;
+    private float lastAttackAnimationTime = float.NegativeInfinity;
     
     // ===== IRespawnable =====
     public bool IsDead { get; protected set; }
@@ -40,6 +43,7 @@ public class BaseEnemy : MonoBehaviour, IRespawnable
             else
                 Debug.LogWarning("[BaseEnemy] Scene không có SpawnerManager, enemy sẽ không hồi sinh", this);
         }
+        if (TryGetComponent(out EnemyCorpse corpse)) corpse.Show();
         gameObject.SetActive(false);
     }
 
@@ -48,6 +52,7 @@ public class BaseEnemy : MonoBehaviour, IRespawnable
         if (!IsDead) return;
         if (StoryManager.Instance != null && !StoryManager.Instance.AllowSpawn(this)) return;
 
+        if (TryGetComponent(out EnemyCorpse corpse)) corpse.Hide();
         transform.position = position;
         IsDead = false;
         gameObject.SetActive(true);
@@ -68,5 +73,18 @@ public class BaseEnemy : MonoBehaviour, IRespawnable
         {
             enemyChase.StartCoroutine(enemyChase.DoAttack());
         }
+    }
+
+    internal bool TryPlayAttackAnimation(Animator animator, int state, float minInterval)
+    {
+        if (lastAttackAnimationFrame == Time.frameCount || Time.time < lastAttackAnimationTime + minInterval ||
+            animator.IsInTransition(0)) return false;
+        int currentState = animator.GetCurrentAnimatorStateInfo(0).fullPathHash;
+        if (currentState != 0 && currentState != IdleAnimation) return false;
+
+        lastAttackAnimationFrame = Time.frameCount;
+        lastAttackAnimationTime = Time.time;
+        animator.Play(state, 0, 0f);
+        return true;
     }
 }

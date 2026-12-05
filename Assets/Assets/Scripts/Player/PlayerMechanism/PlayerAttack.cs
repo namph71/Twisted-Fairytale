@@ -20,8 +20,6 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private float lockMemory = 1.5f;
     [Tooltip("Không khoá enemy bị vật cản che (Obstacle, Wall...)")]
     [SerializeField] private LayerMask obstacleMask;
-    [Tooltip("Mục tiêu gần hơn khoảng này thì không lướt tới nữa, tránh lướt xuyên qua enemy")]
-    [SerializeField] private float lungeStopDistance = 0.6f;
 
     [Header("Hiển thị (tuỳ chọn)")]
     [Tooltip("Object đánh dấu mục tiêu, vd: vòng tròn dưới chân enemy. Không làm con của Player")]
@@ -34,6 +32,18 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private float markerMaxWidth = 4f;
 
     public Transform CurrentTarget { get; private set; }
+    private decimal fractionalDamage;
+
+    internal float ResolveDamage(float rawDamage)
+    {
+        decimal exactDamage = (decimal)rawDamage;
+        decimal baseDamage = decimal.Floor(exactDamage);
+        decimal bonus = decimal.Floor(fractionalDamage);
+
+        // Phần lẻ của đòn này chỉ được dùng từ đòn trúng kế tiếp.
+        fractionalDamage = fractionalDamage - bonus + (exactDamage - baseDamage);
+        return (float)(baseDamage + bonus);
+    }
     private readonly List<Collider2D> hits = new();
     private ContactFilter2D filter;
     private float lastAimTime = float.NegativeInfinity;
@@ -60,8 +70,8 @@ public class PlayerAttack : MonoBehaviour
     private void LateUpdate() => UpdateMarker(preview); // sau khi enemy đã di chuyển trong frame
 
     // Gọi lúc bắt đầu mỗi nhát đánh: xoay player về phía mục tiêu (làm tròn 8 hướng),
-    // trả về hướng đánh trên màn hình để lướt và đặt hitbox.
-    public Vector2 AimForAttack()
+    // hướng này được dùng cho animation và hitbox.
+    public void AimForAttack()
     {
         CurrentTarget = autoTarget ? PickTarget() : null;
         lastAimTime = Time.time;
@@ -70,13 +80,7 @@ public class PlayerAttack : MonoBehaviour
             PlayerController.Instance.SetFacing(IsoDirection.FromVector(ScreenDelta(CurrentTarget.position)));
         else
             PlayerController.Instance.UpdateFacingFromInput(); // như cũ: hướng đang bấm, đứng yên thì hướng đang nhìn
-
-        return IsoDirection.ToVector(PlayerController.Instance.Facing);
     }
-
-    // Đòn có được lướt tới không: đã sát mục tiêu thì đứng lại đánh
-    public bool ShouldLunge()
-        => CurrentTarget == null || ScreenDelta(CurrentTarget.position).magnitude > lungeStopDistance;
 
     private Transform PickTarget()
     {

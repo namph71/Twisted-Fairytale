@@ -6,6 +6,8 @@ public class HitDealer : MonoBehaviour
     protected GameObject owner;
     [field: SerializeField] public float damage { get; protected set; }
     protected LayerMask hitMask;
+    public bool RestoresStaminaOnBlock { get; set; }
+    private PlayerAttack playerAttack;
     private HashSet<IDamageable> alreadyHit = new();
     private readonly HashSet<IDamageable> ignored = new();
     // Bật lại (SetActive true) = một lượt đánh mới: quên ai đã trúng, ai đã né ở lượt trước
@@ -16,6 +18,7 @@ public class HitDealer : MonoBehaviour
     }
     public void Setup(GameObject owner, float damage, LayerMask hitMask)
     {
+        playerAttack = null;
         this.owner = owner; this.damage = damage; this.hitMask = hitMask;
     }
 
@@ -30,8 +33,15 @@ public class HitDealer : MonoBehaviour
 
     public virtual void Init(GameObject owner, float damage, LayerMask hitMask, float lifetime)
     {
+        playerAttack = null;
         this.owner = owner; this.damage = damage; this.hitMask = hitMask;
         Destroy(gameObject, lifetime);
+    }
+
+    public void InitPlayerAttack(PlayerController player, float rawDamage, float lifetime)
+    {
+        Init(player.gameObject, rawDamage, player.attackHitMask, lifetime);
+        playerAttack = player.Attack;
     }
 
     protected virtual void OnTriggerEnter2D(Collider2D col) => TryHit(col);
@@ -70,9 +80,21 @@ public class HitDealer : MonoBehaviour
         return true;
     }
     // Đòn ở layer Dodgeable (AOE) chỉ né được, không đỡ được
-    public virtual bool Blockable => gameObject.layer != LayerMask.NameToLayer("Dodgeable");
+    public virtual bool Blockable => RestoresStaminaOnBlock || gameObject.layer != LayerMask.NameToLayer("Dodgeable");
 
-    protected virtual void OnHit(IDamageable target) => target.TakeDamage(damage, owner, Blockable);
+    protected virtual void OnHit(IDamageable target)
+    {
+        if (playerAttack != null)
+        {
+            damage = playerAttack.ResolveDamage(damage);
+            playerAttack = null;
+        }
+
+        if (RestoresStaminaOnBlock && target is PlayerHP player)
+            player.ReceiveHit(damage, owner, Blockable, restoreStaminaOnBlock: true);
+        else
+            target.TakeDamage(damage, owner, Blockable);
+    }
     /// <summary>Quên ai đã trúng: lượt đánh mới đánh lại được mục tiêu cũ.</summary>
     public void ClearHits() => alreadyHit.Clear();
 }

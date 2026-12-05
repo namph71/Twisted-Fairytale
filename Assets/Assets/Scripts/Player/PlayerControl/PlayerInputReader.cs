@@ -28,7 +28,6 @@ public class PlayerInputReader : MonoBehaviour
     private float lmbPressTime = -1f; // -1 = không đang giữ
     /// <summary>Đã giữ quá mốc bấm nhanh, đang tích lực heavy.</summary>
     public bool IsChargingHeavy => lmbPressTime >= 0f && Time.time - lmbPressTime >= tapMaxTime;
-    public bool BlockHeld { get; private set; } // F đang được giữ
     private void Awake()
     {
         playerWeapon = GetComponent<PlayerWeapon>();       
@@ -61,7 +60,6 @@ public class PlayerInputReader : MonoBehaviour
             playerWeapon.PerformAttack?.Invoke(PlayerController.Instance.dashDuration, AttackType.Dash);
         }
         if (kb.fKey.wasPressedThisFrame) blockTime = Time.time; // giữ nguyên: lúc bấm xuống để vào Block
-        BlockHeld = kb.fKey.isPressed;                          // mới: giữ F thì còn block
         if (mouse != null) ReadAttackButton(mouse.leftButton);
         // Nut so 1 2 3
         if (kb.digit1Key.wasPressedThisFrame) playerWeapon.DoChangeWeapon(0);

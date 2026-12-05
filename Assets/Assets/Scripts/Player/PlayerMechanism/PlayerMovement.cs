@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 [DefaultExecutionOrder(-90)]
 public class PlayerMovement : MonoBehaviour
@@ -28,6 +29,11 @@ public class PlayerMovement : MonoBehaviour
 
     private Dir8 lastDiagonal;
     private float lastDiagonalTime = float.NegativeInfinity;
+    private Vector2 knockbackVelocity;
+    private float knockbackRemaining;
+    private bool carryKnockbackMomentum;
+    private float knockbackDeceleration;
+    private readonly List<RaycastHit2D> knockbackContacts = new();
 
     private void Awake()
     {
@@ -74,9 +80,73 @@ public class PlayerMovement : MonoBehaviour
     public void SetVelocity(Vector2 v) => Rb.linearVelocity = BlockByObstacles(v);
     public void StopMovement() => Rb.linearVelocity = Vector2.zero;
 
+    public void KnockBack(Vector2 direction, float speed, float duration, bool carryMomentum = false)
+    {
+        if (knockbackRemaining > 0f && !carryMomentum &&
+            (carryKnockbackMomentum || speed * speed < knockbackVelocity.sqrMagnitude)) return;
+        if (direction.sqrMagnitude < 0.000001f)
+            direction = -IsoDirection.ToVector(Facing);
+        knockbackVelocity = direction.normalized * speed;
+        knockbackRemaining = duration;
+        carryKnockbackMomentum = carryMomentum;
+        if (carryMomentum) knockbackDeceleration = speed * 0.45f / duration;
+    }
+
+    public void ApplyKnockback()
+    {
+        if (knockbackRemaining <= 0f) return;
+
+        if (carryKnockbackMomentum)
+            ApplyInertialKnockback();
+        else
+            SetVelocity(knockbackVelocity);
+        knockbackRemaining -= Time.fixedDeltaTime;
+    }
+
+    private void ApplyInertialKnockback()
+    {
+        float step = Time.fixedDeltaTime;
+        Vector2 origin = Rb.position;
+        float travel = knockbackVelocity.magnitude * Mathf.Min(step, knockbackRemaining);
+        Vector2 direction = knockbackVelocity.normalized;
+        var filter = new ContactFilter2D { useTriggers = true };
+        filter.SetLayerMask(obstacleMask);
+        knockbackContacts.Clear();
+        Physics2D.CircleCast(origin, moveRadius, direction, filter, knockbackContacts, travel + skinWidth);
+
+        Vector2 wallNormal = Vector2.zero;
+        float nearest = float.PositiveInfinity;
+        foreach (RaycastHit2D hit in knockbackContacts)
+        {
+            Vector2 normal = hit.normal;
+            if (hit.distance <= 0f)
+            {
+                Vector2 fromWall = origin - hit.collider.ClosestPoint(origin);
+                if (fromWall.sqrMagnitude > 0.000001f) normal = fromWall.normalized;
+            }
+
+            if (hit.distance >= nearest || Vector2.Dot(direction, normal) >= -0.001f) continue;
+            nearest = hit.distance;
+            wallNormal = normal;
+        }
+
+        if (wallNormal != Vector2.zero)
+        {
+            travel = Mathf.Min(travel, Mathf.Max(0f, nearest - skinWidth));
+            float intoWall = Vector2.Dot(knockbackVelocity, wallNormal);
+            knockbackVelocity -= intoWall * wallNormal;
+            if (knockbackVelocity.sqrMagnitude < intoWall * intoWall * 0.04f)
+                knockbackVelocity -= intoWall * 0.25f * wallNormal;
+        }
+
+        Rb.linearVelocity = direction * (travel / step);
+        knockbackVelocity = Vector2.MoveTowards(knockbackVelocity, Vector2.zero, knockbackDeceleration * step);
+    }
+
     // Dịch chuyển tức thì (hồi sinh, cổng dịch chuyển...): không bị vật cản chặn
     public void Teleport(Vector2 position)
     {
+        knockbackRemaining = 0f;
         Rb.position = position;
         transform.position = position;
         StopMovement();
