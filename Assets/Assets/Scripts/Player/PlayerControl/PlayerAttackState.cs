@@ -2,7 +2,7 @@
 
 /// <summary>
 /// Đòn đánh 1 nhát, chia 3 pha theo thời gian:
-///   [0, hitStart)        vung tay
+///   [0, hitStart)        vung tay, nhích tới nếu đòn có tốc độ lao
 ///   [hitStart, hitEnd]   hitbox bật - gây damage (mỗi mục tiêu tối đa 1 lần / nhát)
 ///   (hitEnd, duration)   hồi chiêu  - có thể dash/dodge để ngắt hồi chiêu
 /// </summary>
@@ -103,7 +103,9 @@ public class PlayerAttackState : PlayerState
 
     public override void PhysicsUpdate()
     {
-        if (player.HasMoveInput) player.MoveInDirection(player.RawMove, player.runSpeed);
+        if (StateTime < current.HitEnd && current.LungeSpeed > 0f && player.Attack.ShouldLunge())
+            player.MoveInDirection(IsoDirection.ToVector(player.Facing), current.LungeSpeed);
+        else if (player.HasMoveInput) player.MoveInDirection(player.RawMove, player.runSpeed);
         else player.StopMovement();
     }
 }
