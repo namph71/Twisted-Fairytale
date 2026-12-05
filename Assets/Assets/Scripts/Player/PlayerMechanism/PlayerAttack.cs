@@ -20,6 +20,8 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private float lockMemory = 1.5f;
     [Tooltip("Không khoá enemy bị vật cản che (Obstacle, Wall...)")]
     [SerializeField] private LayerMask obstacleMask;
+    [Tooltip("Dừng lao tới khi đã sát mục tiêu")]
+    [SerializeField] private float lungeStopDistance = 0.6f;
 
     [Header("Hiển thị (tuỳ chọn)")]
     [Tooltip("Object đánh dấu mục tiêu, vd: vòng tròn dưới chân enemy. Không làm con của Player")]
@@ -81,6 +83,9 @@ public class PlayerAttack : MonoBehaviour
         else
             PlayerController.Instance.UpdateFacingFromInput(); // như cũ: hướng đang bấm, đứng yên thì hướng đang nhìn
     }
+
+    public bool ShouldLunge()
+        => CurrentTarget == null || ScreenDelta(CurrentTarget.position).magnitude > lungeStopDistance;
 
     private Transform PickTarget()
     {
