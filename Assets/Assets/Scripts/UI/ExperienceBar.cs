@@ -1,7 +1,15 @@
 ﻿using DG.Tweening;
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+
+[Serializable]
+public struct WeaponIcon
+{
+    public WeaponType type;
+    public GameObject icon;
+}
 
 public class ExperienceBar : MonoBehaviour
 {
@@ -11,6 +19,7 @@ public class ExperienceBar : MonoBehaviour
     [SerializeField] private TextMeshProUGUI NextLevel;
     [Tooltip("Chữ tên vũ khí (SWORD, GREATSWORD...)")]
     [SerializeField] private TextMeshProUGUI WeaponName;
+    [SerializeField] private WeaponIcon[] WeaponIcons;
     [Header("Tween")]
     [SerializeField] private float duration = 0.3f;
     [SerializeField] private Ease ease = Ease.OutQuad;
@@ -22,7 +31,7 @@ public class ExperienceBar : MonoBehaviour
     private void OnEnable() => PlayerWeaponInformation.ChargeExperienceBar += OnExperienceChanged;
     private void OnDisable() => PlayerWeaponInformation.ChargeExperienceBar -= OnExperienceChanged;
 
-    private void OnExperienceChanged(float current, float next, int level, string weaponName, bool instant)
+    private void OnExperienceChanged(float current, float next, int level, PlayerWeaponData weaponData, bool instant)
     {
         float ratio = next > 0f ? Mathf.Clamp01(current / next) : 0f;
 
@@ -47,6 +56,10 @@ public class ExperienceBar : MonoBehaviour
 
         OldLevel.text = level.ToString();
         NextLevel.text = (level + 1).ToString();
-        if (WeaponName != null) WeaponName.text = weaponName;
+        if (WeaponName != null) WeaponName.text = weaponData.Type.ToString().ToUpper();
+        foreach (var weaponIcon in WeaponIcons)
+        {
+            weaponIcon.icon.SetActive(weaponIcon.type == weaponData.Type);
+        }
     }
 }
