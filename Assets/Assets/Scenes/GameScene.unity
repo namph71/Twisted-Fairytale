@@ -4108,7 +4108,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &31044274
 Transform:
   m_ObjectHideFlags: 0
@@ -13748,6 +13748,7 @@ MonoBehaviour:
   - {fileID: 921878971}
   - {fileID: 1367498089}
   <CurrentWeaponEquipped>k__BackingField: {fileID: 1076703670}
+  switchCooldown: 1
 --- !u!114 &135560502
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13789,7 +13790,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isoYScale: 0.615
-  snapTo8Directions: 1
+  snapTo8Directions: 0
   startFacing: 2
   diagonalReleaseGrace: 0.08
   obstacleMask:
@@ -43924,8 +43925,8 @@ EdgeCollider2D:
   - {x: -122.808365, y: 109.45073}
   - {x: -130.8454, y: 114.67992}
   - {x: -139.1838, y: 109.266975}
-  - {x: -147.74295, y: 114.81209}
-  - {x: -155.7999, y: 109.51205}
+  - {x: -147.70377, y: 115.869644}
+  - {x: -155.72156, y: 110.92213}
   - {x: -164.31747, y: 114.957375}
   - {x: -172.73799, y: 109.60137}
   - {x: -196.85924, y: 125.121925}
@@ -46770,6 +46771,7 @@ GameObject:
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
+  - component: {fileID: 519420033}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -46895,6 +46897,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &519420033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8f29343273c4ae4daa5aba20509c922, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cam: {fileID: 519420031}
+  normalSize: 12
+  bossSize: 20
+  smoothTime: 0.5
 --- !u!1 &522457310
 GameObject:
   m_ObjectHideFlags: 0
@@ -117353,6 +117371,7 @@ MonoBehaviour:
   whiteImage: {fileID: 1412603250}
   OldLevel: {fileID: 1922316347}
   NextLevel: {fileID: 433693882}
+  WeaponName: {fileID: 1062994967}
   duration: 0.3
   ease: 6
   whiteDelay: 0.15

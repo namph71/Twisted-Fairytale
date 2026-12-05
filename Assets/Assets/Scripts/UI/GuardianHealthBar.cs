@@ -5,6 +5,7 @@ using UnityEngine;
 /// Thanh máu Guardian ở đỉnh HUD, kèm tên. Bật/tắt bằng SetActive để Vertical Layout Group tự dồn chỗ.
 /// Guardian nào phát hiện người chơi (RangeDetection tick Do Call Guardian Bar) thì thanh hiện máu của con đó.
 /// Để object thanh BẬT sẵn trong scene: nó tự đăng ký sự kiện rồi tự tắt khi vào game.
+/// Thu nhỏ camera khi gặp boss, phóng to camera khi không gặp boss
 /// </summary>
 public class GuardianHealthBar : UIHealthBar
 {

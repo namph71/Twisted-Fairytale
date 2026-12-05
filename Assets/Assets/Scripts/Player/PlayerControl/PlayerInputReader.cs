@@ -45,8 +45,7 @@ public class PlayerInputReader : MonoBehaviour
         if (kb.sKey.isPressed) y -= 1f;
         if (kb.wKey.isPressed) y += 1f;
         Vector2 raw = new Vector2(x, y);
-        // W = lên-phải, A = lên-trái, S = xuống-trái, D = xuống-phải. ClampMagnitude: bấm 2 phím vẫn dài 1
-        Move = Vector2.ClampMagnitude(new Vector2(raw.x + raw.y, raw.y - raw.x) * 0.70710678f, 1f);
+        Move = Vector2.ClampMagnitude(raw, 1f);
         if (kb.cKey.wasPressedThisFrame)
         {
             if (PlayerController.Instance.currentStateName == "PlayerRunState" || PlayerController.Instance.currentStateName == "PlayerDashState")

@@ -1,10 +1,16 @@
 ﻿using System;
 using UnityEngine;
+
 [DefaultExecutionOrder(50)]
 public class PlayerWeaponInformation : MonoBehaviour
 {
     public PlayerWeaponData weaponData;
-    public static event Action<float, float, int> ChargeExperienceBar;
+
+    /// <summary>(XP hiện tại, XP cần lên cấp, level, tên vũ khí, nhảy ngay không tween)</summary>
+    public static event Action<float, float, int, string, bool> ChargeExperienceBar;
+    /// <summary>Vừa đổi sang vũ khí khác (level đã nạp xong): CooldownBar... cập nhật lại khoá kỹ năng.</summary>
+    public static event Action<PlayerWeaponInformation> WeaponSwitched;
+
     [Header("Experience")]
     [SerializeField] private float currentExperience;
     [SerializeField] private int level = 1;
@@ -29,9 +35,27 @@ public class PlayerWeaponInformation : MonoBehaviour
     // Hệ số damage hiển thị ở bảng Stats (Weapon ×1.3...)
     public float DamageMultiplier => 1f + (level - 1) * damagePerLevel;
 
+    /// <summary>Tên hiện trên HUD: DisplayName của WeaponData nếu có, không thì tên loại vũ khí.</summary>
+    public string WeaponName => weaponData == null ? "" : weaponData.Type.ToString().ToUpper();
+
+    /// <summary>
+    /// PlayerWeapon gọi khi vào game và mỗi lần đổi vũ khí:
+    /// gán vũ khí mới, nạp đúng level/XP của nó từ save, cập nhật thanh XP ngay.
+    /// </summary>
+    public void SetWeapon(PlayerWeaponData data)
+    {
+        weaponData = data;
+        WeaponLevel saved = SaveManager.Instance != null ? SaveManager.Instance.GetWeapon(data.Type) : null;
+        level = saved != null ? saved.Level : 1;
+        currentExperience = saved != null ? saved.Experience : 0f;
+
+        RaiseBar(instant: true); // đổi vũ khí: thanh nhảy ngay về XP của vũ khí mới, không tween
+        WeaponSwitched?.Invoke(this);
+    }
+
     public void AddExperience(float amount)
     {
-        if (IsMaxLevel) return;
+        if (IsMaxLevel || weaponData == null) return;
 
         currentExperience += amount;
 
@@ -47,23 +71,16 @@ public class PlayerWeaponInformation : MonoBehaviour
         if (IsMaxLevel) currentExperience = 0;
         SaveManager.Instance.SetWeaponProgress(weaponData.Type, level, currentExperience);
     }
-    private void Start()
-    {
-        currentExperience = SaveManager.Instance.Data.WeaponLevels.Find(w => w.Type == weaponData.Type).Experience;
-        level = SaveManager.Instance.Data.WeaponLevels.Find(w => w.Type == weaponData.Type).Level;
-        ChargeExperienceBar?.Invoke(currentExperience, NextExperience, level);
-    }
-    private void OnEnable()
-    {
-        BaseEnemy.GiveWeaponExperience += OnExperienceGained;
-    }
-    private void OnDisable()
-    {
-        BaseEnemy.GiveWeaponExperience -= OnExperienceGained;
-    }
+
+    private void OnEnable() => BaseEnemy.GiveWeaponExperience += OnExperienceGained;
+    private void OnDisable() => BaseEnemy.GiveWeaponExperience -= OnExperienceGained;
+
     private void OnExperienceGained(float amount)
     {
         AddExperience(amount);
-        ChargeExperienceBar?.Invoke(currentExperience, NextExperience, level);
+        RaiseBar(instant: false);
     }
+
+    private void RaiseBar(bool instant) =>
+        ChargeExperienceBar?.Invoke(currentExperience, NextExperience, level, WeaponName, instant);
 }

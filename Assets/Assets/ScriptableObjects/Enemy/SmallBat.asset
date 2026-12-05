@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 420a85bc3947cb149a66a34ddaad1c31, type: 3}
   m_Name: SmallBat
   m_EditorClassIdentifier: 
+  DisplayName: 
   MaxHP: 15
   AwakenMaxHP: 50
   MoveSpeed: 4
   canRespawn: 1
   RespawnCooldown: 30
-  WeaponExperience: 9999
+  WeaponExperience: 45

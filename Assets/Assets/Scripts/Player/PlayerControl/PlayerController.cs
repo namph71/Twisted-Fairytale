@@ -273,6 +273,7 @@ public class PlayerController : MonoBehaviour, IRespawnable
     /// <summary>Đòn ứng với nút vừa bấm (heavy ưu tiên), null nếu không bấm gì.</summary>
     public PlayerAttackData ConsumeAttackInput()
     {
+        if (!Weapon.CanAttack) return null; // vừa đổi vũ khí: Normal/Heavy đang hồi chiêu
         if (Input.ConsumeHeavyAttack()) return heavyAttack;
         if (Input.ConsumeAttack()) return normalAttack;
         return null;

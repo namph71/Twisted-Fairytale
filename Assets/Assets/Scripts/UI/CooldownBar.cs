@@ -24,18 +24,21 @@ public class CooldownBar : MonoBehaviour
     private IEnumerator Start()
     {
         player.PerformAttack += OnCooldownChanged;
+        player.CooldownForced += OnCooldownForced;
         player.CurrentWeaponEquipped.DoLevelUp += OnLevelUp;
+        PlayerWeaponInformation.WeaponSwitched += OnWeaponSwitched;
 
         // Đợi 1 frame: level được nạp từ save trong Start của script khác, có thể chạy sau script này
         yield return null;
-        lastLevel = player.CurrentWeaponEquipped.Level;
-        RefreshLock();
+        SyncWithWeapon();
     }
 
     private void OnDestroy()
     {
+        PlayerWeaponInformation.WeaponSwitched -= OnWeaponSwitched;
         if (player == null) return;
         player.PerformAttack -= OnCooldownChanged;
+        player.CooldownForced -= OnCooldownForced;
         if (player.CurrentWeaponEquipped != null)
             player.CurrentWeaponEquipped.DoLevelUp -= OnLevelUp;
     }
@@ -47,16 +50,32 @@ public class CooldownBar : MonoBehaviour
         fillImage.fillAmount = IsUnlocked ? 0f : 1f;
     }
 
-    /// <summary>Gọi khi đổi vũ khí: lấy lại level của vũ khí mới để lần lên level sau không phát nhầm.</summary>
+    /// <summary>Lấy lại level của vũ khí đang cầm để lần lên level sau không phát nhầm tiếng mở khoá.</summary>
     public void SyncWithWeapon()
     {
         lastLevel = player.CurrentWeaponEquipped.Level;
         RefreshLock();
     }
 
+    // Đổi vũ khí: vẽ lại khoá theo level của vũ khí mới (hồi chiêu do CooldownForced lo ngay sau đó)
+    private void OnWeaponSwitched(PlayerWeaponInformation info) => SyncWithWeapon();
+
+    // Tung chiêu bình thường: chỉ bắt đầu hồi khi đang không hồi dở
     private void OnCooldownChanged(float cooldown, AttackType type)
     {
         if (type != ChosenType || !IsUnlocked || fillImage.fillAmount != 0) return;
+        PlayCooldown(cooldown);
+    }
+
+    // Đổi vũ khí: chạy lại từ đầu dù đang hồi dở
+    private void OnCooldownForced(float cooldown, AttackType type)
+    {
+        if (type != ChosenType || !IsUnlocked) return;
+        PlayCooldown(cooldown);
+    }
+
+    private void PlayCooldown(float cooldown)
+    {
         fillImage.DOKill();
         if (cooldown <= 0f) { fillImage.fillAmount = 0f; return; } // không có cooldown: không cần hiện
 
@@ -67,7 +86,6 @@ public class CooldownBar : MonoBehaviour
     private void OnLevelUp(int level)
     {
         // Chỉ phát đúng lần vượt qua mốc: trước đó chưa đủ level, giờ đã đủ
-        // (dùng < và >= để vẫn đúng khi 1 lần nhận XP lớn nhảy nhiều level cùng lúc)
         if (lastLevel < UnlockLevel && level >= UnlockLevel)
         {
             SoundManager.Instance?.PlayUI(SoundManager.Instance.SkillUnlock_Sound);
