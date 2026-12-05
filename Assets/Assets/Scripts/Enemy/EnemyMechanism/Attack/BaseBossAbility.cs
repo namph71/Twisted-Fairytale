@@ -7,6 +7,10 @@ public class BaseBossAbility : MonoBehaviour
     [SerializeField] protected float Cooldown;
     [SerializeField] protected bool RequireAwaken;
     protected BaseEnemy enemy;
+    protected bool UsesGuardianHealthPhases => enemy.enemyData.UseGuardianHealthPhases;
+    protected bool IsEnraged => health != null && health.IsEnraged;
+    protected float MinAttackAnimationInterval => UsesGuardianHealthPhases && !IsEnraged ? 5f : 0f;
+    private EnemyHP health;
 
     /// <summary>Chiêu được phép dùng ở giai đoạn câu chuyện hiện tại không.</summary>
     protected bool CanUse =>
@@ -15,6 +19,7 @@ public class BaseBossAbility : MonoBehaviour
     protected virtual void Awake()
     {
         enemy = GetComponent<BaseEnemy>();
+        health = GetComponent<EnemyHP>();
     }
 
     protected virtual void OnEnable()

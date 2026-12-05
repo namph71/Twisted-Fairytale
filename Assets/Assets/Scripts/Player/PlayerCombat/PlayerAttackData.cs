@@ -17,7 +17,6 @@ public class PlayerAttackData : ScriptableObject
     public float Duration = 0.4f;
     public float HitStart = 0.12f;
     public float HitEnd = 0.22f;
-    public float LungeSpeed = 1.5f;
     public float Damage = 1;
     public float SpawnForward = 0f;
     public HitDealer Prefab;

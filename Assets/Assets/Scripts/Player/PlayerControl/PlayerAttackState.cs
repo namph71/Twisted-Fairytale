@@ -1,21 +1,20 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 /// <summary>
 /// Đòn đánh 1 nhát, chia 3 pha theo thời gian:
-///   [0, hitStart)        vung tay  - lướt nhẹ tới trước
+///   [0, hitStart)        vung tay
 ///   [hitStart, hitEnd]   hitbox bật - gây damage (mỗi mục tiêu tối đa 1 lần / nhát)
-///   (hitEnd, duration)   hồi chiêu  - từ attackCancelTime được nối đòn hoặc dash/dodge huỷ
+///   (hitEnd, duration)   hồi chiêu  - có thể dash/dodge để ngắt hồi chiêu
 /// </summary>
 public class PlayerAttackState : PlayerState
 {
-    private Vector2 dir;
     private PlayerAttackData current;
-    private HitDealer attackSpawned;
     private bool hasSpawnedAttack;
     private bool isUltimate;
     private readonly PlayerWeapon weapon;
     private bool IsHeavy => current == weapon.CurrentWeaponEquipped.weaponData.HeavyAttack;
+    private float RawDamage => current.Damage * StarManager.Instance.GetStarsMultiplier(StatType.Damage) *
+                               weapon.CurrentWeaponEquipped.DamageMultiplier;
     public PlayerAttackState(PlayerController p, PlayerStateMachine m) : base(p, m)
     {
         weapon = p.GetComponent<PlayerWeapon>();
@@ -33,7 +32,7 @@ public class PlayerAttackState : PlayerState
     private void BeginSwing()
     {
         base.Enter();
-        dir = player.Attack.AimForAttack();
+        player.Attack.AimForAttack();
         hasSpawnedAttack = false;
         player.PlayAnimation(current.AnimName, restart: true);
         player.currentStateName = "Attack";
@@ -58,9 +57,8 @@ public class PlayerAttackState : PlayerState
             else SpawnNormal();
         }
 
-        if (StateTime < current.Duration) return; // đòn chưa xong: bỏ qua mọi input
-
-        if (player.TryEvade()) return;
+        if (StateTime >= Mathf.Min(current.HitEnd, current.Duration) && player.TryEvade()) return;
+        if (StateTime < current.Duration) return;
         var next = player.ConsumeAttackInput();
         if (next != null)
         {
@@ -76,9 +74,8 @@ public class PlayerAttackState : PlayerState
     {
         Vector2 forward = IsoDirection.ToIso(IsoDirection.ToVector(player.Facing), player.IsoYScale);
         Vector2 spawnPos = player.AttackHitboxCenter + forward * current.SpawnForward;
-        attackSpawned = Object.Instantiate(current.Prefab, spawnPos, current.GetRotation(player.Facing), player.transform);
-        attackSpawned.Init(player.gameObject, current.Damage * StarManager.Instance.GetStarsMultiplier(StatType.Damage) * weapon.CurrentWeaponEquipped.DamageMultiplier, player.attackHitMask,
-            current.HitEnd - current.HitStart);
+        HitDealer spawned = Object.Instantiate(current.Prefab, spawnPos, current.GetRotation(player.Facing), player.transform);
+        spawned.InitPlayerAttack(player, RawDamage, current.HitEnd - current.HitStart);
     }
 
     // Ultimate: hướng chính xác tới mục tiêu, giống đoạn cũ trong PlayerWeapon.PerformUltimate
@@ -92,10 +89,9 @@ public class PlayerAttackState : PlayerState
         float angle = Mathf.Atan2(worldDir.y, worldDir.x) * Mathf.Rad2Deg - 90f; // -90 vì beam nằm dọc trục Y
         Quaternion rot = Quaternion.Euler(0f, 0f, angle);
 
-        // Biến cục bộ, không gán vào attackSpawned: ultimate tự sống theo UltimateAOELifespan,
-        // Exit() khi hết đòn không được xoá nó (giữ như hành vi cũ của PlayerWeapon)
+        // Ultimate giữ thời gian tồn tại riêng theo UltimateAOELifespan.
         HitDealer spawned = Object.Instantiate(current.Prefab, player.AttackHitboxCenter, rot);
-        spawned.Init(player.gameObject, current.Damage * StarManager.Instance.GetStarsMultiplier(StatType.Damage) * weapon.CurrentWeaponEquipped.DamageMultiplier, player.attackHitMask, weapon.CurrentWeaponEquipped.weaponData.UltimateAOELifespan);
+        spawned.InitPlayerAttack(player, RawDamage, weapon.CurrentWeaponEquipped.weaponData.UltimateAOELifespan);
 
         if (spawned.TryGetComponent(out MovingProjectile projectile))
         {
@@ -107,13 +103,7 @@ public class PlayerAttackState : PlayerState
 
     public override void PhysicsUpdate()
     {
-        // Đã sát mục tiêu thì đứng lại đánh, không lướt xuyên qua enemy
-        if (StateTime < current.HitEnd && player.Attack.ShouldLunge()) player.MoveInDirection(dir, current.LungeSpeed);
+        if (player.HasMoveInput) player.MoveInDirection(player.RawMove, player.runSpeed);
         else player.StopMovement();
-    }
-
-    public override void Exit()
-    {
-        
     }
 }

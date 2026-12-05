@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Guardian1
   m_EditorClassIdentifier: 
   DisplayName: Darkar
-  MaxHP: 50
-  AwakenMaxHP: 1000
+  MaxHP: 200
+  AwakenMaxHP: 200
+  UseGuardianHealthPhases: 1
   MoveSpeed: 0
   canRespawn: 1
   RespawnCooldown: 120

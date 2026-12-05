@@ -5,7 +5,9 @@ using UnityEngine.InputSystem;
 
 public class EnemyHP : MonoBehaviour, IDamageable, IHealth
 {
+    private const float EnrageHealthFraction = 0.5f;
     private float HP;
+    public bool IsEnraged { get; private set; }
     [SerializeField] private Color HurtColor;
     [SerializeField] private GameObject HitEffect;
     private BaseEnemy enemy;
@@ -59,6 +61,13 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
             enemy.Die();
             return;
         }
+        if (enemy.enemyData.UseGuardianHealthPhases && !IsEnraged && HP <= MaxHealth * EnrageHealthFraction)
+        {
+            IsEnraged = true;
+            if (source != null && source.GetComponentInParent<PlayerController>() is PlayerController attacker && !attacker.IsDead)
+                attacker.Movement.KnockBack(attacker.Rb.position - (Vector2)transform.position, 68f, 0.825f,
+                    carryMomentum: true);
+        }
         HealthChanged?.Invoke(HP, MaxHealth, false);
         if (hurtRoutine != null) StopCoroutine(hurtRoutine);
         hurtRoutine = StartCoroutine(HurtEffect());
@@ -73,6 +82,7 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
     /// <summary>Đầy máu theo giai đoạn hiện tại (hồi sinh, bước vào góc nhìn thật).</summary>
     public void ResetHealth()
     {
+        IsEnraged = false;
         HP = MaxHealth;
         HealthChanged?.Invoke(HP, MaxHealth, false);
     }
