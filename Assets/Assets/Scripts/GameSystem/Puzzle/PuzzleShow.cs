@@ -25,6 +25,7 @@ public class PuzzleShow : MonoBehaviour
     [Header("Hé lộ góc nhìn thật")]
     [Tooltip("Map góc nhìn thật, đặt đè lên map hiện tại (để tắt sẵn cũng được)")]
     [SerializeField] private GameObject TrueMap;
+    [SerializeField] private GameObject FalseMap;
     [Tooltip("Thời gian giữ map thật trước khi mờ đi")]
     [SerializeField] private float RevealDuration = 3f;
     [SerializeField] private float FadeDuration = 0.6f;
@@ -39,6 +40,7 @@ public class PuzzleShow : MonoBehaviour
     {
         if (PuzzleMissionUI != null) PuzzleMissionUI.SetActive(false);
         if (TrueMap != null) TrueMap.SetActive(false);
+        if (FalseMap != null) FalseMap.SetActive(true);
     }
 
     private void OnEnable()
@@ -98,15 +100,21 @@ public class PuzzleShow : MonoBehaviour
 
     private IEnumerator Reveal()
     {
+        // Hiện: FalseMap vẫn đặc ở dưới, TrueMap mờ dần phủ lên
         TrueMap.SetActive(true);
         Fade(0f, 1f);
         SoundManager.Instance.PlaySFX(SoundManager.Instance.MapReveal_Sound);
-        yield return new WaitForSeconds(FadeDuration + RevealDuration);
+        yield return new WaitForSeconds(FadeDuration);
+        FalseMap.SetActive(false);              // TrueMap đã đặc hẳn mới tắt map dưới
 
+        yield return new WaitForSeconds(RevealDuration);
+
+        // Ẩn: bật FalseMap lại phía dưới trước, rồi TrueMap mới mờ đi
+        FalseMap.SetActive(true);
         Fade(1f, 0f);
         yield return new WaitForSeconds(FadeDuration);
-
         TrueMap.SetActive(false);
+
         nextRevealTime = Time.time + RevealCooldown;
         revealRoutine = null;
     }

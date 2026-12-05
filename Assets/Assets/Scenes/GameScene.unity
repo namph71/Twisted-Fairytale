@@ -13771,7 +13771,6 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 256
-  lungeStopDistance: 0.6
   targetMarker: {fileID: 2063950572}
   autoMarkerSize: 1
   markerWidthFactor: 0.6
@@ -13942,7 +13941,6 @@ MonoBehaviour:
   blockDuration: 2
   blockStartCost: 0
   blockHitCost: 5
-  blockMinTime: 0.3
   blockShield: {fileID: 1416518358}
   blockHitVFX: {fileID: 8039240782379786856, guid: 6a31a9fc533fe3f4096ce870efc57859, type: 3}
   deathSequenceTime: 1.5
@@ -79873,6 +79871,7 @@ MonoBehaviour:
   Blockers: {fileID: 1172831645}
   DoHideObjects: 0
   TrueMap: {fileID: 1417595834}
+  FalseMap: {fileID: 1747798148}
   RevealDuration: 2
   FadeDuration: 0.6
   RevealCooldown: 5
@@ -97038,6 +97037,7 @@ MonoBehaviour:
   Blockers: {fileID: 1259200838}
   DoHideObjects: 1
   TrueMap: {fileID: 1417595834}
+  FalseMap: {fileID: 1747798148}
   RevealDuration: 2
   FadeDuration: 0.6
   RevealCooldown: 5
@@ -97553,6 +97553,7 @@ MonoBehaviour:
   Blockers: {fileID: 1667358237}
   DoHideObjects: 0
   TrueMap: {fileID: 1417595834}
+  FalseMap: {fileID: 1747798148}
   RevealDuration: 1
   FadeDuration: 0.3
   RevealCooldown: 5
