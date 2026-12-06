@@ -26,6 +26,8 @@ public class HomingProjectile : MonoBehaviour
     private bool knockbackOnHit;
     private bool unblockable;
     public event Action<bool> BlockResolved;
+    private float extraBlockStaminaCost;
+    private Action onReflected;
     private bool isFragment;
     private float fragmentArmedAt;
     private bool reflected;
@@ -100,6 +102,12 @@ public class HomingProjectile : MonoBehaviour
         }
     }
 
+    internal void SetReflectionFollowUp(float staminaSurcharge, Action onSuccessfulReflection)
+    {
+        extraBlockStaminaCost = staminaSurcharge;
+        onReflected = onSuccessfulReflection;
+    }
+
     private void ResolveBlock(bool blocked)
     {
         var resolved = BlockResolved;
@@ -148,9 +156,16 @@ public class HomingProjectile : MonoBehaviour
             float previousHealth = playerHealth != null ? playerHealth.CurrentHealth : 0f;
             if (playerHealth != null)
             {
-                bool canCounter = playerHealth.ReceiveHit(Damage, Source, blockable: !unblockable);
+                bool canCounter = playerHealth.ReceiveHit(Damage, Source, blockable: !unblockable,
+                    extraBlockStaminaCost: extraBlockStaminaCost);
                 ResolveBlock(canCounter);
-                if (canCounter && ReflectToShooter(playerHealth.gameObject)) return;
+                if (canCounter && ReflectToShooter(playerHealth.gameObject))
+                {
+                    var followUp = onReflected;
+                    onReflected = null;
+                    followUp?.Invoke();
+                    return;
+                }
             }
             else
             {

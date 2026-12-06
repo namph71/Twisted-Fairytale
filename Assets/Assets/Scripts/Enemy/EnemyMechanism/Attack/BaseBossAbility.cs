@@ -16,6 +16,9 @@ public class BaseBossAbility : MonoBehaviour
         health != null && health.CurrentHealth < health.MaxHealth * 0.5f;
     protected float MinAttackAnimationInterval => UsesGuardianHealthPhases && !IsEnraged ? 5f : 0f;
     private EnemyHP health;
+    private ActivateOrbs orbPhase;
+    protected bool IsOrbBoss => orbPhase != null;
+    protected bool HasOrbUpgrade => orbPhase != null && orbPhase.IsUpgraded;
 
     /// <summary>Kiểm tra giai đoạn câu chuyện và thời gian chờ sau khi phát hiện mục tiêu.</summary>
     protected bool CanUse =>
@@ -28,6 +31,7 @@ public class BaseBossAbility : MonoBehaviour
         animator = GetComponent<Animator>();
         sideSwitch = GetComponent<GuardianSideSwitch>();
         health = GetComponent<EnemyHP>();
+        orbPhase = GetComponent<ActivateOrbs>();
     }
 
     protected bool TryBeginPositionedAttack() => sideSwitch == null || sideSwitch.TryBeginAttack(this);
@@ -49,15 +53,20 @@ public class BaseBossAbility : MonoBehaviour
     {
         while (true)
         {
-            if (CanUse && enemy.TargetPlayer != null && TryBeginPositionedAttack())
+            if (CanUse && enemy.TargetPlayer != null &&
+                (sideSwitch == null ? TryStartStandardAttackAnimation() : TryBeginPositionedAttack()))
             {
                 if (sideSwitch != null) yield return sideSwitch.PrepareAttack();
                 if (sideSwitch != null && enemy.TargetPlayer != null) yield return sideSwitch.PlayAttack();
                 var target = enemy.TargetPlayer;
                 if (target != null && !target.IsDead)
                 {
-                    HitDealer attackSpawned = Instantiate(Prefab, target.AttackHitboxCenter, Prefab.transform.rotation);
+                    Vector2 center = IsOrbBoss ? target.Rb.position : target.AttackHitboxCenter;
+                    HitDealer attackSpawned = Instantiate(Prefab, center, Prefab.transform.rotation);
+                    if (HasOrbUpgrade && Random.value < 0.5f && attackSpawned.TryGetComponent(out BeamArmGroup beams))
+                        beams.ArrangeRandomLines(center);
                     attackSpawned.Init(enemy.gameObject, Prefab.damage, enemy.attackHitMask, 1f);
+                    attackSpawned.RestoresStaminaOnBlock = IsOrbBoss;
                 }
                 if (sideSwitch != null) yield return sideSwitch.FinishAttack(this);
                 yield return new WaitForSeconds(Cooldown);

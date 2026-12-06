@@ -67,6 +67,7 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
         {
             HP = 0;
             enemy.Die();
+            if (TryGetComponent(out Orb orb)) orb.NotifyDefeated(source);
             return;
         }
         if (enemy.enemyData.UseGuardianHealthPhases && !IsEnraged && HP <= MaxHealth * EnrageHealthFraction)

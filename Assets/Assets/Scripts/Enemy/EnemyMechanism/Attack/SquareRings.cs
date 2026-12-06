@@ -63,6 +63,7 @@ public class SquareRings : BaseBossAbility
             HitDealer ring = squareRings[i];
             // Setup thay vì Init: ring dùng lại nhiều lần, không được hẹn giờ huỷ
             ring.Setup(enemy.gameObject, ring.damage, enemy.attackHitMask);
+            ring.RestoresStaminaOnBlock = IsOrbBoss;
             renderers[i] = ring.GetComponent<SpriteRenderer>();
             hitboxes[i] = ring.GetComponent<Collider2D>();
             baseColors[i] = brightRedRings ? SetUpRedGlow(i) : renderers[i].color;
@@ -132,7 +133,7 @@ public class SquareRings : BaseBossAbility
         {
             if (CanUse && enemy.TargetPlayer != null && TryStartStandardAttackAnimation())
             {
-                if (HasEarthUpgrade) yield return CastUpgradedRings();
+                if (HasOrbUpgrade || HasEarthUpgrade) yield return CastUpgradedRings(HasOrbUpgrade);
                 else yield return CastFixedRings();
 
                 // Đợi ring cuối chạy hết các pha rồi mới tính cooldown
@@ -159,7 +160,7 @@ public class SquareRings : BaseBossAbility
         }
     }
 
-    private IEnumerator CastUpgradedRings()
+    private IEnumerator CastUpgradedRings(bool allNearPlayer)
     {
         var player = enemy.TargetPlayer;
         if (squareRings.Length < 3 || player == null || player.IsDead) yield break;
@@ -173,8 +174,16 @@ public class SquareRings : BaseBossAbility
         while (cycles[0] != null || cycles[1] != null) yield return null;
         if (!enemy.IsAttackDelayComplete) yield break;
 
-        StartRing(squareRings.Length - 2);
-        StartRing(squareRings.Length - 1);
+        if (allNearPlayer)
+        {
+            player = enemy.TargetPlayer;
+            if (player == null || player.IsDead) yield break;
+            center = player.Rb.position;
+            angle = Random.Range(0f, 2f * Mathf.PI);
+            offset = new Vector2(Mathf.Cos(angle) * 5f, Mathf.Sin(angle) * 2.5f);
+        }
+        StartRing(squareRings.Length - 2, allNearPlayer ? center + offset : null);
+        StartRing(squareRings.Length - 1, allNearPlayer ? center - offset : null);
     }
 
     // Bắt đầu 1 vòng cảnh báo -> nổ -> tắt cho ring index. Ring đang chạy dở thì chạy lại từ đầu

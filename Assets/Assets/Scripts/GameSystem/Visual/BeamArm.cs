@@ -110,6 +110,21 @@ public class BeamArm : MonoBehaviour
         strip.localScale = scale;
     }
 
+    internal void ArrangeStraightLine(Vector2 center, bool horizontal, float length, float width)
+    {
+        Transform strip = telegraph.transform;
+        strip.rotation = Quaternion.Euler(0f, 0f, horizontal ? 90f : 0f);
+        Bounds bounds = telegraph.sprite.bounds;
+        Vector3 scale = strip.localScale;
+        scale.x *= width / strip.TransformVector(Vector3.right * bounds.size.x).magnitude;
+        scale.y *= length / strip.TransformVector(Vector3.up * bounds.size.y).magnitude;
+        strip.localScale = scale;
+        Vector2 offset = strip.TransformPoint(bounds.center);
+        strip.position += (Vector3)(center - offset);
+        if (hitbox != null) hitbox.offset = bounds.center;
+        baseWidth = width;
+    }
+
     private IEnumerator Run()
     {
         ResetVisuals();

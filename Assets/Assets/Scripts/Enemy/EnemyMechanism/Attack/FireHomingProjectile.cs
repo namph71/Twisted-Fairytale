@@ -9,6 +9,13 @@ public class FireHomingProjectile : BaseBossAbility
     private bool shotPending;
     private int blockedFireballs;
     private int attackSession;
+    private Orb orb;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        orb = GetComponent<Orb>();
+    }
 
     private void OnDisable()
     {
@@ -47,7 +54,7 @@ public class FireHomingProjectile : BaseBossAbility
 
                 lastCast = Time.time;
                 if (!UsesGuardianHealthPhases)
-                    yield return new WaitForSeconds(Cooldown);
+                    yield return new WaitForSeconds(orb != null && orb.IsUpgraded ? Cooldown * 0.5f : Cooldown);
             }
             yield return null;
         }
@@ -66,8 +73,25 @@ public class FireHomingProjectile : BaseBossAbility
         var target = enemy.TargetPlayer;
         if (!CanUse || target == null || target.IsDead || enemy.IsDead) return;
 
+        FireAtTarget(target, 0f);
+    }
+
+    internal bool TryFireOrbFollowUp(PlayerController target, float staminaSurcharge)
+    {
+        if (!isActiveAndEnabled || enemy.IsDead || orb == null || !orb.IsUpgraded ||
+            HomingPrefab == null || target == null || target.IsDead) return false;
+
+        FireAtTarget(target, staminaSurcharge);
+        return true;
+    }
+
+    private void FireAtTarget(PlayerController target, float staminaSurcharge)
+    {
         HomingProjectile projectile = Instantiate(HomingPrefab, enemy.transform.position, HomingPrefab.transform.rotation);
         projectile.Init(enemy.gameObject, target.GetComponent<IDamageable>(), UsesGuardianHealthPhases);
+        if (orb != null && orb.IsUpgraded)
+            projectile.SetReflectionFollowUp(staminaSurcharge,
+                () => orb.UpgradedOwner.FireReflectionFollowUp(orb, target, staminaSurcharge));
         if (IsEnraged) projectile.LaunchSmallVolley(target.Rb.position);
         if (!UsesGuardianHealthPhases) return;
 
