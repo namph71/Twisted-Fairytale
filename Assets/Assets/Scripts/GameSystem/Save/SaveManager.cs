@@ -9,6 +9,7 @@ public class SaveManager : MonoBehaviour
     public static SaveManager Instance { get; private set; }
     // Tăng số này khi đổi cấu trúc UserData mà save cũ không còn dùng được
     private const int CurrentVersion = 1;
+    internal const float VitalityPerWeaponLevel = 5f;
 
     [Tooltip("JSON xuống dòng dễ đọc khi log. Tắt khi build để file gọn hơn")]
     [SerializeField] private bool prettyPrint = true;
@@ -161,6 +162,19 @@ public class SaveManager : MonoBehaviour
     }
 
     // ===== Tiện ích cho vũ khí =====
+
+    internal float WeaponLevelVitalityBonus
+    {
+        get
+        {
+            if (Data?.WeaponLevels == null) return 0f;
+
+            int earnedLevels = 0;
+            foreach (WeaponLevel weapon in Data.WeaponLevels)
+                earnedLevels += Mathf.Max(0, weapon.Level - 1);
+            return earnedLevels * VitalityPerWeaponLevel;
+        }
+    }
 
     /// <summary>Trả về đúng object trong save: sửa Level/Experience trên nó là sửa luôn dữ liệu sẽ được lưu.</summary>
     public WeaponLevel GetWeapon(WeaponType type) => Data.WeaponLevels.Find(w => w.Type == type);

@@ -16,6 +16,11 @@ public class DelayedAOEDealer : HitDealer
     private bool detonated;
     private readonly List<Collider2D> overlaps = new();
     public override bool IsDangerous => detonated; // đang cảnh báo thì chưa tính là đòn nguy hiểm
+    internal void SetTiming(float warning, float duration)
+    {
+        delay = warning;
+        activeDuration = duration;
+    }
     private void Awake()
     {
         areas = GetComponentsInChildren<Collider2D>();
@@ -49,6 +54,7 @@ public class DelayedAOEDealer : HitDealer
         filter.SetLayerMask(hitMask);
         foreach (Collider2D a in areas)
         {
+            if (!a.gameObject.activeInHierarchy) continue;
             overlaps.Clear();
             a.Overlap(filter, overlaps);
             // Đứng ở chỗ 2 lưỡi chồng nhau vẫn chỉ trúng 1 lần: TryHit đã nhớ ai trúng rồi

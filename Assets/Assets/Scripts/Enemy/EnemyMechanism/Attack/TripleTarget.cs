@@ -11,14 +11,7 @@ public class TripleTarget : BaseBossAbility
     private const float ExtraExplosionRadius = 8f;
 
     [SerializeField] private float TargetInterval = 1f;
-    private Animator animator;
     private bool releaseReady;
-
-    protected override void Awake()
-    {
-        base.Awake();
-        animator = GetComponent<Animator>();
-    }
 
     public override IEnumerator PerformAbility()
     {

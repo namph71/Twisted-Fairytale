@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Boss1
   m_EditorClassIdentifier: 
   DisplayName: Valtor
-  MaxHP: 200
+  MaxHP: 700
   AwakenMaxHP: 1500
   MoveSpeed: 0
   canRespawn: 1

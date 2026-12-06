@@ -7,7 +7,11 @@ public class HitDealer : MonoBehaviour
     [field: SerializeField] public float damage { get; protected set; }
     protected LayerMask hitMask;
     public bool RestoresStaminaOnBlock { get; set; }
+    private System.Action<PlayerHP> blockCounter;
     private PlayerAttack playerAttack;
+    private bool isPlayerAttack;
+    private HashSet<BaseEnemy> guardianHits;
+    private List<EarthEye> pendingEyeHits;
     private HashSet<IDamageable> alreadyHit = new();
     private readonly HashSet<IDamageable> ignored = new();
     // Bật lại (SetActive true) = một lượt đánh mới: quên ai đã trúng, ai đã né ở lượt trước
@@ -18,7 +22,9 @@ public class HitDealer : MonoBehaviour
     }
     public void Setup(GameObject owner, float damage, LayerMask hitMask)
     {
+        blockCounter = null;
         playerAttack = null;
+        isPlayerAttack = false;
         this.owner = owner; this.damage = damage; this.hitMask = hitMask;
     }
 
@@ -33,8 +39,7 @@ public class HitDealer : MonoBehaviour
 
     public virtual void Init(GameObject owner, float damage, LayerMask hitMask, float lifetime)
     {
-        playerAttack = null;
-        this.owner = owner; this.damage = damage; this.hitMask = hitMask;
+        Setup(owner, damage, hitMask);
         Destroy(gameObject, lifetime);
     }
 
@@ -42,6 +47,7 @@ public class HitDealer : MonoBehaviour
     {
         Init(player.gameObject, rawDamage, player.attackHitMask, lifetime);
         playerAttack = player.Attack;
+        isPlayerAttack = true;
     }
 
     protected virtual void OnTriggerEnter2D(Collider2D col) => TryHit(col);
@@ -78,10 +84,48 @@ public class HitDealer : MonoBehaviour
         SoundManager.Instance.PlaySFX(SoundManager.Instance.Hit_Sound);
         return true;
     }
-    // Đòn ở layer Dodgeable (AOE) chỉ né được, không đỡ được
-    public virtual bool Blockable => RestoresStaminaOnBlock || gameObject.layer != LayerMask.NameToLayer("Dodgeable");
+    internal void SetBlockCounter(System.Action<PlayerHP> counter) => blockCounter = counter;
+
+    public virtual bool Blockable => blockCounter != null || RestoresStaminaOnBlock ||
+        gameObject.layer != LayerMask.NameToLayer("Dodgeable");
 
     protected virtual void OnHit(IDamageable target)
+    {
+        if (isPlayerAttack)
+        {
+            if (target is EarthEye eye)
+            {
+                pendingEyeHits ??= new List<EarthEye>();
+                pendingEyeHits.Add(eye);
+                return;
+            }
+
+            if (target is EnemyHP health && health.TryGetComponent(out BaseEnemy boss) &&
+                boss.enemyData.UpgradeEarthAttacksBelowHalfHealth)
+            {
+                guardianHits ??= new HashSet<BaseEnemy>();
+                guardianHits.Add(boss);
+            }
+        }
+
+        ApplyDamage(target);
+    }
+
+    private void OnDestroy()
+    {
+        if (!isPlayerAttack || pendingEyeHits == null || owner == null || !gameObject.scene.isLoaded) return;
+
+        // Chờ hết hitbox để thứ tự callback va chạm không quyết định mắt hay boss bị trừ máu.
+        foreach (EarthEye eye in pendingEyeHits)
+        {
+            if (eye == null || !eye.isActiveAndEnabled || eye.Boss == null ||
+                (guardianHits != null && guardianHits.Contains(eye.Boss))) continue;
+
+            ApplyDamage(eye);
+        }
+    }
+
+    private void ApplyDamage(IDamageable target)
     {
         if (playerAttack != null)
         {
@@ -89,8 +133,11 @@ public class HitDealer : MonoBehaviour
             playerAttack = null;
         }
 
-        if (RestoresStaminaOnBlock && target is PlayerHP player)
-            player.ReceiveHit(damage, owner, Blockable, restoreStaminaOnBlock: true);
+        if ((RestoresStaminaOnBlock || blockCounter != null) && target is PlayerHP player)
+        {
+            if (player.ReceiveHit(damage, owner, Blockable, RestoresStaminaOnBlock))
+                blockCounter?.Invoke(player);
+        }
         else
             target.TakeDamage(damage, owner, Blockable);
     }

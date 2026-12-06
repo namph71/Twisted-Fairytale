@@ -1,0 +1,572 @@
+fileFormatVersion: 2
+guid: d5a176d79ecd6409297bf44ecbc4fb6b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6266704961035857242
+    second: dQSOVY (4)@4x_0
+  - first:
+      213: -3958048072600459164
+    second: dQSOVY (4)@4x_1
+  - first:
+      213: -8822510389520161062
+    second: dQSOVY (4)@4x_2
+  - first:
+      213: 5862268231887782920
+    second: dQSOVY (4)@4x_3
+  - first:
+      213: 5495911906725744236
+    second: dQSOVY (4)@4x_4
+  - first:
+      213: 1593143108550589308
+    second: dQSOVY (4)@4x_5
+  - first:
+      213: -5937345144654189355
+    second: dQSOVY (4)@4x_6
+  - first:
+      213: 4601400190898155245
+    second: dQSOVY (4)@4x_7
+  - first:
+      213: 5074608714180534506
+    second: dQSOVY (4)@4x_8
+  - first:
+      213: -2158362542289884461
+    second: dQSOVY (4)@4x_9
+  - first:
+      213: -2370820190930697318
+    second: dQSOVY (4)@4x_10
+  - first:
+      213: 8066107422360605441
+    second: dQSOVY (4)@4x_11
+  - first:
+      213: 2201294600907374172
+    second: dQSOVY (4)@4x_12
+  - first:
+      213: 6610110514792115767
+    second: dQSOVY (4)@4x_13
+  - first:
+      213: -3001904640464330325
+    second: dQSOVY (4)@4x_14
+  - first:
+      213: -8149947128763023300
+    second: dQSOVY (4)@4x_15
+  - first:
+      213: 6376455867772664588
+    second: dQSOVY (4)@4x_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dQSOVY (4)@4x_0
+      rect:
+        serializedVersion: 2
+        x: 1098
+        y: 1845
+        width: 1275
+        height: 1958
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5d68baa5fec7f650800000000000000
+      internalID: 6266704961035857242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dQSOVY (4)@4x_1
+      rect:
+        serializedVersion: 2
+        x: 3254
+        y: 3060
+        width: 54
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 468eab4af303219c0800000000000000
+      internalID: -3958048072600459164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dQSOVY (4)@4x_2
+      rect:
+        serializedVersion: 2
+        x: 3264
+        y: 3049
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad6257d5b85209580800000000000000
+      internalID: -8822510389520161062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dQSOVY (4)@4x_3
+      rect:
+        serializedVersion: 2
+        x: 2381
+        y: 3039
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8048ab3b5e5fa5150800000000000000
+      internalID: 5862268231887782920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dQSOVY (4)@4x_4
+      rect:
+        serializedVersion: 2
+        x: 2371
+        y: 3028
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6e4a35b2c6654c40800000000000000
+      internalID: 5495911906725744236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dQSOVY (4)@4x_5
+      rect:
+        serializedVersion: 2
+        x: 2250
+        y: 2629
+        width: 233
+        height: 396
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7bf485673bfb1610800000000000000
+      internalID: 1593143108550589308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dQSOVY (4)@4x_6
+      rect:
+        serializedVersion: 2
+        x: 2528
+        y: 2986
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dc2fff5c005a9da0800000000000000
+      internalID: -5937345144654189355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dQSOVY (4)@4x_7
+      rect:
+        serializedVersion: 2
+        x: 2528
+        y: 2976
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dee26e728157bdf30800000000000000
+      internalID: 4601400190898155245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dQSOVY (4)@4x_8
+      rect:
+        serializedVersion: 2
+        x: 2376
+        y: 2587
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae025d63db1ac6640800000000000000
+      internalID: 5074608714180534506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dQSOVY (4)@4x_9
+      rect:
+        serializedVersion: 2
+        x: 2418
+        y: 2492
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3da6d4a04b4fb02e0800000000000000
+      internalID: -2158362542289884461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dQSOVY (4)@4x_10
+      rect:
+        serializedVersion: 2
+        x: 1866
+        y: 1835
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a938045f897291fd0800000000000000
+      internalID: -2370820190930697318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dQSOVY (4)@4x_11
+      rect:
+        serializedVersion: 2
+        x: 1861
+        y: 1793
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10312fde6f190ff60800000000000000
+      internalID: 8066107422360605441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dQSOVY (4)@4x_12
+      rect:
+        serializedVersion: 2
+        x: 1866
+        y: 1782
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5eb11dc6c19c8e10800000000000000
+      internalID: 2201294600907374172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dQSOVY (4)@4x_13
+      rect:
+        serializedVersion: 2
+        x: 1866
+        y: 1767
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73e2248cd74dbbb50800000000000000
+      internalID: 6610110514792115767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dQSOVY (4)@4x_14
+      rect:
+        serializedVersion: 2
+        x: 2507
+        y: 1477
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba1e68f52a71756d0800000000000000
+      internalID: -3001904640464330325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dQSOVY (4)@4x_15
+      rect:
+        serializedVersion: 2
+        x: 1372
+        y: 1356
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c308dd3444295ee80800000000000000
+      internalID: -8149947128763023300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dQSOVY (4)@4x_16
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 1136
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0b7b8ce3d8bd7850800000000000000
+      internalID: 6376455867772664588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dQSOVY (4)@4x_0: 6266704961035857242
+      dQSOVY (4)@4x_1: -3958048072600459164
+      dQSOVY (4)@4x_10: -2370820190930697318
+      dQSOVY (4)@4x_11: 8066107422360605441
+      dQSOVY (4)@4x_12: 2201294600907374172
+      dQSOVY (4)@4x_13: 6610110514792115767
+      dQSOVY (4)@4x_14: -3001904640464330325
+      dQSOVY (4)@4x_15: -8149947128763023300
+      dQSOVY (4)@4x_16: 6376455867772664588
+      dQSOVY (4)@4x_2: -8822510389520161062
+      dQSOVY (4)@4x_3: 5862268231887782920
+      dQSOVY (4)@4x_4: 5495911906725744236
+      dQSOVY (4)@4x_5: 1593143108550589308
+      dQSOVY (4)@4x_6: -5937345144654189355
+      dQSOVY (4)@4x_7: 4601400190898155245
+      dQSOVY (4)@4x_8: 5074608714180534506
+      dQSOVY (4)@4x_9: -2158362542289884461
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

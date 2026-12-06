@@ -13,6 +13,9 @@ public sealed class EnemyCorpse : MonoBehaviour
         corpse.name = gameObject.name + " Corpse";
         corpse.transform.SetLocalPositionAndRotation(transform.localPosition, transform.localRotation);
         corpse.transform.localScale = transform.localScale;
+        if (TryGetComponent<GuardianSideSwitch>(out _) && TryGetComponent(out SpriteRenderer ownerSprite) &&
+            corpse.TryGetComponent(out SpriteRenderer corpseSprite))
+            corpseSprite.sortingOrder = ownerSprite.sortingOrder;
         corpse.SetActive(true);
     }
 

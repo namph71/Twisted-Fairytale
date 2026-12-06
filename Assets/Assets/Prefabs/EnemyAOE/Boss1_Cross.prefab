@@ -80,7 +80,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 8
   m_Sprite: {fileID: 7482667652216324306, guid: 7e9430688558c7d4f9cf9243713cb0cc, type: 3}
-  m_Color: {r: 0.4918234, g: 0.6509434, b: 0, a: 1}
+  m_Color: {r: 0.2, g: 0.82, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -160,7 +160,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 809ca6c92c39bba46919300ffd05a94d, type: 2}
+  - {fileID: 2100000, guid: 3b10250ea6798407db6a297c3852c6c2, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -186,7 +186,7 @@ LineRenderer:
   - {x: 0, y: 0, z: 1}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 12
+    widthMultiplier: 15.6
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -260,8 +260,8 @@ MonoBehaviour:
   beam: {fileID: 521707180950161998}
   warnDuration: 1.5
   activeDuration: 1
-  areaColor: {r: 1, g: 0.25, b: 0.2, a: 0.25}
-  fillColor: {r: 1, g: 0.35, b: 0.2, a: 0.55}
+  areaColor: {r: 0.2, g: 0.82, b: 1, a: 0.38}
+  fillColor: {r: 0.36, g: 0.9, b: 1, a: 0.68}
   pulseAlpha: 0.25
   pulseSpeed: 0.25
   textureProperty: _BaseMap
@@ -349,7 +349,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 8
   m_Sprite: {fileID: 7482667652216324306, guid: 7e9430688558c7d4f9cf9243713cb0cc, type: 3}
-  m_Color: {r: 0.4918234, g: 0.6509434, b: 0, a: 1}
+  m_Color: {r: 0.2, g: 0.82, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -429,7 +429,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 809ca6c92c39bba46919300ffd05a94d, type: 2}
+  - {fileID: 2100000, guid: 3b10250ea6798407db6a297c3852c6c2, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -455,7 +455,7 @@ LineRenderer:
   - {x: 0, y: 0, z: 1}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 12
+    widthMultiplier: 15.6
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -529,8 +529,8 @@ MonoBehaviour:
   beam: {fileID: 4729757063273193995}
   warnDuration: 1.5
   activeDuration: 1
-  areaColor: {r: 1, g: 0.25, b: 0.2, a: 0.25}
-  fillColor: {r: 1, g: 0.35, b: 0.2, a: 0.55}
+  areaColor: {r: 0.2, g: 0.82, b: 1, a: 0.38}
+  fillColor: {r: 0.36, g: 0.9, b: 1, a: 0.68}
   pulseAlpha: 0.25
   pulseSpeed: 0.25
   textureProperty: _BaseMap
@@ -567,7 +567,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.40957606, y: -0.2867882, z: 0.49673173, w: 0.70940655}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 4, y: 4, z: 4}
+  m_LocalScale: {x: 5.2, y: 5.2, z: 5.2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7470215123772007338}
@@ -718,7 +718,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 8
   m_Sprite: {fileID: 7482667652216324306, guid: 7e9430688558c7d4f9cf9243713cb0cc, type: 3}
-  m_Color: {r: 0.4918234, g: 0.6509434, b: 0, a: 1}
+  m_Color: {r: 0.2, g: 0.82, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -798,7 +798,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 809ca6c92c39bba46919300ffd05a94d, type: 2}
+  - {fileID: 2100000, guid: 3b10250ea6798407db6a297c3852c6c2, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -824,7 +824,7 @@ LineRenderer:
   - {x: 0, y: 0, z: 1}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 12
+    widthMultiplier: 15.6
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -898,8 +898,8 @@ MonoBehaviour:
   beam: {fileID: 324189374437361659}
   warnDuration: 1.5
   activeDuration: 1
-  areaColor: {r: 1, g: 0.25, b: 0.2, a: 0.25}
-  fillColor: {r: 1, g: 0.35, b: 0.2, a: 0.55}
+  areaColor: {r: 0.2, g: 0.82, b: 1, a: 0.38}
+  fillColor: {r: 0.36, g: 0.9, b: 1, a: 0.68}
   pulseAlpha: 0.25
   pulseSpeed: 0.25
   textureProperty: _BaseMap
@@ -987,7 +987,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 8
   m_Sprite: {fileID: 7482667652216324306, guid: 7e9430688558c7d4f9cf9243713cb0cc, type: 3}
-  m_Color: {r: 0.4918234, g: 0.6509434, b: 0, a: 1}
+  m_Color: {r: 0.2, g: 0.82, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -1067,7 +1067,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 809ca6c92c39bba46919300ffd05a94d, type: 2}
+  - {fileID: 2100000, guid: 3b10250ea6798407db6a297c3852c6c2, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1093,7 +1093,7 @@ LineRenderer:
   - {x: 0, y: 0, z: 1}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 12
+    widthMultiplier: 15.6
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -1167,8 +1167,8 @@ MonoBehaviour:
   beam: {fileID: 3663099962323145327}
   warnDuration: 1.5
   activeDuration: 1
-  areaColor: {r: 1, g: 0.25, b: 0.2, a: 0.25}
-  fillColor: {r: 1, g: 0.35, b: 0.2, a: 0.55}
+  areaColor: {r: 0.2, g: 0.82, b: 1, a: 0.38}
+  fillColor: {r: 0.36, g: 0.9, b: 1, a: 0.68}
   pulseAlpha: 0.25
   pulseSpeed: 0.25
   textureProperty: _BaseMap

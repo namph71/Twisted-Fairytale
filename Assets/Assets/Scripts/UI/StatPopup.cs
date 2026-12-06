@@ -17,14 +17,34 @@ public class StatPopup : MonoBehaviour
     private void OnEnable()
     {
         StarManager.StarsChanged += OnStarChanged;
+        playerWeaponInformation.DoLevelUp += OnWeaponLevelUp;
+        PlayerWeaponInformation.WeaponSwitched += OnWeaponSwitched;
         OnStarChanged();
-        WeaponLevel.text = $"Level: {SaveManager.Instance.GetWeapon(playerWeaponInformation.weaponData.Type).Level}";
-        float mult = playerWeaponInformation.DamageMultiplier;
-        WeaponDamageMultiplier.text = $"(+{mult - 1f:0.##}) x{mult:0.##}";
+        RefreshWeaponStats();
     }
     private void OnDisable()
     {
         StarManager.StarsChanged -= OnStarChanged;
+        playerWeaponInformation.DoLevelUp -= OnWeaponLevelUp;
+        PlayerWeaponInformation.WeaponSwitched -= OnWeaponSwitched;
+    }
+
+    private void OnWeaponLevelUp(int level)
+    {
+        RefreshWeaponStats();
+        OnStarChanged();
+    }
+
+    private void OnWeaponSwitched(PlayerWeaponInformation weapon)
+    {
+        if (weapon == playerWeaponInformation) RefreshWeaponStats();
+    }
+
+    private void RefreshWeaponStats()
+    {
+        WeaponLevel.text = $"Level: {playerWeaponInformation.Level}";
+        float multiplier = playerWeaponInformation.DamageMultiplier;
+        WeaponDamageMultiplier.text = $"(+{multiplier - 1f:0.##}) x{multiplier:0.##}";
     }
     private void OnStarChanged()
     {

@@ -3,9 +3,9 @@ using UnityEngine;
 
 public class Orb : MonoBehaviour
 {
-    public event Action<Orb> OnDie;
-    private void OnDisable()
-    {
-        OnDie?.Invoke(this);
-    }
+    internal event Action<GameObject> Defeated;
+    internal ActivateOrbs UpgradedOwner { get; set; }
+    internal bool IsUpgraded => UpgradedOwner != null;
+
+    internal void NotifyDefeated(GameObject source) => Defeated?.Invoke(source);
 }

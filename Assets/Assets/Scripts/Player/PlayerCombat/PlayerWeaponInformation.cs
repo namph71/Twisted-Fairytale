@@ -21,8 +21,7 @@ public class PlayerWeaponInformation : MonoBehaviour
     [SerializeField] private float growth = 40f;     // mỗi level cần thêm bao nhiêu
     [SerializeField] private float exponent = 1f;    // 1 = tăng đều, >1 = càng về sau càng dốc
 
-    [Header("Damage")]
-    [SerializeField] private float damagePerLevel = 0.02f; // +1% mỗi level
+    private const float DamageGrowthPerLevel = 1.015f;
     public event Action<int> DoLevelUp;
     public int Level => level;
     public float CurrentExperience => currentExperience;
@@ -33,7 +32,7 @@ public class PlayerWeaponInformation : MonoBehaviour
         Mathf.Round(baseExp + growth * Mathf.Pow(level - 1, exponent));
 
     // Hệ số damage hiển thị ở bảng Stats (Weapon ×1.3...)
-    public float DamageMultiplier => 1f + (level - 1) * damagePerLevel;
+    public float DamageMultiplier => Mathf.Pow(DamageGrowthPerLevel, Mathf.Max(0, level - 1));
     /// <summary>
     /// PlayerWeapon gọi khi vào game và mỗi lần đổi vũ khí:
     /// gán vũ khí mới, nạp đúng level/XP của nó từ save, cập nhật thanh XP ngay.
@@ -60,7 +59,15 @@ public class PlayerWeaponInformation : MonoBehaviour
         {
             currentExperience -= NextExperience; // giữ XP dư cho level sau
             level++;
-            SoundManager.Instance.PlayUI(SoundManager.Instance.LevelUp_Sound);
+            SaveManager.Instance.SetWeaponProgress(weaponData.Type, level, currentExperience);
+            var player = PlayerController.Instance;
+            if (player != null && !player.IsDead)
+            {
+                player.PlayerHP.SetHealth(player.PlayerHP.CurrentHealth + SaveManager.VitalityPerWeaponLevel);
+                player.PlayerStamina.SetStamina(player.PlayerStamina.Stamina + SaveManager.VitalityPerWeaponLevel);
+            }
+            var sound = SoundManager.Instance;
+            if (sound != null) sound.PlayUI(sound.LevelUp_Sound);
             DoLevelUp?.Invoke(level);
         }
 

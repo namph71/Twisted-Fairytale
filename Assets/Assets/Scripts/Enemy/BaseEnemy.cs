@@ -4,13 +4,27 @@ using UnityEngine;
 public class BaseEnemy : MonoBehaviour, IRespawnable
 {
     public EnemyData enemyData;
-    public PlayerController TargetPlayer { get; set; }
+    public PlayerController TargetPlayer
+    {
+        get => targetPlayer;
+        set
+        {
+            if (targetPlayer == value) return;
+            targetPlayer = value;
+            targetDetectedAt = Time.time;
+        }
+    }
+    private PlayerController targetPlayer;
+    private float targetDetectedAt;
+    internal bool IsAttackDelayComplete => enemyData == null || enemyData.AttackDelayOnDetection <= 0f ||
+        (targetPlayer != null && Time.time - targetDetectedAt >= enemyData.AttackDelayOnDetection);
     public LayerMask attackHitMask;
     [Header("Respawn")]
     [Tooltip("Spawner riêng của enemy này (bỏ tick isCheckpoint). Trống = hồi sinh tại vị trí đặt ban đầu")]
     [SerializeField] private Spawner homeSpawner;
     private EnemyChase enemyChase;
     private static readonly int IdleAnimation = Animator.StringToHash("Base Layer.idle");
+    private static readonly int CapitalizedIdleAnimation = Animator.StringToHash("Base Layer.Idle");
     private int lastAttackAnimationFrame = -1;
     private float lastAttackAnimationTime = float.NegativeInfinity;
     
@@ -80,7 +94,7 @@ public class BaseEnemy : MonoBehaviour, IRespawnable
         if (lastAttackAnimationFrame == Time.frameCount || Time.time < lastAttackAnimationTime + minInterval ||
             animator.IsInTransition(0)) return false;
         int currentState = animator.GetCurrentAnimatorStateInfo(0).fullPathHash;
-        if (currentState != 0 && currentState != IdleAnimation) return false;
+        if (currentState != 0 && currentState != IdleAnimation && currentState != CapitalizedIdleAnimation) return false;
 
         lastAttackAnimationFrame = Time.frameCount;
         lastAttackAnimationTime = Time.time;

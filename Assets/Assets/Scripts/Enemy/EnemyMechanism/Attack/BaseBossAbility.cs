@@ -3,23 +3,45 @@ using UnityEngine;
 
 public class BaseBossAbility : MonoBehaviour
 {
+    private static readonly int StandardAttack = Animator.StringToHash("Base Layer.Attack");
     [SerializeField] protected HitDealer Prefab;
     [SerializeField] protected float Cooldown;
     [SerializeField] protected bool RequireAwaken;
     protected BaseEnemy enemy;
+    protected Animator animator;
+    protected GuardianSideSwitch sideSwitch;
     protected bool UsesGuardianHealthPhases => enemy.enemyData.UseGuardianHealthPhases;
     protected bool IsEnraged => health != null && health.IsEnraged;
+    protected bool HasEarthUpgrade => enemy.enemyData.UpgradeEarthAttacksBelowHalfHealth &&
+        health != null && health.CurrentHealth < health.MaxHealth * 0.5f;
     protected float MinAttackAnimationInterval => UsesGuardianHealthPhases && !IsEnraged ? 5f : 0f;
     private EnemyHP health;
+    private ActivateOrbs orbPhase;
+    protected bool IsOrbBoss => orbPhase != null;
+    protected bool HasOrbUpgrade => orbPhase != null && orbPhase.IsUpgraded;
 
-    /// <summary>Chiêu được phép dùng ở giai đoạn câu chuyện hiện tại không.</summary>
+    /// <summary>Kiểm tra giai đoạn câu chuyện và thời gian chờ sau khi phát hiện mục tiêu.</summary>
     protected bool CanUse =>
-        !RequireAwaken || (StoryManager.Instance != null && StoryManager.Instance.Phase >= StoryPhase.TrueStory);
+        enemy.IsAttackDelayComplete &&
+        (!RequireAwaken || (StoryManager.Instance != null && StoryManager.Instance.Phase >= StoryPhase.TrueStory));
 
     protected virtual void Awake()
     {
         enemy = GetComponent<BaseEnemy>();
+        animator = GetComponent<Animator>();
+        sideSwitch = GetComponent<GuardianSideSwitch>();
         health = GetComponent<EnemyHP>();
+        orbPhase = GetComponent<ActivateOrbs>();
+    }
+
+    protected bool TryBeginPositionedAttack() => sideSwitch == null || sideSwitch.TryBeginAttack(this);
+
+    protected bool TryStartStandardAttackAnimation()
+    {
+        if (animator == null || !animator.isActiveAndEnabled || !animator.HasState(0, StandardAttack))
+            return true;
+
+        return enemy.TryPlayAttackAnimation(animator, StandardAttack, MinAttackAnimationInterval);
     }
 
     protected virtual void OnEnable()
@@ -31,10 +53,22 @@ public class BaseBossAbility : MonoBehaviour
     {
         while (true)
         {
-            if (CanUse && enemy.TargetPlayer != null)
+            if (CanUse && enemy.TargetPlayer != null &&
+                (sideSwitch == null ? TryStartStandardAttackAnimation() : TryBeginPositionedAttack()))
             {
-                HitDealer attackSpawned = Instantiate(Prefab, enemy.TargetPlayer.AttackHitboxCenter, Prefab.transform.rotation);
-                attackSpawned.Init(enemy.gameObject, Prefab.damage, enemy.attackHitMask, 1f);
+                if (sideSwitch != null) yield return sideSwitch.PrepareAttack();
+                if (sideSwitch != null && enemy.TargetPlayer != null) yield return sideSwitch.PlayAttack();
+                var target = enemy.TargetPlayer;
+                if (target != null && !target.IsDead)
+                {
+                    Vector2 center = IsOrbBoss ? target.Rb.position : target.AttackHitboxCenter;
+                    HitDealer attackSpawned = Instantiate(Prefab, center, Prefab.transform.rotation);
+                    if (HasOrbUpgrade && Random.value < 0.5f && attackSpawned.TryGetComponent(out BeamArmGroup beams))
+                        beams.ArrangeRandomLines(center);
+                    attackSpawned.Init(enemy.gameObject, Prefab.damage, enemy.attackHitMask, 1f);
+                    attackSpawned.RestoresStaminaOnBlock = IsOrbBoss;
+                }
+                if (sideSwitch != null) yield return sideSwitch.FinishAttack(this);
                 yield return new WaitForSeconds(Cooldown);
             }
             yield return null;

@@ -4686,7 +4686,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 3b10250ea6798407db6a297c3852c6c2, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4708,7 +4708,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 45ae559fcbbb06046899ea82dc09dd37, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.2, g: 0.82, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 1
@@ -4731,7 +4731,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <damage>k__BackingField: 15
-  SFX_Hit_ID: 
 --- !u!1 &95617101
 GameObject:
   m_ObjectHideFlags: 0
@@ -14496,6 +14495,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Prefab: {fileID: 1030775000044265808, guid: 11206346cd8a4f648a13e606c0bed03f, type: 3}
   Cooldown: 7
+  RequireAwaken: 0
+  widenedFanScale: 1.35
+  damageMultiplier: 1
+  counterLightning: {fileID: 0}
 --- !u!114 &310302694
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14524,6 +14527,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Prefab: {fileID: -6978676313387393866, guid: 04d498e8275e39c4ba6d08125027b20a, type: 3}
   Cooldown: 1.5
+  RequireAwaken: 0
 --- !u!114 &310302696
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23716,6 +23720,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51c82adb28ca6c04bafcdb4fc9a80edb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  DoCallGuardianBar: 0
 --- !u!60 &512093990
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -24202,6 +24207,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Prefab: {fileID: 0}
   Cooldown: 15
+  RequireAwaken: 0
   squareRings:
   - {fileID: 1282152939}
   - {fileID: 94478393}
@@ -24214,9 +24220,11 @@ MonoBehaviour:
   warnAlpha: 0.4
   warnPulseAlpha: 0.18
   warnPulseSpeed: 0.2
+  brightRedRings: 0
   activeDuration: 0.6
-  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashColor: {r: 0.57, g: 0.98, b: 1, a: 1}
   flashDuration: 0.15
+  BlastSound: {fileID: 0}
   fadeOutDuration: 0.3
   fadeOutRise: 0.25
 --- !u!114 &514520526
@@ -24233,6 +24241,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Prefab: {fileID: 4574127862495368280, guid: 0d4c80251b2849141b80106da3349104, type: 3}
   Cooldown: 4
+  RequireAwaken: 0
 --- !u!114 &514520527
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24245,8 +24254,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1a5f7c804304ad4386644479b7beeab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Prefab: {fileID: 0}
+  Prefab: {fileID: 4574127862495368280, guid: 0d4c80251b2849141b80106da3349104, type: 3}
   Cooldown: 10
+  RequireAwaken: 0
   OrbPositions:
   - {fileID: 294264889}
   - {fileID: 1052914470}
@@ -28538,7 +28548,7 @@ SpriteRenderer:
   m_Size: {x: 11.85, y: 11.21}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &607001952
@@ -29567,7 +29577,7 @@ SpriteRenderer:
   m_Size: {x: 11.82, y: 19.68}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &627582121
@@ -29990,7 +30000,7 @@ SpriteRenderer:
   m_Size: {x: 9.88, y: 17.07}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &636737055
@@ -33020,7 +33030,7 @@ SpriteRenderer:
   m_Size: {x: 15.700001, y: 30.71022}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &710678499
@@ -34463,7 +34473,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 517620600e0217d4e8ac0965198e1f81, type: 2}
   - {fileID: 11400000, guid: 9bc516e69e61d404a9a62a63bba06604, type: 2}
   - {fileID: 11400000, guid: e85438f6c19d9e34bb14792ae99497b1, type: 2}
+  WeaponVisuals: []
   <CurrentWeaponEquipped>k__BackingField: {fileID: 1995398276}
+  switchCooldown: 1
 --- !u!70 &736899968
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -34557,10 +34569,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa0d7709ddeb3334cad2b2d1a95faf48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Joystick: {fileID: 0}
   bufferTime: 0.15
   tapMaxTime: 0.2
   fullChargeTime: 1
-  autoReleaseAtFullCharge: 1
+  heavyUnlockLevel: 5
 --- !u!50 &736899973
 Rigidbody2D:
   serializedVersion: 5
@@ -34623,7 +34636,6 @@ MonoBehaviour:
   blockDuration: 2
   blockStartCost: 0
   blockHitCost: 5
-  blockMinTime: 0.3
   blockShield: {fileID: 1525646018}
   blockHitVFX: {fileID: 8039240782379786856, guid: 6a31a9fc533fe3f4096ce870efc57859, type: 3}
   deathSequenceTime: 1.5
@@ -48021,9 +48033,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PuzzleMissionUI: {fileID: 0}
   PuzzleText: {fileID: 0}
-  Observer: {fileID: 1340917177}
   Description: Cut down ({collected}/{amount}) trees to unlock this door!
+  Observer: {fileID: 1340917177}
   Blockers: {fileID: 822424278}
+  DoHideObjects: 0
+  TrueMap: {fileID: 0}
+  FalseMap: {fileID: 0}
+  RevealDuration: 3
+  FadeDuration: 0.6
+  RevealCooldown: 5
 --- !u!61 &995520762
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -49378,7 +49396,7 @@ SpriteRenderer:
   m_Size: {x: 17.46, y: 16.68}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &1023420649
@@ -52702,7 +52720,7 @@ SpriteRenderer:
   m_Size: {x: 17.47, y: 22.305834}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &1095126420
@@ -58483,6 +58501,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51c82adb28ca6c04bafcdb4fc9a80edb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  DoCallGuardianBar: 0
 --- !u!60 &1225654176
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -61318,7 +61337,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 3b10250ea6798407db6a297c3852c6c2, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -61340,7 +61359,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 45ae559fcbbb06046899ea82dc09dd37, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.2, g: 0.82, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 1
@@ -61363,7 +61382,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <damage>k__BackingField: 15
-  SFX_Hit_ID: 
 --- !u!1 &1282412778
 GameObject:
   m_ObjectHideFlags: 0
@@ -64330,6 +64348,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51c82adb28ca6c04bafcdb4fc9a80edb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  DoCallGuardianBar: 0
 --- !u!60 &1348239816
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -71258,6 +71277,8 @@ MonoBehaviour:
   whiteImage: {fileID: 146057938}
   OldLevel: {fileID: 413884744}
   NextLevel: {fileID: 411528603}
+  WeaponName: {fileID: 0}
+  WeaponIcons: []
   duration: 0.3
   ease: 6
   whiteDelay: 0.15
@@ -71657,6 +71678,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51c82adb28ca6c04bafcdb4fc9a80edb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  DoCallGuardianBar: 0
 --- !u!60 &1512849033
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -78272,9 +78294,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PuzzleMissionUI: {fileID: 0}
   PuzzleText: {fileID: 0}
-  Observer: {fileID: 436195269}
   Description: Collect ({collected}/{amount}) flowers to unlock this door!
+  Observer: {fileID: 436195269}
   Blockers: {fileID: 1759673227}
+  DoHideObjects: 0
+  TrueMap: {fileID: 0}
+  FalseMap: {fileID: 0}
+  RevealDuration: 3
+  FadeDuration: 0.6
+  RevealCooldown: 5
 --- !u!212 &1656406360
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -81535,7 +81563,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <damage>k__BackingField: 15
-  SFX_Hit_ID: 
 --- !u!60 &1726540584
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -81614,7 +81641,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 3b10250ea6798407db6a297c3852c6c2, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -81636,7 +81663,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 45ae559fcbbb06046899ea82dc09dd37, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.2, g: 0.82, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 1
@@ -81745,7 +81772,7 @@ SpriteRenderer:
   m_Size: {x: 10.02, y: 19.68}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &1733442023
@@ -83134,7 +83161,7 @@ SpriteRenderer:
   m_Size: {x: 9.86, y: 14.15}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &1769046436
@@ -83872,6 +83899,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Prefab: {fileID: 0}
   Cooldown: 4
+  RequireAwaken: 0
   HomingPrefab: {fileID: 3704105142975958944, guid: 41f1fa619cff10f498b63e4b81a0ec95, type: 3}
   Interval: 0.2
   BulletNumbers: 5
@@ -83889,6 +83917,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Prefab: {fileID: 0}
   Cooldown: 5
+  RequireAwaken: 0
   HomingPrefab: {fileID: 3386737913069049506, guid: 5065f0f904ddca541ad856e1a99c3d6a, type: 3}
 --- !u!114 &1801533506
 MonoBehaviour:
@@ -92300,6 +92329,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Prefab: {fileID: 0}
   Cooldown: 4
+  RequireAwaken: 0
   HomingPrefab: {fileID: 3386737913069049506, guid: 5065f0f904ddca541ad856e1a99c3d6a, type: 3}
 --- !u!114 &1988308531
 MonoBehaviour:
@@ -92315,6 +92345,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Prefab: {fileID: 7286404369797911398, guid: ce008febf7cc45d4d8ddca2f7d47da9e, type: 3}
   Cooldown: 6
+  RequireAwaken: 0
   TargetInterval: 1
 --- !u!114 &1988308532
 MonoBehaviour:
@@ -92881,7 +92912,6 @@ MonoBehaviour:
   baseExp: 100
   growth: 40
   exponent: 1
-  damagePerLevel: 0.01
 --- !u!4 &1995398277
 Transform:
   m_ObjectHideFlags: 0
@@ -95264,6 +95294,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51c82adb28ca6c04bafcdb4fc9a80edb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  DoCallGuardianBar: 0
 --- !u!60 &2046641312
 PolygonCollider2D:
   m_ObjectHideFlags: 0

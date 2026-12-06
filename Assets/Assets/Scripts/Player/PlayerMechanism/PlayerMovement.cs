@@ -34,6 +34,14 @@ public class PlayerMovement : MonoBehaviour
     private bool carryKnockbackMomentum;
     private float knockbackDeceleration;
     private readonly List<RaycastHit2D> knockbackContacts = new();
+    private readonly HashSet<MonoBehaviour> groundSlowSources = new();
+    internal float GroundMovementMultiplier => groundSlowSources.Count > 0 ? 0.65f : 1f;
+
+    internal void SetGroundSlow(MonoBehaviour source, bool active)
+    {
+        if (active) groundSlowSources.Add(source);
+        else groundSlowSources.Remove(source);
+    }
 
     private void Awake()
     {
@@ -69,7 +77,7 @@ public class PlayerMovement : MonoBehaviour
     public void MoveInFacingOrInput(Vector2 rawMove, float speed)
     {
         Vector2 dir = snapTo8Directions ? IsoDirection.ToVector(Facing) : rawMove.normalized;
-        SetVelocity(IsoDirection.ToIso(dir, isoYScale) * speed);
+        SetVelocity(IsoDirection.ToIso(dir, isoYScale) * (speed * GroundMovementMultiplier));
     }
 
     /// <summary>Dash/knockback dùng: di chuyển theo 1 hướng màn hình bất kỳ.</summary>

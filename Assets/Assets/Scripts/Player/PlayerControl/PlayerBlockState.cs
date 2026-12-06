@@ -29,15 +29,15 @@ public class PlayerBlockState : PlayerState
     }
 
     // PlayerHP gọi khi bị trúng đòn lúc đang đỡ. true = đỡ được, không mất máu
-    public bool TryBlockHit(bool restoreStamina)
+    public bool TryBlockHit(bool restoreStamina, float extraStaminaCost = 0f)
     {
-        if (WindowExpired || player.PlayerStamina.IsTired(player.blockHitCost))
+        float staminaCost = player.blockHitCost + extraStaminaCost;
+        if (WindowExpired || !player.PlayerStamina.TryConsume(staminaCost))
         {
             machine.ChangeState(player.GetLocomotionState()); // hết sức: vỡ thế, đòn này trúng
             return false;
         }
 
-        player.PlayerStamina.ConsumeStamina(player.blockHitCost);
         if (restoreStamina && !restoredStamina)
         {
             restoredStamina = true;

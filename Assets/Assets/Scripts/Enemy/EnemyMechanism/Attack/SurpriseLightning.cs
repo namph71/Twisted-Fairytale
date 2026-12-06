@@ -66,15 +66,18 @@ public class SurpriseLightning : BaseBossAbility
     {
         while (true)
         {
-            if (CanUse && enemy.TargetPlayer != null)
+            if (CanUse && enemy.TargetPlayer != null && TryBeginPositionedAttack())
             {
+                if (sideSwitch != null) yield return sideSwitch.PrepareAttack();
                 // Chờ -> nhắm -> nổ, lặp lại strikeCount lần
                 for (int i = 0; i < strikeCount; i++)
                 {
                     yield return new WaitForSeconds(strikeInterval);
-                    if (enemy.TargetPlayer == null || enemy.TargetPlayer.IsDead) break;
+                    if (enemy.TargetPlayer == null || enemy.TargetPlayer.IsDead ||
+                        (sideSwitch != null && sideSwitch.IsFeigningDeath)) break;
                     yield return Strike();
                 }
+                if (sideSwitch != null) yield return sideSwitch.FinishAttack(this);
                 yield return new WaitForSeconds(Cooldown);
             }
             yield return null;
@@ -92,7 +95,11 @@ public class SurpriseLightning : BaseBossAbility
 
         for (float t = 0f; t < aimTime; t += Time.deltaTime)
         {
-            if (player == null || player.IsDead) { aimLine.enabled = false; yield break; }
+            if (player == null || player.IsDead || (sideSwitch != null && sideSwitch.IsFeigningDeath))
+            {
+                aimLine.enabled = false;
+                yield break;
+            }
 
             float k = t / aimTime;
             float alpha = Mathf.Lerp(startAlpha, 1f, k);
@@ -106,8 +113,10 @@ public class SurpriseLightning : BaseBossAbility
         }
 
         // ===== 2. Nổ: tắt tia ngắm, sinh tia sét dài, gây sát thương ngay =====
-        Vector2 to = TargetPos(player);
+        if (sideSwitch != null) yield return sideSwitch.PlayAttack();
         aimLine.enabled = false;
+        if (player == null || player.IsDead || (sideSwitch != null && sideSwitch.IsFeigningDeath)) yield break;
+        Vector2 to = TargetPos(player);
 
         SoundManager.Instance?.PlaySFX(SoundManager.Instance?.Lightning_Blast_Sound);
         SpawnBlast(to);

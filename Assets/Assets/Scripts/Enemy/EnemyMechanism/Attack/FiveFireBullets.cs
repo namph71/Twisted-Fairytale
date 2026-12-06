@@ -11,11 +11,11 @@ public class FiveFireBullets : BaseBossAbility
     {
         while (true)
         {
-            if (CanUse && enemy.TargetPlayer != null)
+            if (CanUse && HasTarget && TryStartStandardAttackAnimation())
             {
                 for (int i = 0; i < BulletNumbers; i++)
                 {
-                    if (!HasTarget) break; // player chết hoặc ra khỏi tầm giữa chừng: dừng loạt bắn
+                    if (!HasTarget || !enemy.IsAttackDelayComplete) break;
 
                     HomingProjectile bullet = Instantiate(HomingPrefab, enemy.transform.position, HomingPrefab.transform.rotation);
                     bullet.Init(enemy.gameObject, enemy.TargetPlayer.GetComponent<IDamageable>());

@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class SquareRings : BaseBossAbility
 {
+    private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
+    private static readonly Color BrightRed = new Color(2.1f, 0.12f, 0.08f, 1f);
+
     [Tooltip("Các ring đặt sẵn làm con của boss, xếp từ trong ra ngoài")]
     [SerializeField] private HitDealer[] squareRings;
     [Tooltip("Khoảng cách giữa 2 ring liên tiếp")]
@@ -22,6 +25,7 @@ public class SquareRings : BaseBossAbility
     [Tooltip("Độ đậm thấp nhất khi nhấp nháy (0-1)")]
     [SerializeField] private float warnPulseAlpha = 0.18f;
     [SerializeField] private float warnPulseSpeed = 0.2f;
+    [SerializeField] private bool brightRedRings;
 
     [Header("Pha nổ (có hitbox)")]
     [SerializeField] private float activeDuration = 0.6f;
@@ -35,6 +39,7 @@ public class SquareRings : BaseBossAbility
 
     private WaitForSeconds ringWait;
     private SpriteRenderer[] renderers;
+    private SpriteRenderer[] glows;
     private Collider2D[] hitboxes;
     private Color[] baseColors;
     private Vector3[] basePositions; // localPosition gốc
@@ -47,6 +52,7 @@ public class SquareRings : BaseBossAbility
 
         int n = squareRings.Length;
         renderers = new SpriteRenderer[n];
+        if (brightRedRings) glows = new SpriteRenderer[n];
         hitboxes = new Collider2D[n];
         baseColors = new Color[n];
         basePositions = new Vector3[n];
@@ -57,11 +63,55 @@ public class SquareRings : BaseBossAbility
             HitDealer ring = squareRings[i];
             // Setup thay vì Init: ring dùng lại nhiều lần, không được hẹn giờ huỷ
             ring.Setup(enemy.gameObject, ring.damage, enemy.attackHitMask);
+            ring.RestoresStaminaOnBlock = IsOrbBoss;
             renderers[i] = ring.GetComponent<SpriteRenderer>();
             hitboxes[i] = ring.GetComponent<Collider2D>();
-            baseColors[i] = renderers[i].color;
+            baseColors[i] = brightRedRings ? SetUpRedGlow(i) : renderers[i].color;
             basePositions[i] = ring.transform.localPosition;
             HideRing(i);
+        }
+    }
+
+    private Color SetUpRedGlow(int index)
+    {
+        SpriteRenderer ring = renderers[index];
+        var visual = new GameObject("Red Ring Glow");
+        visual.layer = ring.gameObject.layer;
+        visual.transform.SetParent(ring.transform, false);
+        visual.transform.localScale = new Vector3(1.06f, 1.06f, 1f);
+
+        SpriteRenderer glow = visual.AddComponent<SpriteRenderer>();
+        glow.sprite = ring.sprite;
+        glow.sharedMaterial = ring.sharedMaterial;
+        glow.sortingLayerID = ring.sortingLayerID;
+        glow.sortingOrder = ring.sortingOrder - 1;
+        glow.spriteSortPoint = ring.spriteSortPoint;
+        glow.maskInteraction = ring.maskInteraction;
+        glow.flipX = ring.flipX;
+        glow.flipY = ring.flipY;
+        glow.color = Color.clear;
+        glows[index] = glow;
+
+        if (ring.sharedMaterial == null || !ring.sharedMaterial.HasProperty(BaseColor))
+            return new Color(1f, 0.1f, 0.07f);
+
+        var properties = new MaterialPropertyBlock();
+        ring.GetPropertyBlock(properties);
+        properties.SetColor(BaseColor, BrightRed);
+        ring.SetPropertyBlock(properties);
+        properties.Clear();
+        properties.SetColor(BaseColor, BrightRed);
+        glow.SetPropertyBlock(properties);
+        return Color.white;
+    }
+
+    private void LateUpdate()
+    {
+        if (glows == null) return;
+        for (int i = 0; i < glows.Length; i++)
+        {
+            if (glows[i] != null && glows[i].gameObject.activeInHierarchy)
+                glows[i].color = WithAlpha(baseColors[i], renderers[i].color.a * 0.28f);
         }
     }
 
@@ -81,23 +131,10 @@ public class SquareRings : BaseBossAbility
     {
         while (true)
         {
-            if (CanUse && enemy.TargetPlayer != null)
+            if (CanUse && enemy.TargetPlayer != null && TryStartStandardAttackAnimation())
             {
-                int current = -1;
-
-                // Lượt 1: lần lượt từ trong ra ngoài
-                for (int i = 0; i < squareRings.Length; i++)
-                {
-                    current = StartRing(i);
-                    yield return ringWait;
-                }
-
-                // Lượt 2: ngẫu nhiên, không trùng ring vừa bật
-                for (int n = 0; n < randomCount; n++)
-                {
-                    current = StartRing(RandomOther(current));
-                    yield return ringWait;
-                }
+                if (HasOrbUpgrade || HasEarthUpgrade) yield return CastUpgradedRings(HasOrbUpgrade);
+                else yield return CastFixedRings();
 
                 // Đợi ring cuối chạy hết các pha rồi mới tính cooldown
                 yield return new WaitForSeconds(warnDuration + activeDuration + fadeOutDuration);
@@ -107,20 +144,70 @@ public class SquareRings : BaseBossAbility
         }
     }
 
+    private IEnumerator CastFixedRings()
+    {
+        int current = -1;
+        for (int i = 0; i < squareRings.Length && enemy.IsAttackDelayComplete; i++)
+        {
+            current = StartRing(i);
+            yield return ringWait;
+        }
+
+        for (int n = 0; n < randomCount && enemy.IsAttackDelayComplete; n++)
+        {
+            current = StartRing(RandomOther(current));
+            yield return ringWait;
+        }
+    }
+
+    private IEnumerator CastUpgradedRings(bool allNearPlayer)
+    {
+        var player = enemy.TargetPlayer;
+        if (squareRings.Length < 3 || player == null || player.IsDead) yield break;
+
+        Vector2 center = player.Rb.position;
+        float angle = Random.Range(0f, 2f * Mathf.PI);
+        Vector2 offset = new Vector2(Mathf.Cos(angle) * 5f, Mathf.Sin(angle) * 2.5f);
+        StartRing(0, center + offset);
+        StartRing(1, center - offset);
+
+        while (cycles[0] != null || cycles[1] != null) yield return null;
+        if (!enemy.IsAttackDelayComplete) yield break;
+
+        if (allNearPlayer)
+        {
+            player = enemy.TargetPlayer;
+            if (player == null || player.IsDead) yield break;
+            center = player.Rb.position;
+            angle = Random.Range(0f, 2f * Mathf.PI);
+            offset = new Vector2(Mathf.Cos(angle) * 5f, Mathf.Sin(angle) * 2.5f);
+        }
+        StartRing(squareRings.Length - 2, allNearPlayer ? center + offset : null);
+        StartRing(squareRings.Length - 1, allNearPlayer ? center - offset : null);
+    }
+
     // Bắt đầu 1 vòng cảnh báo -> nổ -> tắt cho ring index. Ring đang chạy dở thì chạy lại từ đầu
-    private int StartRing(int index)
+    private int StartRing(int index, Vector2? worldCenter = null)
     {
         if (cycles[index] != null) StopCoroutine(cycles[index]);
-        cycles[index] = StartCoroutine(RingCycle(index));
+        Vector3 localCenter = basePositions[index];
+        if (worldCenter.HasValue)
+        {
+            Transform parent = squareRings[index].transform.parent;
+            Vector3 world = parent != null ? parent.TransformPoint(localCenter) : localCenter;
+            world.x = worldCenter.Value.x;
+            world.y = worldCenter.Value.y;
+            localCenter = parent != null ? parent.InverseTransformPoint(world) : world;
+        }
+        cycles[index] = StartCoroutine(RingCycle(index, localCenter));
         return index;
     }
 
-    private IEnumerator RingCycle(int i)
+    private IEnumerator RingCycle(int i, Vector3 basePos)
     {
         SpriteRenderer sr = renderers[i];
         Transform t = squareRings[i].transform;
         Color baseColor = baseColors[i];
-        Vector3 basePos = basePositions[i];
 
         // ===== Cảnh báo: trượt từ dưới lên + hiện dần, rồi nhấp nháy nhẹ. Chưa có hitbox =====
         KillTweens(i);
@@ -130,9 +217,11 @@ public class SquareRings : BaseBossAbility
         squareRings[i].gameObject.SetActive(true);
 
         float appear = warnDuration * appearPortion;
-        sr.DOFade(warnAlpha, appear).SetEase(Ease.OutQuad).SetLink(sr.gameObject);
+        float warningAlpha = brightRedRings ? Mathf.Max(warnAlpha, 0.8f) : warnAlpha;
+        float pulseAlpha = brightRedRings ? Mathf.Max(warnPulseAlpha, 0.52f) : warnPulseAlpha;
+        sr.DOFade(warningAlpha, appear).SetEase(Ease.OutQuad).SetLink(sr.gameObject);
         t.DOLocalMove(basePos, appear).SetEase(Ease.OutCubic).SetLink(t.gameObject);
-        sr.DOFade(warnPulseAlpha, warnPulseSpeed).SetDelay(appear)
+        sr.DOFade(pulseAlpha, warnPulseSpeed).SetDelay(appear)
             .SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine).SetLink(sr.gameObject);
         SoundManager.Instance.PlaySFX(BlastSound);
         yield return new WaitForSeconds(warnDuration);
@@ -140,7 +229,7 @@ public class SquareRings : BaseBossAbility
         // ===== Nổ: loé sáng rồi chuyển mượt về màu gốc đặc, bật hitbox =====
         KillTweens(i);
         t.localPosition = basePos; // hitbox luôn đúng vị trí gốc khi bật
-        sr.color = flashColor;
+        sr.color = brightRedRings ? new Color(1f, 0.55f, 0.45f) : flashColor;
         sr.DOColor(WithAlpha(baseColor, 1f), flashDuration).SetEase(Ease.OutQuad).SetLink(sr.gameObject);
         hitboxes[i].enabled = true;
         yield return new WaitForSeconds(activeDuration);

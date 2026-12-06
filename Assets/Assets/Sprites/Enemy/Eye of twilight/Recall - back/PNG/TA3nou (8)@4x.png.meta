@@ -1,0 +1,2418 @@
+fileFormatVersion: 2
+guid: 81ca0df1137ec4bd9a2f52b6c95b3617
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5243577318944707107
+    second: TA3nou (8)@4x_0
+  - first:
+      213: -3957311809626395576
+    second: TA3nou (8)@4x_1
+  - first:
+      213: -8182128039945358817
+    second: TA3nou (8)@4x_2
+  - first:
+      213: 2842343507843830046
+    second: TA3nou (8)@4x_3
+  - first:
+      213: -4703974158621708922
+    second: TA3nou (8)@4x_4
+  - first:
+      213: 906864945143149336
+    second: TA3nou (8)@4x_5
+  - first:
+      213: 3436824936261785576
+    second: TA3nou (8)@4x_6
+  - first:
+      213: -5679001152336532016
+    second: TA3nou (8)@4x_7
+  - first:
+      213: 2056441835166862241
+    second: TA3nou (8)@4x_8
+  - first:
+      213: 5778466618637044965
+    second: TA3nou (8)@4x_9
+  - first:
+      213: -2827292775704942569
+    second: TA3nou (8)@4x_10
+  - first:
+      213: -2293055940713775850
+    second: TA3nou (8)@4x_11
+  - first:
+      213: 7782852425827261134
+    second: TA3nou (8)@4x_12
+  - first:
+      213: -6978600110744180780
+    second: TA3nou (8)@4x_13
+  - first:
+      213: -8739910575382736763
+    second: TA3nou (8)@4x_14
+  - first:
+      213: -1023915337111931
+    second: TA3nou (8)@4x_15
+  - first:
+      213: -6914556954428428382
+    second: TA3nou (8)@4x_16
+  - first:
+      213: 4698531177094766240
+    second: TA3nou (8)@4x_17
+  - first:
+      213: 3322661968448201091
+    second: TA3nou (8)@4x_18
+  - first:
+      213: 9046536295049242518
+    second: TA3nou (8)@4x_19
+  - first:
+      213: 6209042260872312124
+    second: TA3nou (8)@4x_20
+  - first:
+      213: 415408071293181225
+    second: TA3nou (8)@4x_21
+  - first:
+      213: 8480937746769379389
+    second: TA3nou (8)@4x_22
+  - first:
+      213: -778243188020209743
+    second: TA3nou (8)@4x_23
+  - first:
+      213: 6746902162796364941
+    second: TA3nou (8)@4x_24
+  - first:
+      213: 2004601141620178916
+    second: TA3nou (8)@4x_25
+  - first:
+      213: 5874509113164521310
+    second: TA3nou (8)@4x_26
+  - first:
+      213: 782396118571233795
+    second: TA3nou (8)@4x_27
+  - first:
+      213: 8373557242698137597
+    second: TA3nou (8)@4x_28
+  - first:
+      213: 7434060577628588812
+    second: TA3nou (8)@4x_29
+  - first:
+      213: 6205114966771081492
+    second: TA3nou (8)@4x_30
+  - first:
+      213: 1123204408993421406
+    second: TA3nou (8)@4x_31
+  - first:
+      213: -8749740769126204152
+    second: TA3nou (8)@4x_32
+  - first:
+      213: 7661552254600861680
+    second: TA3nou (8)@4x_33
+  - first:
+      213: 3413179139889064026
+    second: TA3nou (8)@4x_34
+  - first:
+      213: 7915325112199279754
+    second: TA3nou (8)@4x_35
+  - first:
+      213: 2433728241618528849
+    second: TA3nou (8)@4x_36
+  - first:
+      213: -8898735474233664532
+    second: TA3nou (8)@4x_37
+  - first:
+      213: 4071686712041515561
+    second: TA3nou (8)@4x_38
+  - first:
+      213: -1936282681846376561
+    second: TA3nou (8)@4x_39
+  - first:
+      213: 6437615092879497289
+    second: TA3nou (8)@4x_40
+  - first:
+      213: 5831565151478455648
+    second: TA3nou (8)@4x_41
+  - first:
+      213: -7139815518060149419
+    second: TA3nou (8)@4x_42
+  - first:
+      213: 434304066618007130
+    second: TA3nou (8)@4x_43
+  - first:
+      213: 6229259246961280388
+    second: TA3nou (8)@4x_44
+  - first:
+      213: -6245219788155616964
+    second: TA3nou (8)@4x_45
+  - first:
+      213: 4003195394963860157
+    second: TA3nou (8)@4x_46
+  - first:
+      213: -772072143973151917
+    second: TA3nou (8)@4x_47
+  - first:
+      213: -7668624788034689209
+    second: TA3nou (8)@4x_48
+  - first:
+      213: 1282855898856458628
+    second: TA3nou (8)@4x_49
+  - first:
+      213: 7455654968428484479
+    second: TA3nou (8)@4x_50
+  - first:
+      213: 6475443282762854625
+    second: TA3nou (8)@4x_51
+  - first:
+      213: -7936617728215168717
+    second: TA3nou (8)@4x_52
+  - first:
+      213: -7368029694489112880
+    second: TA3nou (8)@4x_53
+  - first:
+      213: -6980259361309191278
+    second: TA3nou (8)@4x_54
+  - first:
+      213: 5946631222680037335
+    second: TA3nou (8)@4x_55
+  - first:
+      213: -1904486050478589701
+    second: TA3nou (8)@4x_56
+  - first:
+      213: 2831622104678327391
+    second: TA3nou (8)@4x_57
+  - first:
+      213: 6218670559556731703
+    second: TA3nou (8)@4x_58
+  - first:
+      213: 2965941189309597770
+    second: TA3nou (8)@4x_59
+  - first:
+      213: 7563695506824498241
+    second: TA3nou (8)@4x_60
+  - first:
+      213: 751716277254195422
+    second: TA3nou (8)@4x_61
+  - first:
+      213: -592727866168956263
+    second: TA3nou (8)@4x_62
+  - first:
+      213: -2554553515657259164
+    second: TA3nou (8)@4x_63
+  - first:
+      213: 8878886889903372651
+    second: TA3nou (8)@4x_64
+  - first:
+      213: -5942538200876384225
+    second: TA3nou (8)@4x_65
+  - first:
+      213: 7988470711801293273
+    second: TA3nou (8)@4x_66
+  - first:
+      213: -8995941983719639306
+    second: TA3nou (8)@4x_67
+  - first:
+      213: 2675851232282609830
+    second: TA3nou (8)@4x_68
+  - first:
+      213: -1484135919964643620
+    second: TA3nou (8)@4x_69
+  - first:
+      213: -7453348312004458343
+    second: TA3nou (8)@4x_70
+  - first:
+      213: -8465787174455877228
+    second: TA3nou (8)@4x_71
+  - first:
+      213: -8087454367915828504
+    second: TA3nou (8)@4x_72
+  - first:
+      213: 6396884821988018477
+    second: TA3nou (8)@4x_73
+  - first:
+      213: -6746554264383471063
+    second: TA3nou (8)@4x_74
+  - first:
+      213: 4186798997835915211
+    second: TA3nou (8)@4x_75
+  - first:
+      213: 8680052990475733933
+    second: TA3nou (8)@4x_76
+  - first:
+      213: -2317361500906411501
+    second: TA3nou (8)@4x_77
+  - first:
+      213: 6792841076223921402
+    second: TA3nou (8)@4x_78
+  - first:
+      213: -1579327095270111620
+    second: TA3nou (8)@4x_79
+  - first:
+      213: -1626427401099615798
+    second: TA3nou (8)@4x_80
+  - first:
+      213: -6726876571784408188
+    second: TA3nou (8)@4x_81
+  - first:
+      213: 5002391872585969219
+    second: TA3nou (8)@4x_82
+  - first:
+      213: 3287478739061634999
+    second: TA3nou (8)@4x_83
+  - first:
+      213: -5350275490437686998
+    second: TA3nou (8)@4x_84
+  - first:
+      213: -4964207423593695561
+    second: TA3nou (8)@4x_85
+  - first:
+      213: -308999872660270300
+    second: TA3nou (8)@4x_86
+  - first:
+      213: 8077865720640163755
+    second: TA3nou (8)@4x_87
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_0
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 2873
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3229ef73acde4c840800000000000000
+      internalID: 5243577318944707107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_1
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 71
+        width: 2923
+        height: 3308
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84ca2c930edc419c0800000000000000
+      internalID: -3957311809626395576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_2
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 2578
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f123b4006ed337e80800000000000000
+      internalID: -8182128039945358817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_3
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2568
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e115baa6c58027720800000000000000
+      internalID: 2842343507843830046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_4
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 2568
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68d6cbaec6028beb0800000000000000
+      internalID: -4703974158621708922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_5
+      rect:
+        serializedVersion: 2
+        x: 3134
+        y: 2245
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 813f282ecd4d59c00800000000000000
+      internalID: 906864945143149336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_6
+      rect:
+        serializedVersion: 2
+        x: 3143
+        y: 2221
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e79619021e02bf20800000000000000
+      internalID: 3436824936261785576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_7
+      rect:
+        serializedVersion: 2
+        x: 3057
+        y: 2021
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dd62f36a822031b0800000000000000
+      internalID: -5679001152336532016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_8
+      rect:
+        serializedVersion: 2
+        x: 3067
+        y: 2021
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ab8f5e14f2f98c10800000000000000
+      internalID: 2056441835166862241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_9
+      rect:
+        serializedVersion: 2
+        x: 3057
+        y: 2012
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ec405626cc313050800000000000000
+      internalID: 5778466618637044965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_10
+      rect:
+        serializedVersion: 2
+        x: 3062
+        y: 2002
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 718241c333073c8d0800000000000000
+      internalID: -2827292775704942569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_11
+      rect:
+        serializedVersion: 2
+        x: 3067
+        y: 1993
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61df7a365cd6d20e0800000000000000
+      internalID: -2293055940713775850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_12
+      rect:
+        serializedVersion: 2
+        x: 3105
+        y: 1983
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eca98b4cb0f320c60800000000000000
+      internalID: 7782852425827261134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_13
+      rect:
+        serializedVersion: 2
+        x: 3095
+        y: 1983
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d767996c28072f90800000000000000
+      internalID: -6978600110744180780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_14
+      rect:
+        serializedVersion: 2
+        x: 3134
+        y: 1983
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 580d1a143a995b680800000000000000
+      internalID: -8739910575382736763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_15
+      rect:
+        serializedVersion: 2
+        x: 3143
+        y: 1983
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5862d0221cc5cfff0800000000000000
+      internalID: -1023915337111931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_16
+      rect:
+        serializedVersion: 2
+        x: 3086
+        y: 1974
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2af2618b51f8a00a0800000000000000
+      internalID: -6914556954428428382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_17
+      rect:
+        serializedVersion: 2
+        x: 3095
+        y: 1974
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aed4d03639843140800000000000000
+      internalID: 4698531177094766240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_18
+      rect:
+        serializedVersion: 2
+        x: 3105
+        y: 1974
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3812e02c4777c1e20800000000000000
+      internalID: 3322661968448201091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_19
+      rect:
+        serializedVersion: 2
+        x: 3105
+        y: 1955
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 697a61a64d0cb8d70800000000000000
+      internalID: 9046536295049242518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_20
+      rect:
+        serializedVersion: 2
+        x: 3124
+        y: 1974
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c35bea21a03fa2650800000000000000
+      internalID: 6209042260872312124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_21
+      rect:
+        serializedVersion: 2
+        x: 3134
+        y: 1974
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92d924e9073d3c500800000000000000
+      internalID: 415408071293181225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_22
+      rect:
+        serializedVersion: 2
+        x: 3124
+        y: 1964
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d30046e52f752b570800000000000000
+      internalID: 8480937746769379389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_23
+      rect:
+        serializedVersion: 2
+        x: 3172
+        y: 1945
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b7103d91ff1335f0800000000000000
+      internalID: -778243188020209743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_24
+      rect:
+        serializedVersion: 2
+        x: 3048
+        y: 1898
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d84cacb35cfc1ad50800000000000000
+      internalID: 6746902162796364941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_25
+      rect:
+        serializedVersion: 2
+        x: 3010
+        y: 1859
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4effc921e16c1db10800000000000000
+      internalID: 2004601141620178916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_26
+      rect:
+        serializedVersion: 2
+        x: 3029
+        y: 1840
+        width: 35
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5f57f7f9e2768150800000000000000
+      internalID: 5874509113164521310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_27
+      rect:
+        serializedVersion: 2
+        x: 3048
+        y: 1755
+        width: 64
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3023511ef11abda00800000000000000
+      internalID: 782396118571233795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_28
+      rect:
+        serializedVersion: 2
+        x: 3229
+        y: 1869
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfffb6d72f9d43470800000000000000
+      internalID: 8373557242698137597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_29
+      rect:
+        serializedVersion: 2
+        x: 3000
+        y: 1855
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0b894045b61b2760800000000000000
+      internalID: 7434060577628588812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_30
+      rect:
+        serializedVersion: 2
+        x: 3229
+        y: 1840
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 411a9d8af2ffc1650800000000000000
+      internalID: 6205114966771081492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_31
+      rect:
+        serializedVersion: 2
+        x: 3143
+        y: 1802
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e589430857c669f00800000000000000
+      internalID: 1123204408993421406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_32
+      rect:
+        serializedVersion: 2
+        x: 3115
+        y: 1788
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80dba7be02da29680800000000000000
+      internalID: -8749740769126204152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_33
+      rect:
+        serializedVersion: 2
+        x: 3124
+        y: 1783
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f7d393de2d435a60800000000000000
+      internalID: 7661552254600861680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_34
+      rect:
+        serializedVersion: 2
+        x: 3038
+        y: 1764
+        width: 7
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a586cdb085c0e5f20800000000000000
+      internalID: 3413179139889064026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_35
+      rect:
+        serializedVersion: 2
+        x: 3115
+        y: 1774
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a84fd5a9042e8dd60800000000000000
+      internalID: 7915325112199279754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_36
+      rect:
+        serializedVersion: 2
+        x: 3038
+        y: 1726
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15a2289f0f656c120800000000000000
+      internalID: 2433728241618528849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_37
+      rect:
+        serializedVersion: 2
+        x: 3048
+        y: 1698
+        width: 16
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceb9224db37518480800000000000000
+      internalID: -8898735474233664532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_38
+      rect:
+        serializedVersion: 2
+        x: 3067
+        y: 1698
+        width: 7
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92aa9ebed79818830800000000000000
+      internalID: 4071686712041515561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_39
+      rect:
+        serializedVersion: 2
+        x: 3105
+        y: 1707
+        width: 7
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f875ec3e821f025e0800000000000000
+      internalID: -1936282681846376561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_40
+      rect:
+        serializedVersion: 2
+        x: 3115
+        y: 1688
+        width: 25
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94896cba1d0075950800000000000000
+      internalID: 6437615092879497289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_41
+      rect:
+        serializedVersion: 2
+        x: 3143
+        y: 1726
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06d9b6abb91ede050800000000000000
+      internalID: 5831565151478455648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_42
+      rect:
+        serializedVersion: 2
+        x: 3038
+        y: 1698
+        width: 7
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 555043c5d974aec90800000000000000
+      internalID: -7139815518060149419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_43
+      rect:
+        serializedVersion: 2
+        x: 3095
+        y: 1717
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5e164f5f35f60600800000000000000
+      internalID: 434304066618007130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_44
+      rect:
+        serializedVersion: 2
+        x: 3143
+        y: 1717
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 485c1f4f746c27650800000000000000
+      internalID: 6229259246961280388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_45
+      rect:
+        serializedVersion: 2
+        x: 3143
+        y: 1698
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c318eb6f0b58459a0800000000000000
+      internalID: -6245219788155616964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_46
+      rect:
+        serializedVersion: 2
+        x: 3029
+        y: 1688
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbaec4b70053e8730800000000000000
+      internalID: 4003195394963860157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_47
+      rect:
+        serializedVersion: 2
+        x: 3038
+        y: 1688
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35b8185c97c0945f0800000000000000
+      internalID: -772072143973151917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_48
+      rect:
+        serializedVersion: 2
+        x: 3067
+        y: 1688
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 747ef69a262939590800000000000000
+      internalID: -7668624788034689209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_49
+      rect:
+        serializedVersion: 2
+        x: 3143
+        y: 1650
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4898a55a4ae9dc110800000000000000
+      internalID: 1282855898856458628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_50
+      rect:
+        serializedVersion: 2
+        x: 3153
+        y: 1650
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f775e0921bec77760800000000000000
+      internalID: 7455654968428484479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_51
+      rect:
+        serializedVersion: 2
+        x: 3181
+        y: 1650
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e0f4487b556dd950800000000000000
+      internalID: 6475443282762854625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_52
+      rect:
+        serializedVersion: 2
+        x: 3134
+        y: 1641
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 339caa7e9387bd190800000000000000
+      internalID: -7936617728215168717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_53
+      rect:
+        serializedVersion: 2
+        x: 3134
+        y: 1598
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0de4275c7008fb990800000000000000
+      internalID: -7368029694489112880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_54
+      rect:
+        serializedVersion: 2
+        x: 3143
+        y: 1607
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29312190813212f90800000000000000
+      internalID: -6980259361309191278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_55
+      rect:
+        serializedVersion: 2
+        x: 2972
+        y: 1584
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d72716279da68250800000000000000
+      internalID: 5946631222680037335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_56
+      rect:
+        serializedVersion: 2
+        x: 3105
+        y: 1574
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf879890708e195e0800000000000000
+      internalID: -1904486050478589701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_57
+      rect:
+        serializedVersion: 2
+        x: 3124
+        y: 1584
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f54ee773d41fb4720800000000000000
+      internalID: 2831622104678327391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_58
+      rect:
+        serializedVersion: 2
+        x: 3095
+        y: 1565
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7330f8d0de72d4650800000000000000
+      internalID: 6218670559556731703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_59
+      rect:
+        serializedVersion: 2
+        x: 2972
+        y: 1450
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a488f752cc3292920800000000000000
+      internalID: 2965941189309597770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_60
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 1217
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14c0e714df4a7f860800000000000000
+      internalID: 7563695506824498241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_61
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 1208
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed88d9da8f1ae6a00800000000000000
+      internalID: 751716277254195422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_62
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 1198
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99a2688652536c7f0800000000000000
+      internalID: -592727866168956263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_63
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 1189
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4671683bc176c8cd0800000000000000
+      internalID: -2554553515657259164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_64
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 1170
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6930918594283b70800000000000000
+      internalID: 8878886889903372651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_65
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 1160
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f100390cdfcd78da0800000000000000
+      internalID: -5942538200876384225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_66
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1151
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d92783a9cfbcde60800000000000000
+      internalID: 7988470711801293273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_67
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 1117
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f63e58ad6ef72380800000000000000
+      internalID: -8995941983719639306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_68
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 1113
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a80ffbb488822520800000000000000
+      internalID: 2675851232282609830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_69
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 780
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cde1c1c7e3a476be0800000000000000
+      internalID: -1484135919964643620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_70
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 770
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99887b32333609890800000000000000
+      internalID: -7453348312004458343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_71
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 746
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 491ef722b6b738a80800000000000000
+      internalID: -8465787174455877228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_72
+      rect:
+        serializedVersion: 2
+        x: 2972
+        y: 513
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ea123ff91793cf80800000000000000
+      internalID: -8087454367915828504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_73
+      rect:
+        serializedVersion: 2
+        x: 2972
+        y: 499
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d290fab7adc46c850800000000000000
+      internalID: 6396884821988018477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_74
+      rect:
+        serializedVersion: 2
+        x: 2991
+        y: 233
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 922c68d24ac6f52a0800000000000000
+      internalID: -6746554264383471063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_75
+      rect:
+        serializedVersion: 2
+        x: 2981
+        y: 223
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcf98f3818f7a1a30800000000000000
+      internalID: 4186798997835915211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_76
+      rect:
+        serializedVersion: 2
+        x: 2972
+        y: 214
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dab8fd8b43eb57870800000000000000
+      internalID: 8680052990475733933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_77
+      rect:
+        serializedVersion: 2
+        x: 2981
+        y: 214
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31aae4a2ef317dfd0800000000000000
+      internalID: -2317361500906411501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_78
+      rect:
+        serializedVersion: 2
+        x: 3015
+        y: 195
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afc420408f4054e50800000000000000
+      internalID: 6792841076223921402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_79
+      rect:
+        serializedVersion: 2
+        x: 3029
+        y: 195
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c76864edf5a151ae0800000000000000
+      internalID: -1579327095270111620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_80
+      rect:
+        serializedVersion: 2
+        x: 3076
+        y: 195
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac1ee7855e4cd69e0800000000000000
+      internalID: -1626427401099615798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_81
+      rect:
+        serializedVersion: 2
+        x: 3019
+        y: 185
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48394e2066555a2a0800000000000000
+      internalID: -6726876571784408188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_82
+      rect:
+        serializedVersion: 2
+        x: 1583
+        y: 4
+        width: 64
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34ea9c087e01c6540800000000000000
+      internalID: 5002391872585969219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_83
+      rect:
+        serializedVersion: 2
+        x: 2092
+        y: 4
+        width: 73
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b7fa60de787f9d20800000000000000
+      internalID: 3287478739061634999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_84
+      rect:
+        serializedVersion: 2
+        x: 2225
+        y: 4
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a299bf5d9c000c5b0800000000000000
+      internalID: -5350275490437686998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_85
+      rect:
+        serializedVersion: 2
+        x: 2235
+        y: 4
+        width: 35
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b6375556a79b1bb0800000000000000
+      internalID: -4964207423593695561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_86
+      rect:
+        serializedVersion: 2
+        x: 2596
+        y: 4
+        width: 207
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4239172c04636bbf0800000000000000
+      internalID: -308999872660270300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TA3nou (8)@4x_87
+      rect:
+        serializedVersion: 2
+        x: 2862
+        y: 4
+        width: 31
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bafcf0613185a1070800000000000000
+      internalID: 8077865720640163755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      TA3nou (8)@4x_0: 5243577318944707107
+      TA3nou (8)@4x_1: -3957311809626395576
+      TA3nou (8)@4x_10: -2827292775704942569
+      TA3nou (8)@4x_11: -2293055940713775850
+      TA3nou (8)@4x_12: 7782852425827261134
+      TA3nou (8)@4x_13: -6978600110744180780
+      TA3nou (8)@4x_14: -8739910575382736763
+      TA3nou (8)@4x_15: -1023915337111931
+      TA3nou (8)@4x_16: -6914556954428428382
+      TA3nou (8)@4x_17: 4698531177094766240
+      TA3nou (8)@4x_18: 3322661968448201091
+      TA3nou (8)@4x_19: 9046536295049242518
+      TA3nou (8)@4x_2: -8182128039945358817
+      TA3nou (8)@4x_20: 6209042260872312124
+      TA3nou (8)@4x_21: 415408071293181225
+      TA3nou (8)@4x_22: 8480937746769379389
+      TA3nou (8)@4x_23: -778243188020209743
+      TA3nou (8)@4x_24: 6746902162796364941
+      TA3nou (8)@4x_25: 2004601141620178916
+      TA3nou (8)@4x_26: 5874509113164521310
+      TA3nou (8)@4x_27: 782396118571233795
+      TA3nou (8)@4x_28: 8373557242698137597
+      TA3nou (8)@4x_29: 7434060577628588812
+      TA3nou (8)@4x_3: 2842343507843830046
+      TA3nou (8)@4x_30: 6205114966771081492
+      TA3nou (8)@4x_31: 1123204408993421406
+      TA3nou (8)@4x_32: -8749740769126204152
+      TA3nou (8)@4x_33: 7661552254600861680
+      TA3nou (8)@4x_34: 3413179139889064026
+      TA3nou (8)@4x_35: 7915325112199279754
+      TA3nou (8)@4x_36: 2433728241618528849
+      TA3nou (8)@4x_37: -8898735474233664532
+      TA3nou (8)@4x_38: 4071686712041515561
+      TA3nou (8)@4x_39: -1936282681846376561
+      TA3nou (8)@4x_4: -4703974158621708922
+      TA3nou (8)@4x_40: 6437615092879497289
+      TA3nou (8)@4x_41: 5831565151478455648
+      TA3nou (8)@4x_42: -7139815518060149419
+      TA3nou (8)@4x_43: 434304066618007130
+      TA3nou (8)@4x_44: 6229259246961280388
+      TA3nou (8)@4x_45: -6245219788155616964
+      TA3nou (8)@4x_46: 4003195394963860157
+      TA3nou (8)@4x_47: -772072143973151917
+      TA3nou (8)@4x_48: -7668624788034689209
+      TA3nou (8)@4x_49: 1282855898856458628
+      TA3nou (8)@4x_5: 906864945143149336
+      TA3nou (8)@4x_50: 7455654968428484479
+      TA3nou (8)@4x_51: 6475443282762854625
+      TA3nou (8)@4x_52: -7936617728215168717
+      TA3nou (8)@4x_53: -7368029694489112880
+      TA3nou (8)@4x_54: -6980259361309191278
+      TA3nou (8)@4x_55: 5946631222680037335
+      TA3nou (8)@4x_56: -1904486050478589701
+      TA3nou (8)@4x_57: 2831622104678327391
+      TA3nou (8)@4x_58: 6218670559556731703
+      TA3nou (8)@4x_59: 2965941189309597770
+      TA3nou (8)@4x_6: 3436824936261785576
+      TA3nou (8)@4x_60: 7563695506824498241
+      TA3nou (8)@4x_61: 751716277254195422
+      TA3nou (8)@4x_62: -592727866168956263
+      TA3nou (8)@4x_63: -2554553515657259164
+      TA3nou (8)@4x_64: 8878886889903372651
+      TA3nou (8)@4x_65: -5942538200876384225
+      TA3nou (8)@4x_66: 7988470711801293273
+      TA3nou (8)@4x_67: -8995941983719639306
+      TA3nou (8)@4x_68: 2675851232282609830
+      TA3nou (8)@4x_69: -1484135919964643620
+      TA3nou (8)@4x_7: -5679001152336532016
+      TA3nou (8)@4x_70: -7453348312004458343
+      TA3nou (8)@4x_71: -8465787174455877228
+      TA3nou (8)@4x_72: -8087454367915828504
+      TA3nou (8)@4x_73: 6396884821988018477
+      TA3nou (8)@4x_74: -6746554264383471063
+      TA3nou (8)@4x_75: 4186798997835915211
+      TA3nou (8)@4x_76: 8680052990475733933
+      TA3nou (8)@4x_77: -2317361500906411501
+      TA3nou (8)@4x_78: 6792841076223921402
+      TA3nou (8)@4x_79: -1579327095270111620
+      TA3nou (8)@4x_8: 2056441835166862241
+      TA3nou (8)@4x_80: -1626427401099615798
+      TA3nou (8)@4x_81: -6726876571784408188
+      TA3nou (8)@4x_82: 5002391872585969219
+      TA3nou (8)@4x_83: 3287478739061634999
+      TA3nou (8)@4x_84: -5350275490437686998
+      TA3nou (8)@4x_85: -4964207423593695561
+      TA3nou (8)@4x_86: -308999872660270300
+      TA3nou (8)@4x_87: 8077865720640163755
+      TA3nou (8)@4x_9: 5778466618637044965
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

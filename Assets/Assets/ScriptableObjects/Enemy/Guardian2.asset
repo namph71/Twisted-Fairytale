@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Guardian2
   m_EditorClassIdentifier: 
   DisplayName: Eye of Twilights
-  MaxHP: 75
+  MaxHP: 300
   AwakenMaxHP: 900
   MoveSpeed: 0
   canRespawn: 1
