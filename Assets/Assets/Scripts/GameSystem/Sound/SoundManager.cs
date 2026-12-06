@@ -1,18 +1,20 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEditor;
+using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.SceneManagement;
 
 public class SoundManager : MonoBehaviour
 {
     public static SoundManager Instance;
 
-    [Header("Audio Source (tự gán, mỗi cái 1 Output khác nhau trong mixer)")]
+    [Header("Audio Source (mỗi cái 1 Output khác nhau trong mixer)")]
     public AudioSource MusicSource;
     public AudioSource AmbienceSource;
     public AudioSource SFXSource;
     public AudioSource UISource;
-    public AudioMixer audioMixer; // asset nên phải kéo thả, không GetComponent được
+    public AudioMixer audioMixer;
 
-    // Tên tham số Exposed trong mixer, dùng luôn làm key lưu PlayerPrefs
     private const string MUSIC = "MusicVolume";
     private const string AMBIENCE = "AmbienceVolume";
     private const string SFX = "SoundFXVolume";
@@ -21,14 +23,16 @@ public class SoundManager : MonoBehaviour
     // ===== 1. Music =====
     [Header("Music")]
     public AudioClip MenuMusic;
-    public AudioClip DistortedMusic;   // góc nhìn bóp méo
-    public AudioClip TrueStoryMusic;   // góc nhìn thật
-    public AudioClip BossMusic;
+    public AudioClip[] DistortedTracks;    // góc nhìn bóp méo
+    public AudioClip[] TrueStoryTracks;    // góc nhìn thật
+    public AudioClip[] BossTracks;         // gặp Guardian
+    public float MinGap = 20f;             // im lặng giữa 2 bài (giây)
+    public float MaxGap = 60f;
 
     // ===== 2. Ambience =====
     [Header("Ambience")]
-    public AudioClip ForestAmbience;
-    public AudioClip TrueForestAmbience;
+    public AudioClip[] DistortedAmbience;
+    public AudioClip[] TrueStoryAmbience;
 
     // ===== 3. Sound FX =====
     [Header("Sound FX")]
@@ -39,83 +43,178 @@ public class SoundManager : MonoBehaviour
     public AudioClip Lightning_Charge_Sound;
     public AudioClip Lightning_Blast_Sound;
     public AudioClip Block_Sound;
-    public AudioClip DamageSound; // nguoi choi dinh hit
-    public AudioClip DeathSound; // nguoi choi chet
-    public AudioClip RevivalSound; // nguoi choi hoi phuc
-    public AudioClip Heal_Sound; // nguoi choi hoi phuc
+    public AudioClip DamageSound;
+    public AudioClip DeathSound;
+    public AudioClip RevivalSound;
+    public AudioClip Heal_Sound;
     public AudioClip UsePotion_Sound;
     public AudioClip MapReveal_Sound;
     public AudioClip TeleportSound;
+
     // ===== 4. UI =====
     [Header("UI Sounds")]
-    // Menu & bảng
-    public AudioClip ButtonClick_Sound;      // bấm nút chung (New Game, Play Again, Continue...)
-    public AudioClip Slide_Sound;      // 
-    public AudioClip PanelOpen_Sound;        // mở Settings, bảng Stats
-    public AudioClip PanelClose_Sound;       // đóng bảng, nút X, Exit
-
-    // Banner & thông báo
-    public AudioClip Announcement_Sound;     // banner thường bật lên (SpawnAny)
-    public AudioClip StarGet_Sound;          // nhận sao từ Guardian/boss
-    public AudioClip ObjectiveUpdate_Sound;  // dòng ghim nhiệm vụ đổi số (Free the Guardians 1/3)
-
-    // Tiến trình nhân vật
-    public AudioClip LevelUp_Sound;          // mastery vũ khí lên level
-    public AudioClip SkillUnlock_Sound;      // mở khoá Heavy (lv5), Ultimate (lv10)
-    public AudioClip WeaponSwitch_Sound;     // đổi vũ khí bằng phím 1/2/3
-
-    // Star Exchange
-    public AudioClip StarAssign_Sound;       // gắn sao vào chỉ số (nút +)
-    public AudioClip StarRemove_Sound;       // rút sao khỏi chỉ số (nút -)
-    public AudioClip Denied_Sound;           // thao tác không được (thiếu sao dư, đủ MaxStars...)
-
-    // Puzzle & cốt truyện
-    public AudioClip PuzzleProgress_Sound;   // nhặt/chặt được 1 vật trong puzzle
-    public AudioClip PuzzleComplete_Sound;   // hoàn thành puzzle, "A new page unlocked"
-    public AudioClip StarDropPickup_Sound;   // nhặt lại vệt sáng, "Your lost pages return"
+    public AudioClip ButtonClick_Sound;
+    public AudioClip Slide_Sound;
+    public AudioClip PanelOpen_Sound;
+    public AudioClip PanelClose_Sound;
+    public AudioClip Announcement_Sound;
+    public AudioClip StarGet_Sound;
+    public AudioClip ObjectiveUpdate_Sound;
+    public AudioClip LevelUp_Sound;
+    public AudioClip SkillUnlock_Sound;
+    public AudioClip WeaponSwitch_Sound;
+    public AudioClip StarAssign_Sound;
+    public AudioClip StarRemove_Sound;
+    public AudioClip Denied_Sound;
+    public AudioClip PuzzleProgress_Sound;
+    public AudioClip PuzzleComplete_Sound;
+    public AudioClip StarDropPickup_Sound;
     public AudioClip StartNewGame;
+
+    private Coroutine exploreRoutine;
+    private AudioClip lastExplore;
+    private BaseEnemy currentBoss;
+    private bool lastTrueStory;
+
+    private bool IsTrueStory =>
+        StoryManager.Instance != null && StoryManager.Instance.Phase >= StoryPhase.TrueStory;
+    private AudioClip[] CurrentTracks => IsTrueStory ? TrueStoryTracks : DistortedTracks;
+    private AudioClip[] CurrentAmbience => IsTrueStory ? TrueStoryAmbience : DistortedAmbience;
 
     private void Awake()
     {
-        if (Instance == null)
-        {
-            Instance = this;
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject);
     }
 
-    // Unity bỏ qua audioMixer.SetFloat gọi trong Awake, nên nạp âm lượng ở Start
     private void Start()
     {
         SetMusicVolume(PlayerPrefs.GetFloat(MUSIC, 0.6f));
         SetAmbienceVolume(PlayerPrefs.GetFloat(AMBIENCE, 0.6f));
         SetSoundEffectsVolume(PlayerPrefs.GetFloat(SFX, 0.8f));
         SetUISoundsVolume(PlayerPrefs.GetFloat(UI, 0.8f));
+
+        RangeDetection.PlayerDetected += OnPlayerDetected;
+        RangeDetection.PlayerHidden += OnPlayerHidden;
+
+        lastTrueStory = IsTrueStory;
+        if (SceneManager.GetActiveScene().name == "Menu")
+        {
+            PlayAmbience(null);
+            PlayBGM(MenuMusic);
+        }
+        else
+        {
+            PlayAmbience(PickRandom(CurrentAmbience, null));
+            StartRandomMusic();
+        }
+    }
+
+    private void OnDestroy()
+    {
+        RangeDetection.PlayerDetected -= OnPlayerDetected;
+        RangeDetection.PlayerHidden -= OnPlayerHidden;
+    }
+
+    private void LateUpdate()
+    {
+        // Boss chết hoặc bị tắt mà không báo PlayerHidden: quay về nhạc thường
+        if (currentBoss != null && (!currentBoss.gameObject.activeInHierarchy || currentBoss.IsDead))
+            OnPlayerHidden(currentBoss);
+
+        // Đổi góc nhìn: đổi ambience và nhạc theo bộ mới
+        if (SceneManager.GetActiveScene().name != "Menu" && IsTrueStory != lastTrueStory)
+        {
+            lastTrueStory = IsTrueStory;
+            PlayAmbience(PickRandom(CurrentAmbience, null));
+            if (currentBoss == null)
+            {
+                MusicSource.Stop();
+                StartRandomMusic();
+            }
+        }
+    }
+
+    // ===== Nhạc ngẫu nhiên =====
+
+    public void StartRandomMusic()
+    {
+        StopRandomMusic();
+        exploreRoutine = StartCoroutine(ExploreLoop());
+    }
+
+    public void StopRandomMusic()
+    {
+        if (exploreRoutine != null) StopCoroutine(exploreRoutine);
+        exploreRoutine = null;
+    }
+
+    private IEnumerator ExploreLoop()
+    {
+        while (true)
+        {
+            AudioClip clip = PickRandom(CurrentTracks, lastExplore);
+            if (clip == null) yield break;
+            lastExplore = clip;
+
+            MusicSource.loop = false;
+            MusicSource.clip = clip;
+            MusicSource.Play();
+            yield return new WaitForSeconds(clip.length);
+            yield return new WaitForSeconds(Random.Range(MinGap, MaxGap));
+        }
+    }
+
+    private void OnPlayerDetected(BaseEnemy enemy, string displayName)
+    {
+        bool alreadyInBoss = currentBoss != null;
+        currentBoss = enemy;
+        if (alreadyInBoss) return;
+
+        StopRandomMusic();
+        PlayLoop(MusicSource, PickRandom(BossTracks, null));
+    }
+
+    private void OnPlayerHidden(BaseEnemy enemy)
+    {
+        if (enemy != currentBoss) return;
+        currentBoss = null;
+        MusicSource.Stop();
+        StartRandomMusic();
+    }
+
+    private static AudioClip PickRandom(AudioClip[] list, AudioClip avoid)
+    {
+        if (list == null || list.Length == 0) return null;
+        if (list.Length == 1) return list[0];
+        AudioClip pick;
+        do pick = list[Random.Range(0, list.Length)];
+        while (pick == avoid);
+        return pick;
     }
 
     // ===== Phát âm thanh =====
 
-    /// <summary>Đổi nhạc nền. Truyền null để tắt. Trùng bài đang phát thì giữ nguyên.</summary>
-    public void PlayBGM(AudioClip nextClip) => PlayLoop(MusicSource, nextClip);
+    /// <summary>Phát 1 bài cố định (vd: MenuMusic), tắt chế độ ngẫu nhiên. null = tắt nhạc.</summary>
+    public void PlayBGM(AudioClip nextClip)
+    {
+        StopRandomMusic();
+        PlayLoop(MusicSource, nextClip);
+    }
 
-    /// <summary>Đổi âm thanh nền. Truyền null để tắt.</summary>
     public void PlayAmbience(AudioClip nextClip) => PlayLoop(AmbienceSource, nextClip);
 
-    /// <summary>Phát 1 lần tiếng chiến đấu, thế giới. Nhiều tiếng chồng lên nhau được.</summary>
     public void PlaySFX(AudioClip clip)
     {
         if (clip != null) SFXSource.PlayOneShot(clip);
     }
-    /// <summary>Phát âm đòn đánh của vũ khí player đang cầm.</summary>
+
     public void PlayWeaponSound(WeaponSound sound)
     {
         PlayerWeaponData weapon = PlayerController.Instance?.Weapon?.CurrentWeaponEquipped?.weaponData;
         if (weapon != null) PlaySFX(weapon.GetSound(sound));
     }
-    /// <summary>Phát 1 lần tiếng nút bấm, banner.</summary>
+
     public void PlayUI(AudioClip clip)
     {
         if (clip != null) UISource.PlayOneShot(clip);
@@ -146,14 +245,13 @@ public class SoundManager : MonoBehaviour
         source.Play();
     }
 
-    // ===== Âm lượng: gán vào On Value Changed của slider (Dynamic float) =====
+    // ===== Âm lượng =====
 
     public void SetMusicVolume(float value) => SetVolume(MUSIC, value);
     public void SetAmbienceVolume(float value) => SetVolume(AMBIENCE, value);
     public void SetSoundEffectsVolume(float value) => SetVolume(SFX, value);
     public void SetUISoundsVolume(float value) => SetVolume(UI, value);
 
-    /// <summary>Âm lượng đã lưu (0-1), dùng để đặt slider đúng vị trí khi mở Settings.</summary>
     public float GetMusicVolume() => PlayerPrefs.GetFloat(MUSIC, 0.6f);
     public float GetAmbienceVolume() => PlayerPrefs.GetFloat(AMBIENCE, 0.6f);
     public float GetSoundEffectsVolume() => PlayerPrefs.GetFloat(SFX, 0.8f);
@@ -161,7 +259,6 @@ public class SoundManager : MonoBehaviour
 
     private void SetVolume(string param, float value)
     {
-        // value từ slider (0-1) chuyển sang dB. 0 thì tắt hẳn (Log10(0) ra âm vô cực)
         audioMixer.SetFloat(param, value > 0.0001f ? Mathf.Log10(value) * 20f : -80f);
         PlayerPrefs.SetFloat(param, value);
     }

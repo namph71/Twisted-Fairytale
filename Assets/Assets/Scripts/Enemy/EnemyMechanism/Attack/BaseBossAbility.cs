@@ -46,9 +46,13 @@ public class BaseBossAbility : MonoBehaviour
 
     protected virtual void OnEnable()
     {
-        StartCoroutine(PerformAbility());
+        StartCoroutine(StartNextFrame());
     }
-
+    private IEnumerator StartNextFrame()
+    {
+        yield return null; // chờ EnemyHP và các component khác khởi tạo xong
+        yield return PerformAbility();
+    }
     public virtual IEnumerator PerformAbility()
     {
         while (true)
