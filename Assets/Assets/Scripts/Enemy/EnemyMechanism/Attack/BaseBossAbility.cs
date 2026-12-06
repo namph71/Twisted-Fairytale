@@ -9,6 +9,7 @@ public class BaseBossAbility : MonoBehaviour
     [SerializeField] protected bool RequireAwaken;
     protected BaseEnemy enemy;
     protected Animator animator;
+    protected GuardianSideSwitch sideSwitch;
     protected bool UsesGuardianHealthPhases => enemy.enemyData.UseGuardianHealthPhases;
     protected bool IsEnraged => health != null && health.IsEnraged;
     protected bool HasEarthUpgrade => enemy.enemyData.UpgradeEarthAttacksBelowHalfHealth &&
@@ -25,8 +26,11 @@ public class BaseBossAbility : MonoBehaviour
     {
         enemy = GetComponent<BaseEnemy>();
         animator = GetComponent<Animator>();
+        sideSwitch = GetComponent<GuardianSideSwitch>();
         health = GetComponent<EnemyHP>();
     }
+
+    protected bool TryBeginPositionedAttack() => sideSwitch == null || sideSwitch.TryBeginAttack(this);
 
     protected bool TryStartStandardAttackAnimation()
     {
@@ -45,10 +49,17 @@ public class BaseBossAbility : MonoBehaviour
     {
         while (true)
         {
-            if (CanUse && enemy.TargetPlayer != null)
+            if (CanUse && enemy.TargetPlayer != null && TryBeginPositionedAttack())
             {
-                HitDealer attackSpawned = Instantiate(Prefab, enemy.TargetPlayer.AttackHitboxCenter, Prefab.transform.rotation);
-                attackSpawned.Init(enemy.gameObject, Prefab.damage, enemy.attackHitMask, 1f);
+                if (sideSwitch != null) yield return sideSwitch.PrepareAttack();
+                if (sideSwitch != null && enemy.TargetPlayer != null) yield return sideSwitch.PlayAttack();
+                var target = enemy.TargetPlayer;
+                if (target != null && !target.IsDead)
+                {
+                    HitDealer attackSpawned = Instantiate(Prefab, target.AttackHitboxCenter, Prefab.transform.rotation);
+                    attackSpawned.Init(enemy.gameObject, Prefab.damage, enemy.attackHitMask, 1f);
+                }
+                if (sideSwitch != null) yield return sideSwitch.FinishAttack(this);
                 yield return new WaitForSeconds(Cooldown);
             }
             yield return null;

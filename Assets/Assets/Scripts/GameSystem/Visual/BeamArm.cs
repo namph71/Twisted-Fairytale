@@ -96,6 +96,20 @@ public class BeamArm : MonoBehaviour
         routine = StartCoroutine(Run());
     }
 
+    internal void ScaleBeamWidth(float multiplier)
+    {
+        Init();
+        baseWidth *= multiplier;
+    }
+
+    internal void ScaleLength(float multiplier)
+    {
+        Transform strip = telegraph.transform;
+        Vector3 scale = strip.localScale;
+        scale.y *= multiplier;
+        strip.localScale = scale;
+    }
+
     private IEnumerator Run()
     {
         ResetVisuals();

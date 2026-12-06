@@ -11,10 +11,11 @@ public class PlayerStamina : MonoBehaviour
     public float Stamina { get; private set; }
     private PlayerInformation info;
 
-    // Gốc lấy từ PlayerData, nhân hệ số sao (0 sao = x1 = đúng giá trị PlayerData)
+    // Cộng phần thưởng cấp vũ khí sau khi áp dụng hệ số sao.
     public float MaxStamina =>
         info.playerData.MaxStamina
-        * (StarManager.Instance?.GetStarsMultiplier(StatType.Stamina) ?? 1f);
+        * (StarManager.Instance?.GetStarsMultiplier(StatType.Stamina) ?? 1f)
+        + (SaveManager.Instance?.WeaponLevelVitalityBonus ?? 0f);
 
     [Tooltip("Tốc độ hồi stamina mỗi cooldown")]
     [SerializeField] private float RegainSpeed;

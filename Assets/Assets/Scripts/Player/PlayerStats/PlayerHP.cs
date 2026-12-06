@@ -10,10 +10,11 @@ public class PlayerHP : MonoBehaviour, IDamageable, IHealth
 
     public float CurrentHealth => HP;
 
-    // Gốc lấy từ PlayerData, nhân hệ số sao (0 sao = x1 = đúng giá trị PlayerData)
+    // Cộng phần thưởng cấp vũ khí sau khi áp dụng hệ số sao.
     public float MaxHealth =>
         info.playerData.MaxHealth
-        * (StarManager.Instance?.GetStarsMultiplier(StatType.Health) ?? 1f);
+        * (StarManager.Instance?.GetStarsMultiplier(StatType.Health) ?? 1f)
+        + (SaveManager.Instance?.WeaponLevelVitalityBonus ?? 0f);
 
     [SerializeField] private Color32 HurtColor;
     public bool IsPlayer => true;

@@ -52,9 +52,16 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
     public bool IsPlayer => false;
     public void TakeDamage(float amount, GameObject source, bool Blockable)
     {
-        if (source == this.gameObject) return;
+        if (source == this.gameObject || enemy.IsDead) return;
+        TryGetComponent(out GuardianSideSwitch sideSwitch);
+        if (sideSwitch != null && sideSwitch.IsFeigningDeath) return;
         float previousHealth = HP;
         HP -= amount;
+        if (sideSwitch != null)
+        {
+            HP = sideSwitch.LimitHealthAtFeignedDeath(previousHealth, HP, MaxHealth);
+            amount = previousHealth - HP;
+        }
         AnyDamaged?.Invoke(amount, RandomPointInArea());
         if (HP <= 0)
         {
@@ -71,6 +78,7 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
         }
         if (enemy.enemyData.UpgradeEarthAttacksBelowHalfHealth && TryGetComponent(out DamagingTileAttack earth))
             earth.OnBossDamaged(previousHealth, HP, MaxHealth);
+        if (sideSwitch != null) sideSwitch.CheckFeignedDeath(HP, MaxHealth);
         HealthChanged?.Invoke(HP, MaxHealth, false);
         if (hurtRoutine != null) StopCoroutine(hurtRoutine);
         hurtRoutine = StartCoroutine(HurtEffect());

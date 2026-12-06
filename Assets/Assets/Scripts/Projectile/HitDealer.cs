@@ -7,6 +7,7 @@ public class HitDealer : MonoBehaviour
     [field: SerializeField] public float damage { get; protected set; }
     protected LayerMask hitMask;
     public bool RestoresStaminaOnBlock { get; set; }
+    private System.Action<PlayerHP> blockCounter;
     private PlayerAttack playerAttack;
     private bool isPlayerAttack;
     private HashSet<BaseEnemy> guardianHits;
@@ -21,6 +22,7 @@ public class HitDealer : MonoBehaviour
     }
     public void Setup(GameObject owner, float damage, LayerMask hitMask)
     {
+        blockCounter = null;
         playerAttack = null;
         isPlayerAttack = false;
         this.owner = owner; this.damage = damage; this.hitMask = hitMask;
@@ -37,9 +39,7 @@ public class HitDealer : MonoBehaviour
 
     public virtual void Init(GameObject owner, float damage, LayerMask hitMask, float lifetime)
     {
-        playerAttack = null;
-        isPlayerAttack = false;
-        this.owner = owner; this.damage = damage; this.hitMask = hitMask;
+        Setup(owner, damage, hitMask);
         Destroy(gameObject, lifetime);
     }
 
@@ -85,8 +85,10 @@ public class HitDealer : MonoBehaviour
         SoundManager.Instance.PlaySFX(SoundManager.Instance.Hit_Sound);
         return true;
     }
-    // Đòn ở layer Dodgeable (AOE) chỉ né được, không đỡ được
-    public virtual bool Blockable => RestoresStaminaOnBlock || gameObject.layer != LayerMask.NameToLayer("Dodgeable");
+    internal void SetBlockCounter(System.Action<PlayerHP> counter) => blockCounter = counter;
+
+    public virtual bool Blockable => blockCounter != null || RestoresStaminaOnBlock ||
+        gameObject.layer != LayerMask.NameToLayer("Dodgeable");
 
     protected virtual void OnHit(IDamageable target)
     {
@@ -132,8 +134,11 @@ public class HitDealer : MonoBehaviour
             playerAttack = null;
         }
 
-        if (RestoresStaminaOnBlock && target is PlayerHP player)
-            player.ReceiveHit(damage, owner, Blockable, restoreStaminaOnBlock: true);
+        if ((RestoresStaminaOnBlock || blockCounter != null) && target is PlayerHP player)
+        {
+            if (player.ReceiveHit(damage, owner, Blockable, RestoresStaminaOnBlock))
+                blockCounter?.Invoke(player);
+        }
         else
             target.TakeDamage(damage, owner, Blockable);
     }

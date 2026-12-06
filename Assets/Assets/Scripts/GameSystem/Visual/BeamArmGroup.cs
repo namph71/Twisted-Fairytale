@@ -20,6 +20,20 @@ public class BeamArmGroup : MonoBehaviour
         if (playOnEnable) PlayAll();
     }
 
+    internal void ConfigureCenteredFan(float halfAngle, float widthMultiplier, float lengthMultiplier)
+    {
+        foreach (BeamArm arm in arms)
+        {
+            float angle = Mathf.Abs(Mathf.DeltaAngle(0f, arm.transform.localEulerAngles.z));
+            if (angle > halfAngle) arm.gameObject.SetActive(false);
+            else
+            {
+                arm.ScaleBeamWidth(widthMultiplier);
+                arm.ScaleLength(lengthMultiplier);
+            }
+        }
+    }
+
     public void PlayAll()
     {
         StopAllCoroutines();
@@ -30,6 +44,7 @@ public class BeamArmGroup : MonoBehaviour
     {
         foreach (BeamArm arm in arms)
         {
+            if (!arm.isActiveAndEnabled) continue;
             arm.Play();
             if (stagger > 0f) yield return new WaitForSeconds(stagger);
         }
