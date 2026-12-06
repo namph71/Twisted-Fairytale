@@ -53,6 +53,7 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
     public void TakeDamage(float amount, GameObject source, bool Blockable)
     {
         if (source == this.gameObject) return;
+        float previousHealth = HP;
         HP -= amount;
         AnyDamaged?.Invoke(amount, RandomPointInArea());
         if (HP <= 0)
@@ -68,6 +69,8 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
                 attacker.Movement.KnockBack(attacker.Rb.position - (Vector2)transform.position, 68f, 0.825f,
                     carryMomentum: true);
         }
+        if (enemy.enemyData.UpgradeEarthAttacksBelowHalfHealth && TryGetComponent(out DamagingTileAttack earth))
+            earth.OnBossDamaged(previousHealth, HP, MaxHealth);
         HealthChanged?.Invoke(HP, MaxHealth, false);
         if (hurtRoutine != null) StopCoroutine(hurtRoutine);
         hurtRoutine = StartCoroutine(HurtEffect());

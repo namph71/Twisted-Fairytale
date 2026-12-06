@@ -6,16 +6,9 @@ public class FireHomingProjectile : BaseBossAbility
     private static readonly int AttackState = Animator.StringToHash("Base Layer.Attack 1");
 
     [SerializeField] private HomingProjectile HomingPrefab;
-    private Animator animator;
     private bool shotPending;
     private int blockedFireballs;
     private int attackSession;
-
-    protected override void Awake()
-    {
-        base.Awake();
-        animator = GetComponent<Animator>();
-    }
 
     private void OnDisable()
     {
@@ -44,6 +37,11 @@ public class FireHomingProjectile : BaseBossAbility
                 }
                 else
                 {
+                    if (!TryStartStandardAttackAnimation())
+                    {
+                        yield return null;
+                        continue;
+                    }
                     FireAtCurrentTarget();
                 }
 
@@ -66,7 +64,7 @@ public class FireHomingProjectile : BaseBossAbility
     private void FireAtCurrentTarget()
     {
         var target = enemy.TargetPlayer;
-        if (target == null || target.IsDead || enemy.IsDead) return;
+        if (!CanUse || target == null || target.IsDead || enemy.IsDead) return;
 
         HomingProjectile projectile = Instantiate(HomingPrefab, enemy.transform.position, HomingPrefab.transform.rotation);
         projectile.Init(enemy.gameObject, target.GetComponent<IDamageable>(), UsesGuardianHealthPhases);

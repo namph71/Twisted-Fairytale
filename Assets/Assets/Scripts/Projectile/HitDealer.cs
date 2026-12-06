@@ -8,6 +8,9 @@ public class HitDealer : MonoBehaviour
     protected LayerMask hitMask;
     public bool RestoresStaminaOnBlock { get; set; }
     private PlayerAttack playerAttack;
+    private bool isPlayerAttack;
+    private HashSet<BaseEnemy> guardianHits;
+    private List<EarthEye> pendingEyeHits;
     private HashSet<IDamageable> alreadyHit = new();
     private readonly HashSet<IDamageable> ignored = new();
     // Bật lại (SetActive true) = một lượt đánh mới: quên ai đã trúng, ai đã né ở lượt trước
@@ -19,6 +22,7 @@ public class HitDealer : MonoBehaviour
     public void Setup(GameObject owner, float damage, LayerMask hitMask)
     {
         playerAttack = null;
+        isPlayerAttack = false;
         this.owner = owner; this.damage = damage; this.hitMask = hitMask;
     }
 
@@ -34,6 +38,7 @@ public class HitDealer : MonoBehaviour
     public virtual void Init(GameObject owner, float damage, LayerMask hitMask, float lifetime)
     {
         playerAttack = null;
+        isPlayerAttack = false;
         this.owner = owner; this.damage = damage; this.hitMask = hitMask;
         Destroy(gameObject, lifetime);
     }
@@ -42,6 +47,7 @@ public class HitDealer : MonoBehaviour
     {
         Init(player.gameObject, rawDamage, player.attackHitMask, lifetime);
         playerAttack = player.Attack;
+        isPlayerAttack = true;
     }
 
     protected virtual void OnTriggerEnter2D(Collider2D col) => TryHit(col);
@@ -83,6 +89,42 @@ public class HitDealer : MonoBehaviour
     public virtual bool Blockable => RestoresStaminaOnBlock || gameObject.layer != LayerMask.NameToLayer("Dodgeable");
 
     protected virtual void OnHit(IDamageable target)
+    {
+        if (isPlayerAttack)
+        {
+            if (target is EarthEye eye)
+            {
+                pendingEyeHits ??= new List<EarthEye>();
+                pendingEyeHits.Add(eye);
+                return;
+            }
+
+            if (target is EnemyHP health && health.TryGetComponent(out BaseEnemy boss) &&
+                boss.enemyData.UpgradeEarthAttacksBelowHalfHealth)
+            {
+                guardianHits ??= new HashSet<BaseEnemy>();
+                guardianHits.Add(boss);
+            }
+        }
+
+        ApplyDamage(target);
+    }
+
+    private void OnDestroy()
+    {
+        if (!isPlayerAttack || pendingEyeHits == null || owner == null || !gameObject.scene.isLoaded) return;
+
+        // Chờ hết hitbox để thứ tự callback va chạm không quyết định mắt hay boss bị trừ máu.
+        foreach (EarthEye eye in pendingEyeHits)
+        {
+            if (eye == null || !eye.isActiveAndEnabled || eye.Boss == null ||
+                (guardianHits != null && guardianHits.Contains(eye.Boss))) continue;
+
+            ApplyDamage(eye);
+        }
+    }
+
+    private void ApplyDamage(IDamageable target)
     {
         if (playerAttack != null)
         {

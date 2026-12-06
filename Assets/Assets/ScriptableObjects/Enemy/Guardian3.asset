@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Guardian3
   m_EditorClassIdentifier: 
   DisplayName: Archeon
-  MaxHP: 100
+  MaxHP: 550
   AwakenMaxHP: 800
+  UpgradeEarthAttacksBelowHalfHealth: 1
+  AttackDelayOnDetection: 3
   MoveSpeed: 0
   canRespawn: 1
   RespawnCooldown: 240

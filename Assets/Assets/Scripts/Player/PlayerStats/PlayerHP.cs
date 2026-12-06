@@ -51,12 +51,16 @@ public class PlayerHP : MonoBehaviour, IDamageable, IHealth
     public void TakeDamage(float amount, GameObject source, bool blockable = true)
         => ReceiveHit(amount, source, blockable);
 
+    internal void TakeGroundDamage(float amount, GameObject source)
+        => ReceiveHit(amount, source, blockable: false, ignoreInvulnerability: true);
+
     // Returns true when the hit was blocked inside the counter window.
-    internal bool ReceiveHit(float amount, GameObject source, bool blockable = true, bool restoreStaminaOnBlock = false)
+    internal bool ReceiveHit(float amount, GameObject source, bool blockable = true,
+        bool restoreStaminaOnBlock = false, bool ignoreInvulnerability = false)
     {
         if (source == this.gameObject) return false;
         var player = PlayerController.Instance;
-        if (player.IsDead || player.IsInvulnerable) return false;
+        if (player.IsDead || (player.IsInvulnerable && !ignoreInvulnerability)) return false;
         // Đang block: đỡ được thì dừng ở đây, không trừ máu. Hết stamina thì TryBlockHit trả false, đòn trúng như thường
         if (blockable && player.Machine.Current == player.BlockState &&
             player.BlockState.TryBlockHit(restoreStaminaOnBlock))

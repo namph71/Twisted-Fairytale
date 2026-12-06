@@ -167,6 +167,11 @@ public class PlayerController : MonoBehaviour, IRespawnable
     {
         yield return null;
         SaveManager.Instance?.ApplyToPlayer(this);
+#if UNITY_EDITOR
+        string testSpawnKey = "TwistedFairytale.TestSpawn." + gameObject.scene.path;
+        if (UnityEditor.SessionState.GetBool(testSpawnKey, false))
+            Movement.Teleport(UnityEditor.SessionState.GetVector3(testSpawnKey + ".Position", transform.position));
+#endif
         if (SaveManager.Instance != null && SaveManager.Instance.Data.HasStarDrop)
         {
             CurrentStarDrop = Instantiate(StarDropPrefab, SaveManager.Instance.Data.StarDropPosition, Quaternion.identity);
