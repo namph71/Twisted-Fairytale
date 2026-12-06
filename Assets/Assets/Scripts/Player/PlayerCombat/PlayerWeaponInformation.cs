@@ -22,7 +22,7 @@ public class PlayerWeaponInformation : MonoBehaviour
     [SerializeField] private float exponent = 1f;    // 1 = tăng đều, >1 = càng về sau càng dốc
 
     [Header("Damage")]
-    [SerializeField] private float damagePerLevel = 0.01f; // +1% mỗi level
+    [SerializeField] private float damagePerLevel = 0.02f; // +1% mỗi level
     public event Action<int> DoLevelUp;
     public int Level => level;
     public float CurrentExperience => currentExperience;

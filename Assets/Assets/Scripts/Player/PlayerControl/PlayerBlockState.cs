@@ -6,9 +6,7 @@
 /// </summary>
 public class PlayerBlockState : PlayerState
 {
-    private const float MaxBlockDuration = 0.5f;
-    private float Duration => Mathf.Min(player.blockDuration, MaxBlockDuration);
-    private bool WindowExpired => Time.time - blockStartedAt >= Duration;
+    private bool WindowExpired => Time.time - blockStartedAt >= player.blockDuration;
     private float blockStartedAt;
     private bool restoredStamina;
 
@@ -27,7 +25,7 @@ public class PlayerBlockState : PlayerState
         if (player.blockShield != null) player.blockShield.SetActive(true); // collider chặn đạn
         player.PlayAnimation("Block", restart: true);
         player.currentStateName = "Block";
-        player.Weapon.PerformAttack?.Invoke(Duration, AttackType.Block);
+        player.Weapon.PerformAttack?.Invoke(player.blockDuration, AttackType.Block);
     }
 
     // PlayerHP gọi khi bị trúng đòn lúc đang đỡ. true = đỡ được, không mất máu

@@ -23,7 +23,7 @@ public class GameManager : MonoBehaviour
             return;
         }
         Instance = this;
-
+        Application.targetFrameRate = 60;
         Time.timeScale = 1f; // lỡ từ game quay về menu lúc đang dừng thời gian (cutscene, pause)
         CheckLockPlayAgainButton();
     }
@@ -59,5 +59,9 @@ public class GameManager : MonoBehaviour
     public void PlayAgain()
     {
         SceneManager.LoadScene(GameSceneName);
+    }
+    public void QuitGame()
+    {
+        Application.Quit();
     }
 }

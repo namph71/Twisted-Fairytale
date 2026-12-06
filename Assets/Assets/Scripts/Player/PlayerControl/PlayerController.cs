@@ -120,6 +120,7 @@ public class PlayerController : MonoBehaviour, IRespawnable
     private int currentStateHash;
 
     private Camera cam;
+    public Vector2? CameraPreview { get; set; } // có giá trị: camera nhìn vào điểm này thay vì player
 
     private void Awake()
     {
@@ -189,7 +190,7 @@ public class PlayerController : MonoBehaviour, IRespawnable
     private void LateUpdate()
     {
         if (cam == null) return;
-        Vector3 newPosition = transform.position;
+        Vector3 newPosition = CameraPreview ?? (Vector2)transform.position;
         newPosition.z = -100f;
         cam.transform.position = newPosition;
     }

@@ -45,6 +45,7 @@ public class SoundManager : MonoBehaviour
     public AudioClip Heal_Sound; // nguoi choi hoi phuc
     public AudioClip UsePotion_Sound;
     public AudioClip MapReveal_Sound;
+    public AudioClip TeleportSound;
     // ===== 4. UI =====
     [Header("UI Sounds")]
     // Menu & bảng

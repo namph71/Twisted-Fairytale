@@ -105,7 +105,7 @@ public class PlayerAttackState : PlayerState
     {
         if (StateTime < current.HitEnd && current.LungeSpeed > 0f && player.Attack.ShouldLunge())
             player.MoveInDirection(IsoDirection.ToVector(player.Facing), current.LungeSpeed);
-        else if (player.HasMoveInput) player.MoveInDirection(player.RawMove, player.runSpeed);
-        else player.StopMovement();
+        else
+            player.StopMovement();
     }
 }
