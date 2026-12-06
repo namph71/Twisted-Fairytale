@@ -18,7 +18,7 @@ public class PlayerStamina : MonoBehaviour
         + (SaveManager.Instance?.WeaponLevelVitalityBonus ?? 0f);
 
     [Tooltip("Tốc độ hồi stamina mỗi cooldown")]
-    [SerializeField] private float RegainSpeed;
+    private float RegainSpeed => 0.02f * MaxStamina;
     [SerializeField] private float RegainCooldown;
     [SerializeField] private float regenDelay = 0.6f; // chờ sau lần dùng gần nhất
     public Action<float, float> StaminaChanged;

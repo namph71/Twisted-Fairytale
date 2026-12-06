@@ -220,6 +220,7 @@ public class HomingProjectile : MonoBehaviour
 
     public void LaunchSmallVolley(Vector2 targetPosition)
     {
+        if (isFragment) return;
         Vector2 aim = ToScreenDir(targetPosition - (Vector2)transform.position, dir);
         float centerAngle = Mathf.Atan2(aim.y, aim.x);
         for (int i = 0; i < FragmentCount; i++)

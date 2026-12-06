@@ -182,12 +182,14 @@ MonoBehaviour:
   SFXSource: {fileID: 6512964730727651687}
   UISource: {fileID: 2083019670525703880}
   audioMixer: {fileID: 24100000, guid: edf9b5fdb16c49849b8b05e080d9f005, type: 2}
-  MenuMusic: {fileID: 0}
-  DistortedMusic: {fileID: 0}
-  TrueStoryMusic: {fileID: 0}
-  BossMusic: {fileID: 0}
-  ForestAmbience: {fileID: 0}
-  TrueForestAmbience: {fileID: 0}
+  MenuMusic: {fileID: 8300000, guid: d0918a17e8833314ebd5b29443bd4a1d, type: 3}
+  DistortedTracks: []
+  TrueStoryTracks: []
+  BossTracks: []
+  MinGap: 20
+  MaxGap: 60
+  DistortedAmbience: []
+  TrueStoryAmbience: []
   Dash_Sound: {fileID: 8300000, guid: 72aba3280658dfd4ea428d25dc0c9ce7, type: 3}
   Dodge_Sound: {fileID: 8300000, guid: 0f1a3d3d8cea70e4cbaf7563bc5d0574, type: 3}
   Footstep_Sound: {fileID: 8300000, guid: 1688a4246789e2048adeb70a91c6b29b, type: 3}
@@ -201,6 +203,7 @@ MonoBehaviour:
   Heal_Sound: {fileID: 8300000, guid: fe3e6431ee2a0004c9d641f1454b9fca, type: 3}
   UsePotion_Sound: {fileID: 8300000, guid: 76b4e9f23179470458f9266db6ac6845, type: 3}
   MapReveal_Sound: {fileID: 8300000, guid: d76d06518b6430545962c8ffd69ffa25, type: 3}
+  TeleportSound: {fileID: 8300000, guid: d1332e624b497e84f914157dc9bc6947, type: 3}
   ButtonClick_Sound: {fileID: 8300000, guid: b76d0202fa4c5b94cb9fa57e717721c5, type: 3}
   Slide_Sound: {fileID: 8300000, guid: 1f1c40a72ec1fe34ca343db5287c0cbe, type: 3}
   PanelOpen_Sound: {fileID: 8300000, guid: 6d276208b4ff2d14a92913385b71cf4e, type: 3}

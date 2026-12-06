@@ -15,7 +15,7 @@ MonoBehaviour:
   AnimName: Spear_Normal
   Duration: 0.417
   HitStart: 0.083
-  HitEnd: 1.983
+  HitEnd: 0.417
   LungeSpeed: 4
   Damage: 2
   SpawnForward: 0

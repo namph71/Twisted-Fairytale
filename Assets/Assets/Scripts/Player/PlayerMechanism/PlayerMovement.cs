@@ -90,6 +90,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void KnockBack(Vector2 direction, float speed, float duration, bool carryMomentum = false)
     {
+        if (duration <= 0f || speed <= 0f) return; // tránh chia cho 0 ra NaN
         if (knockbackRemaining > 0f && !carryMomentum &&
             (carryKnockbackMomentum || speed * speed < knockbackVelocity.sqrMagnitude)) return;
         if (direction.sqrMagnitude < 0.000001f)
