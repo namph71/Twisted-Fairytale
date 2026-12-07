@@ -5,7 +5,7 @@ public sealed class EnemyCorpse : MonoBehaviour
     [SerializeField] private GameObject visualTemplate;
     private GameObject corpse;
 
-    public void Show()
+    public void Show(bool finalDeath = false)
     {
         if (visualTemplate == null || corpse != null) return;
 
@@ -13,9 +13,13 @@ public sealed class EnemyCorpse : MonoBehaviour
         corpse.name = gameObject.name + " Corpse";
         corpse.transform.SetLocalPositionAndRotation(transform.localPosition, transform.localRotation);
         corpse.transform.localScale = transform.localScale;
-        if (TryGetComponent<GuardianSideSwitch>(out _) && TryGetComponent(out SpriteRenderer ownerSprite) &&
-            corpse.TryGetComponent(out SpriteRenderer corpseSprite))
-            corpseSprite.sortingOrder = ownerSprite.sortingOrder;
+        if (TryGetComponent(out GuardianSideSwitch sides))
+        {
+            if (TryGetComponent(out SpriteRenderer ownerSprite) && corpse.TryGetComponent(out SpriteRenderer corpseSprite))
+                corpseSprite.sortingOrder = ownerSprite.sortingOrder;
+            if (finalDeath)
+                corpse.AddComponent<GuardianCorpse>().Initialize(sides.FrontWorldPosition, sides.BackWorldPosition);
+        }
         corpse.SetActive(true);
     }
 
