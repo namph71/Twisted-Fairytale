@@ -67,8 +67,11 @@ public class BaseBossAbility : MonoBehaviour
                 {
                     Vector2 center = IsOrbBoss ? target.Rb.position : target.AttackHitboxCenter;
                     HitDealer attackSpawned = Instantiate(Prefab, center, Prefab.transform.rotation);
-                    if (HasOrbUpgrade && Random.value < 0.5f && attackSpawned.TryGetComponent(out BeamArmGroup beams))
-                        beams.ArrangeRandomLines(center);
+                    if (IsOrbBoss && attackSpawned.TryGetComponent(out BeamArmGroup beams))
+                    {
+                        int count = HasOrbUpgrade ? Random.Range(6, 9) : Random.Range(3, 5);
+                        beams.ArrangeRandomLines(center, count, Prefab.GetComponent<BeamArmGroup>());
+                    }
                     attackSpawned.Init(enemy.gameObject, Prefab.damage, enemy.attackHitMask, 1f);
                     attackSpawned.RestoresStaminaOnBlock = IsOrbBoss;
                 }

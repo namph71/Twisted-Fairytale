@@ -11,7 +11,6 @@ public class DelayedAOEDealer : HitDealer
     [SerializeField] private float activeDuration = 0f;
     [SerializeField] private AudioClip DetonateSound;
     // Vùng nổ = tất cả collider trên object này và object con (vd: từng lưỡi của FeatherFang)
-    private Collider2D[] areas;
     private float timer;
     private bool detonated;
     private readonly List<Collider2D> overlaps = new();
@@ -23,8 +22,7 @@ public class DelayedAOEDealer : HitDealer
     }
     private void Awake()
     {
-        areas = GetComponentsInChildren<Collider2D>();
-        foreach (Collider2D a in areas) a.isTrigger = true;
+        foreach (Collider2D area in GetComponentsInChildren<Collider2D>()) area.isTrigger = true;
     }
     protected override void OnEnable()
     {
@@ -52,7 +50,7 @@ public class DelayedAOEDealer : HitDealer
         // sẽ không có sự kiện nào lúc nổ. Phải chủ động quét vùng.
         var filter = new ContactFilter2D { useTriggers = true };
         filter.SetLayerMask(hitMask);
-        foreach (Collider2D a in areas)
+        foreach (Collider2D a in GetComponentsInChildren<Collider2D>())
         {
             if (!a.gameObject.activeInHierarchy) continue;
             overlaps.Clear();

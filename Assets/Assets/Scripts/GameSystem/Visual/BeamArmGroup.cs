@@ -34,10 +34,19 @@ public class BeamArmGroup : MonoBehaviour
         }
     }
 
-    internal void ArrangeRandomLines(Vector2 center)
+    internal void ArrangeRandomLines(Vector2 center, int count, BeamArmGroup template)
     {
-        int count = Random.Range(3, arms.Length + 1);
+        if (count > arms.Length)
+        {
+            int originalCount = arms.Length;
+            System.Array.Resize(ref arms, count);
+            for (int i = originalCount; i < count; i++)
+                arms[i] = Instantiate(template.arms[i % originalCount], transform, false);
+        }
+
         bool firstHorizontal = Random.value < 0.5f;
+        int horizontalCount = firstHorizontal ? (count + 1) / 2 : count / 2;
+        int verticalCount = count - horizontalCount;
         for (int i = 0; i < arms.Length; i++)
         {
             if (i >= count)
@@ -46,8 +55,12 @@ public class BeamArmGroup : MonoBehaviour
                 continue;
             }
 
-            bool horizontal = i < 2 ? (i == 0) == firstHorizontal : Random.value < 0.5f;
-            var offset = new Vector2(Random.Range(-7f, 7f), Random.Range(-4f, 4f));
+            bool horizontal = (i % 2 == 0) == firstHorizontal;
+            int parallelCount = horizontal ? horizontalCount : verticalCount;
+            float spacing = (horizontal ? 8f : 14f) / parallelCount;
+            float across = (i / 2 - (parallelCount - 1) * 0.5f + Random.Range(-0.35f, 0.35f)) * spacing;
+            Vector2 offset = horizontal ? new Vector2(Random.Range(-7f, 7f), across)
+                : new Vector2(across, Random.Range(-4f, 4f));
             arms[i].ArrangeStraightLine(center + offset, horizontal, 38f, 1.65f);
         }
     }
