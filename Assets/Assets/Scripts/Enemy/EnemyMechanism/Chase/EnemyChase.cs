@@ -141,7 +141,11 @@ public class EnemyChase : MonoBehaviour
         path.Clear();
         pathIndex = 0;
     }
-
+    public Vector2 ScreenDirTo(Vector2 point)
+    {
+        Vector2 d = point - rb.position;
+        return new Vector2(d.x, d.y / isoYScale).normalized;
+    }
     private void OnDrawGizmos()
     {
         if (!drawPath || !Application.isPlaying || !IsDetouring) return;

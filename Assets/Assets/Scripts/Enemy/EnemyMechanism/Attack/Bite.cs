@@ -11,9 +11,8 @@ public class Bite : MonoBehaviour
     [SerializeField] private float BiteCooldown = 1f;
     [Tooltip("Báo trước bao lâu rồi mới cắn, để player kịp giữ F")]
     [SerializeField] private float BiteWindup = 0.4f;
-    [Tooltip("Object báo hiệu (dấu !, vệt đỏ...) bật trong lúc báo trước. Để trống cũng được")]
-    [SerializeField] private GameObject BiteTelegraph;
 
+    public event System.Action<PlayerController> OnBiteStart; // <-- thêm
     private BaseEnemy enemy;
     private float nextBiteTime;
     private float lastInRangeTime = -1f;
@@ -22,14 +21,12 @@ public class Bite : MonoBehaviour
     private void Awake()
     {
         enemy = GetComponentInParent<BaseEnemy>();
-        if (BiteTelegraph != null) BiteTelegraph.SetActive(false);
     }
 
     private void OnDisable()
     {
         // Enemy chết / bị tắt giữa lúc báo trước: huỷ lượt cắn, tắt báo hiệu
         biteRoutine = null;
-        if (BiteTelegraph != null) BiteTelegraph.SetActive(false);
     }
 
     // Enter: player vừa bước vào tầm thì bắt đầu báo trước
@@ -54,11 +51,9 @@ public class Bite : MonoBehaviour
     private IEnumerator BiteRoutine(PlayerController player)
     {
         enemy.StopToAttack();
-        if (BiteTelegraph != null) BiteTelegraph.SetActive(true);
-
+        OnBiteStart?.Invoke(player); // <-- thêm
         yield return new WaitForSeconds(BiteWindup);
 
-        if (BiteTelegraph != null) BiteTelegraph.SetActive(false);
         nextBiteTime = Time.time + BiteCooldown; // player có nhiều collider: chặn cắn nhiều lần trong 1 lượt
         biteRoutine = null;
 
