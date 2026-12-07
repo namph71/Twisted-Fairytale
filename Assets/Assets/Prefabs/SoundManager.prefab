@@ -185,11 +185,23 @@ MonoBehaviour:
   MenuMusic: {fileID: 8300000, guid: d0918a17e8833314ebd5b29443bd4a1d, type: 3}
   DistortedTracks: []
   TrueStoryTracks: []
-  BossTracks: []
+  BossTracks:
+  - {fileID: 8300000, guid: 7cde7b06c6c4be04cb899ef4a72403ae, type: 3}
+  - {fileID: 8300000, guid: ed6401320c9d58f4ba7cb4ed83dc8d5e, type: 3}
   MinGap: 20
   MaxGap: 60
-  DistortedAmbience: []
-  TrueStoryAmbience: []
+  DistortedAmbience:
+  - {fileID: 8300000, guid: 4910d3a439a0b6d42924a27d5cf186a8, type: 3}
+  - {fileID: 8300000, guid: cc94652fd65a52745b050ead38eedb0e, type: 3}
+  - {fileID: 8300000, guid: 2dbfc932932096e4ab39402760d504ed, type: 3}
+  - {fileID: 8300000, guid: 3072b01ac6f869c4b8de7ffdb5b7523b, type: 3}
+  - {fileID: 8300000, guid: be5c6a8318d10ee47ba71685c08dbded, type: 3}
+  TrueStoryAmbience:
+  - {fileID: 8300000, guid: 0cd5fea5108f4504d885cfe406307f85, type: 3}
+  - {fileID: 8300000, guid: 8a6180bd724cad041ba47aa8c54839c9, type: 3}
+  - {fileID: 8300000, guid: 4116cce58d1510845b59e1e68e1834e5, type: 3}
+  - {fileID: 8300000, guid: 5f59d6ea892da8241ab002caf8daebce, type: 3}
+  - {fileID: 8300000, guid: 38b1ad400a050384f8e3d77e0f9cf9ff, type: 3}
   Dash_Sound: {fileID: 8300000, guid: 72aba3280658dfd4ea428d25dc0c9ce7, type: 3}
   Dodge_Sound: {fileID: 8300000, guid: 0f1a3d3d8cea70e4cbaf7563bc5d0574, type: 3}
   Footstep_Sound: {fileID: 8300000, guid: 1688a4246789e2048adeb70a91c6b29b, type: 3}
