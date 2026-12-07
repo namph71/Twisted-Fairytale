@@ -15,7 +15,7 @@ MonoBehaviour:
   AnimName: Greatsword_Normal
   Duration: 0.75
   HitStart: 0.5
-  HitEnd: 2
+  HitEnd: 0.75
   LungeSpeed: 3
   Damage: 6
   SpawnForward: 0

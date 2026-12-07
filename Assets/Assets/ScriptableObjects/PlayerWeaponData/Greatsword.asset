@@ -19,7 +19,7 @@ MonoBehaviour:
   UltimateCooldown: 10
   UltimateAOELifespan: 5
   MaxLevel: 0
-  NormalAttackSound: {fileID: 8300000, guid: 767701f67c23eb143b7bc75abe6f1c71, type: 3}
+  NormalAttackSound: {fileID: 8300000, guid: ad0d155112ca04b40a885a6999d0d961, type: 3}
   HeavyTransformSound: {fileID: 8300000, guid: 9fb2085538d1bfe41abcb2b5c317517f, type: 3}
   HeavyAttackSound: {fileID: 0}
   UltimateSound: {fileID: 0}
