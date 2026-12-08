@@ -8,7 +8,8 @@ using UnityEngine;
 /// Hiện banner khi nhận sao
 /// cứ mỗi interval bật ra 1 banner, các banner xếp chồng xuống dưới và tự biến mất độc lập.
 /// Gắn lên một object trong Canvas, banner được tạo làm con của object này.
-/// Có thể ghim 1 dòng cố định ở ô đầu tiên (SetPinned), các banner khác xếp bên dưới nó.
+/// Có thể ghim NHIỀU dòng cố định ở các ô đầu (SetPinned theo key), các banner khác xếp bên dưới.
+/// Mỗi nguồn dùng 1 key riêng nên không đè nhau (vd tiến độ Guardian + gợi ý Feather Fang cùng lúc).
 /// </summary>
 public class StarAnnouncement : MonoBehaviour
 {
@@ -41,9 +42,15 @@ public class StarAnnouncement : MonoBehaviour
     private Vector2 basePos;
     private bool basePosReady;
 
-    // [MỚI] Dòng ghim cố định ở ô đầu tiên
-    private RectTransform pinned;
-    private TextMeshProUGUI pinnedText;
+    // Các dòng ghim cố định ở những ô đầu, xếp theo thứ tự được ghim
+    private class Pin
+    {
+        public string Key;
+        public RectTransform Rt;
+        public TextMeshProUGUI Text;
+    }
+    private readonly List<Pin> pins = new List<Pin>();
+    private const string DefaultPinKey = "default";
 
     private void Awake()
     {
@@ -84,8 +91,7 @@ public class StarAnnouncement : MonoBehaviour
         GameObject go = Instantiate(Prefab, transform);
         RectTransform rt = go.GetComponent<RectTransform>();
         TextMeshProUGUI tmp = go.GetComponentInChildren<TextMeshProUGUI>();
-        CanvasGroup cg = go.GetComponent<CanvasGroup>();
-        if (cg == null) cg = go.AddComponent<CanvasGroup>();
+        CanvasGroup cg = GetOrAddCanvasGroup(go);
 
         // Vị trí đặt trong prefab là vị trí của banner đầu tiên
         EnsureBasePos(rt);
@@ -109,44 +115,57 @@ public class StarAnnouncement : MonoBehaviour
         SoundManager.Instance.PlayUI(SoundManager.Instance.Announcement_Sound);
     }
 
-    // [MỚI] Ghim 1 dòng cố định ở ô đầu tiên, không tự biến mất. Gọi lại để đổi nội dung
-    public void SetPinned(string Message)
+    // Giữ tương thích code cũ (StoryManager): dùng key mặc định
+    public void SetPinned(string Message) => SetPinned(DefaultPinKey, Message);
+    public void ClearPinned() => ClearPinned(DefaultPinKey);
+
+    /// <summary>
+    /// Ghim 1 dòng cố định, không tự biến mất. Cùng key gọi lại thì đổi nội dung.
+    /// Key khác nhau thì thành nhiều dòng ghim xếp chồng.
+    /// </summary>
+    public void SetPinned(string key, string Message)
     {
-        if (pinned == null)
+        Pin pin = FindPin(key);
+        if (pin == null)
         {
             GameObject go = Instantiate(Prefab, transform);
-            pinned = go.GetComponent<RectTransform>();
-            pinnedText = go.GetComponentInChildren<TextMeshProUGUI>();
-            CanvasGroup cg = go.GetComponent<CanvasGroup>();
-            if (cg == null) cg = go.AddComponent<CanvasGroup>();
+            pin = new Pin
+            {
+                Key = key,
+                Rt = go.GetComponent<RectTransform>(),
+                Text = go.GetComponentInChildren<TextMeshProUGUI>()
+            };
+            CanvasGroup cg = GetOrAddCanvasGroup(go);
 
-            EnsureBasePos(pinned);
-            pinnedText.text = Message;
+            EnsureBasePos(pin.Rt);
+            pin.Text.text = Message;
+            pins.Add(pin);
 
-            pinned.anchoredPosition = basePos + Vector2.up * dropDistance;
+            Vector2 target = PinPosition(pins.Count - 1);
+            pin.Rt.anchoredPosition = target + Vector2.up * dropDistance;
             cg.alpha = 0f;
-            pinned.DOAnchorPos(basePos, dropDuration).SetEase(Ease.OutBack).SetUpdate(true).SetLink(go);
+            pin.Rt.DOAnchorPos(target, dropDuration).SetEase(Ease.OutBack).SetUpdate(true).SetLink(go);
             cg.DOFade(1f, dropDuration * 0.6f).SetUpdate(true).SetLink(go);
 
-            Reflow(); // banner đang hiện dịch xuống 1 ô, nhường ô đầu cho dòng ghim
+            Reflow(); // banner đang hiện dịch xuống 1 ô, nhường chỗ cho dòng ghim mới
             return;
         }
 
-        if (pinnedText.text == Message) return;
-        pinnedText.text = Message;
-        pinned.DOKill(true);
-        pinned.localScale = Vector3.one;
-        pinned.DOPunchScale(Vector3.one * 0.15f, 0.3f, 6, 0.5f).SetUpdate(true).SetLink(pinned.gameObject);
+        if (pin.Text.text == Message) return;
+        pin.Text.text = Message;
+        pin.Rt.DOKill(true);
+        pin.Rt.localScale = Vector3.one;
+        pin.Rt.DOPunchScale(Vector3.one * 0.15f, 0.3f, 6, 0.5f).SetUpdate(true).SetLink(pin.Rt.gameObject);
     }
 
-    // [MỚI] Bỏ dòng ghim: mờ dần rồi biến mất, các banner khác trượt lên
-    public void ClearPinned()
+    /// <summary>Bỏ dòng ghim theo key: mờ dần rồi biến mất, các dòng khác trượt lên.</summary>
+    public void ClearPinned(string key)
     {
-        if (pinned == null) return;
-        RectTransform old = pinned;
-        pinned = null;
-        pinnedText = null;
+        Pin pin = FindPin(key);
+        if (pin == null) return;
+        pins.Remove(pin);
 
+        RectTransform old = pin.Rt;
         old.DOKill();
         CanvasGroup cg = old.GetComponent<CanvasGroup>();
         if (cg != null)
@@ -158,6 +177,15 @@ public class StarAnnouncement : MonoBehaviour
         Reflow();
     }
 
+    private Pin FindPin(string key) => pins.Find(p => p.Key == key);
+
+    private static CanvasGroup GetOrAddCanvasGroup(GameObject go)
+    {
+        CanvasGroup cg = go.GetComponent<CanvasGroup>();
+        if (cg == null) cg = go.AddComponent<CanvasGroup>();
+        return cg;
+    }
+
     private void Remove(RectTransform rt)
     {
         active.Remove(rt);
@@ -165,9 +193,15 @@ public class StarAnnouncement : MonoBehaviour
         Reflow();
     }
 
-    // Banner trên cùng biến mất thì các banner bên dưới trượt lên lấp chỗ
+    // Dòng ghim hoặc banner biến mất thì những cái bên dưới trượt lên lấp chỗ
     private void Reflow()
     {
+        for (int i = 0; i < pins.Count; i++)
+        {
+            RectTransform rt = pins[i].Rt;
+            rt.DOKill(true); // hoàn tất tween đang dở (rơi, nảy) rồi mới trượt về ô mới
+            rt.DOAnchorPos(PinPosition(i), reflowDuration).SetEase(Ease.OutCubic).SetUpdate(true).SetLink(rt.gameObject);
+        }
         for (int i = 0; i < active.Count; i++)
         {
             RectTransform rt = active[i];
@@ -176,7 +210,7 @@ public class StarAnnouncement : MonoBehaviour
         }
     }
 
-    // [MỚI] Lấy vị trí ô đầu từ prefab, dù banner đầu tiên là dòng ghim hay banner thường
+    // Lấy vị trí ô đầu từ prefab, dù cái đầu tiên là dòng ghim hay banner thường
     private void EnsureBasePos(RectTransform rt)
     {
         if (basePosReady) return;
@@ -184,7 +218,10 @@ public class StarAnnouncement : MonoBehaviour
         basePosReady = true;
     }
 
-    // [SỬA] Có dòng ghim thì ô 0 thuộc về nó, banner thường bắt đầu từ ô 1
+    // Dòng ghim chiếm các ô đầu, theo thứ tự được ghim
+    private Vector2 PinPosition(int index) => basePos + Vector2.down * spacing * index;
+
+    // Banner thường bắt đầu ngay dưới dòng ghim cuối cùng
     private Vector2 SlotPosition(int index) =>
-        basePos + Vector2.down * spacing * (index + (pinned != null ? 1 : 0));
+        basePos + Vector2.down * spacing * (index + pins.Count);
 }
