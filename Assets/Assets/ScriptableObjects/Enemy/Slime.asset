@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 420a85bc3947cb149a66a34ddaad1c31, type: 3}
-  m_Name: SmallBat
+  m_Name: Slime
   m_EditorClassIdentifier: 
   DisplayName: 
   MaxHP: 15
