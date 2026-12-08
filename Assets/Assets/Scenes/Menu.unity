@@ -821,6 +821,7 @@ GameObject:
   - component: {fileID: 271671107}
   - component: {fileID: 271671106}
   - component: {fileID: 271671105}
+  - component: {fileID: 271671108}
   m_Layer: 5
   m_Name: PlayAgain
   m_TagString: Untagged
@@ -956,6 +957,30 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 271671103}
   m_CullTransparentMesh: 1
+--- !u!114 &271671108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 271671103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8da9d8c840529a04c8a3f3719c9b92a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shapeSource: {fileID: 0}
+  pulseColor: {r: 1, g: 1, b: 1, a: 0}
+  pulseScale: 1.5
+  pulseDuration: 0.35
+  pulseCount: 2
+  pulseDelay: 0.06
+  scaleTarget: {fileID: 0}
+  pressedScale: 0.9
+  pressDuration: 0.08
+  releaseDuration: 0.25
+  deniedShakeAngle: 10
+  deniedDuration: 0.3
 --- !u!1 &295962016
 GameObject:
   m_ObjectHideFlags: 0
@@ -1805,6 +1830,7 @@ GameObject:
   - component: {fileID: 547691779}
   - component: {fileID: 547691778}
   - component: {fileID: 547691777}
+  - component: {fileID: 547691780}
   m_Layer: 5
   m_Name: Settings
   m_TagString: Untagged
@@ -1940,6 +1966,30 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 547691775}
   m_CullTransparentMesh: 1
+--- !u!114 &547691780
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 547691775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8da9d8c840529a04c8a3f3719c9b92a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shapeSource: {fileID: 0}
+  pulseColor: {r: 1, g: 1, b: 1, a: 0}
+  pulseScale: 1.5
+  pulseDuration: 0.35
+  pulseCount: 2
+  pulseDelay: 0.06
+  scaleTarget: {fileID: 0}
+  pressedScale: 0.9
+  pressDuration: 0.08
+  releaseDuration: 0.25
+  deniedShakeAngle: 10
+  deniedDuration: 0.3
 --- !u!1 &552158160
 GameObject:
   m_ObjectHideFlags: 0
@@ -3333,6 +3383,7 @@ GameObject:
   - component: {fileID: 1022179542}
   - component: {fileID: 1022179541}
   - component: {fileID: 1022179540}
+  - component: {fileID: 1022179543}
   m_Layer: 5
   m_Name: PlayAgain
   m_TagString: Untagged
@@ -3468,6 +3519,30 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1022179538}
   m_CullTransparentMesh: 1
+--- !u!114 &1022179543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1022179538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8da9d8c840529a04c8a3f3719c9b92a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shapeSource: {fileID: 0}
+  pulseColor: {r: 1, g: 1, b: 1, a: 0}
+  pulseScale: 1.5
+  pulseDuration: 0.35
+  pulseCount: 2
+  pulseDelay: 0.06
+  scaleTarget: {fileID: 0}
+  pressedScale: 0.9
+  pressDuration: 0.08
+  releaseDuration: 0.25
+  deniedShakeAngle: 10
+  deniedDuration: 0.3
 --- !u!1 &1031367614
 GameObject:
   m_ObjectHideFlags: 0
@@ -3680,6 +3755,7 @@ GameObject:
   - component: {fileID: 1097700147}
   - component: {fileID: 1097700146}
   - component: {fileID: 1097700145}
+  - component: {fileID: 1097700148}
   m_Layer: 5
   m_Name: NewGame
   m_TagString: Untagged
@@ -3803,6 +3879,30 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1097700143}
   m_CullTransparentMesh: 1
+--- !u!114 &1097700148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1097700143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8da9d8c840529a04c8a3f3719c9b92a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shapeSource: {fileID: 0}
+  pulseColor: {r: 1, g: 1, b: 1, a: 0}
+  pulseScale: 1.5
+  pulseDuration: 0.35
+  pulseCount: 2
+  pulseDelay: 0.06
+  scaleTarget: {fileID: 0}
+  pressedScale: 0.9
+  pressDuration: 0.08
+  releaseDuration: 0.25
+  deniedShakeAngle: 10
+  deniedDuration: 0.3
 --- !u!1 &1116330707
 GameObject:
   m_ObjectHideFlags: 0
@@ -5378,6 +5478,7 @@ GameObject:
   - component: {fileID: 1604208102}
   - component: {fileID: 1604208101}
   - component: {fileID: 1604208100}
+  - component: {fileID: 1604208103}
   m_Layer: 5
   m_Name: Close
   m_TagString: Untagged
@@ -5511,6 +5612,30 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1604208098}
   m_CullTransparentMesh: 1
+--- !u!114 &1604208103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1604208098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8da9d8c840529a04c8a3f3719c9b92a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shapeSource: {fileID: 0}
+  pulseColor: {r: 1, g: 1, b: 1, a: 0}
+  pulseScale: 1.5
+  pulseDuration: 0.35
+  pulseCount: 2
+  pulseDelay: 0.06
+  scaleTarget: {fileID: 0}
+  pressedScale: 0.9
+  pressDuration: 0.08
+  releaseDuration: 0.25
+  deniedShakeAngle: 10
+  deniedDuration: 0.3
 --- !u!1 &1622433063
 GameObject:
   m_ObjectHideFlags: 0
@@ -5706,6 +5831,7 @@ GameObject:
   - component: {fileID: 1637690129}
   - component: {fileID: 1637690128}
   - component: {fileID: 1637690127}
+  - component: {fileID: 1637690130}
   m_Layer: 5
   m_Name: NewGame
   m_TagString: Untagged
@@ -5829,6 +5955,30 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1637690125}
   m_CullTransparentMesh: 1
+--- !u!114 &1637690130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1637690125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8da9d8c840529a04c8a3f3719c9b92a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shapeSource: {fileID: 0}
+  pulseColor: {r: 1, g: 1, b: 1, a: 0}
+  pulseScale: 1.5
+  pulseDuration: 0.35
+  pulseCount: 2
+  pulseDelay: 0.06
+  scaleTarget: {fileID: 0}
+  pressedScale: 0.9
+  pressDuration: 0.08
+  releaseDuration: 0.25
+  deniedShakeAngle: 10
+  deniedDuration: 0.3
 --- !u!1 &1679930269
 GameObject:
   m_ObjectHideFlags: 0
@@ -6217,7 +6367,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 447.5797, y: -50}
+  m_AnchoredPosition: {x: 540.36584, y: -50}
   m_SizeDelta: {x: 335.41504, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1747431166

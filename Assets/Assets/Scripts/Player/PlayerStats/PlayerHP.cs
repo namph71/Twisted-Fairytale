@@ -38,6 +38,7 @@ public class PlayerHP : MonoBehaviour, IDamageable, IHealth
 
     private void Start()
     {
+        Debug.Log($"[HP] base={info.playerData.MaxHealth}, mult={StarManager.Instance.GetStarsMultiplier(StatType.Health)}, max={MaxHealth}");
         // Mặc định: đầy máu. Nếu có save, SaveManager.ApplyToPlayer sẽ ghi đè sau
         SetHealth(MaxHealth);
     }
