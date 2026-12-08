@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class BaseEnemy : MonoBehaviour, IRespawnable
@@ -22,12 +24,21 @@ public class BaseEnemy : MonoBehaviour, IRespawnable
     [Header("Respawn")]
     [Tooltip("Spawner riêng của enemy này (bỏ tick isCheckpoint). Trống = hồi sinh tại vị trí đặt ban đầu")]
     [SerializeField] private Spawner homeSpawner;
+
+    [Header("Die")]
+    [Tooltip("Chờ bao lâu (giây) cho animation Die diễn xong rồi mới tắt enemy. 0 = tắt ngay như cũ. ")]
+    [SerializeField] private float deathAnimationTime = 0f;
+
     private EnemyChase enemyChase;
     private static readonly int IdleAnimation = Animator.StringToHash("Base Layer.idle");
     private static readonly int CapitalizedIdleAnimation = Animator.StringToHash("Base Layer.Idle");
     private int lastAttackAnimationFrame = -1;
     private float lastAttackAnimationTime = float.NegativeInfinity;
-    
+
+    private Coroutine deathRoutine;
+    private bool deathFinished = true;
+    private readonly List<Collider2D> disabledColliders = new List<Collider2D>();
+
     // ===== IRespawnable =====
     public bool IsDead { get; protected set; }
     public bool UsesCheckpoint => false;       // enemy không bao giờ đổi checkpoint
@@ -57,6 +68,38 @@ public class BaseEnemy : MonoBehaviour, IRespawnable
             else
                 Debug.LogWarning("[BaseEnemy] Scene không có SpawnerManager, enemy sẽ không hồi sinh", this);
         }
+
+        deathFinished = false;
+        if (deathAnimationTime > 0f && gameObject.activeInHierarchy)
+        {
+            // Trong lúc diễn Die: IsDead = true nên EnemyChase đứng yên, Bite/SlimeAttack không ra đòn.
+            // Tắt collider để player không đánh trúng xác, không bị xác chắn đường
+            DisableColliders();
+            deathRoutine = StartCoroutine(WaitDeathAnimation());
+        }
+        else
+        {
+            FinishDeath();
+        }
+    }
+
+    private IEnumerator WaitDeathAnimation()
+    {
+        yield return new WaitForSeconds(deathAnimationTime);
+        deathRoutine = null;
+        FinishDeath();
+    }
+
+    /// <summary>
+    /// Kết thúc cái chết: hiện xác (nếu có) rồi tắt enemy.
+    /// Gọi được từ Animation Event ở frame cuối clip Die. Gọi nhiều lần cũng chỉ chạy 1 lần.
+    /// </summary>
+    public void FinishDeath()
+    {
+        if (!IsDead || deathFinished) return;
+        deathFinished = true;
+        if (deathRoutine != null) { StopCoroutine(deathRoutine); deathRoutine = null; }
+
         if (TryGetComponent(out EnemyCorpse corpse)) corpse.Show(finalDeath: true);
         gameObject.SetActive(false);
     }
@@ -65,6 +108,11 @@ public class BaseEnemy : MonoBehaviour, IRespawnable
     {
         if (!IsDead) return;
         if (StoryManager.Instance != null && !StoryManager.Instance.AllowSpawn(this)) return;
+
+        // Hồi sinh trong lúc animation Die chưa xong (cooldown hồi sinh ngắn): huỷ việc tắt enemy
+        if (deathRoutine != null) { StopCoroutine(deathRoutine); deathRoutine = null; }
+        deathFinished = true;
+        RestoreColliders();
 
         if (TryGetComponent(out EnemyCorpse corpse)) corpse.Hide();
         transform.position = position;
@@ -87,6 +135,25 @@ public class BaseEnemy : MonoBehaviour, IRespawnable
         {
             enemyChase.StartCoroutine(enemyChase.DoAttack());
         }
+    }
+
+    // Chỉ tắt những collider đang bật, để lúc hồi sinh bật lại đúng những cái đó
+    private void DisableColliders()
+    {
+        disabledColliders.Clear();
+        foreach (Collider2D col in GetComponentsInChildren<Collider2D>())
+        {
+            if (!col.enabled) continue;
+            col.enabled = false;
+            disabledColliders.Add(col);
+        }
+    }
+
+    private void RestoreColliders()
+    {
+        foreach (Collider2D col in disabledColliders)
+            if (col != null) col.enabled = true;
+        disabledColliders.Clear();
     }
 
     internal bool TryPlayAttackAnimation(Animator animator, int state, float minInterval)
