@@ -8,11 +8,13 @@ public sealed class DamagingTileAttack : BaseBossAbility
     private const float BonusEyeDamageStep = 30f;
     private const float NearEyeRadius = 5f;
     private const float NearEyeDamage = 5f;
+    private const int ArenaEdgeSamples = 16;
 
     [SerializeField, Min(0f)] private float damagePerSecond = 1f;
     [SerializeField, Min(0.1f)] private float radius = 12f;
     [SerializeField, Range(0.1f, 1f)] private float isometricYScale = 0.5f;
     [SerializeField, FormerlySerializedAs("earthStartSprite")] private Sprite earthSprite;
+    [SerializeField] private Color earthColor = Color.white;
     [SerializeField] private AudioClip earthImpactSound;
     [SerializeField, Min(0f)] private float landingDelay = 0.9f;
     [SerializeField] private EarthEye eyePrefab;
@@ -29,6 +31,8 @@ public sealed class DamagingTileAttack : BaseBossAbility
     private float damageSinceBonusEye;
     private int pendingBonusEyes;
     internal BaseEnemy OwningBoss => enemy;
+    internal bool CanChargeEyes => HasEarthUpgrade && !isSlamming && !enemy.IsDead;
+    internal float ZoneYScale => isometricYScale;
 
     private bool CanCreateZone => earthSprite != null && eyePrefab != null && !isSlamming &&
         zones.Count < 3 && !enemy.IsDead;
@@ -36,11 +40,8 @@ public sealed class DamagingTileAttack : BaseBossAbility
     protected override void Awake()
     {
         base.Awake();
-        if (enemy.enemyData.UpgradeEarthAttacksBelowHalfHealth)
-        {
-            var detection = GetComponentInChildren<RangeDetection>(true);
-            if (detection != null) arena = detection.GetComponent<Collider2D>();
-        }
+        var detection = GetComponentInChildren<RangeDetection>(true);
+        if (detection != null) arena = detection.GetComponent<Collider2D>();
     }
 
     internal void OnBossDamaged(float previousHealth, float currentHealth, float maxHealth)
@@ -62,13 +63,14 @@ public sealed class DamagingTileAttack : BaseBossAbility
         {
             var target = enemy.TargetPlayer;
             float cooldown = HasEarthUpgrade ? Mathf.Max(0f, Cooldown - 1f) : Cooldown;
-            if (CanCreateZone && CanUse && target != null && !target.IsDead &&
+            if (CanCreateZone && CanUse && IsTargetInArena(target) &&
                 Time.time - lastCastEndedAt >= cooldown &&
                 TryGetLandingPosition(target.Rb.position, out Vector2 landingPosition) &&
                 TryStartStandardAttackAnimation())
             {
-                yield return new WaitForSeconds(landingDelay);
-                if (CanCreateZone && CanPlaceZone(landingPosition))
+                float landAt = Time.time + landingDelay;
+                while (Time.time < landAt && IsTargetInArena(target)) yield return null;
+                if (Time.time >= landAt && IsTargetInArena(target) && CanCreateZone && CanPlaceZone(landingPosition))
                 {
                     ShowZone(landingPosition);
                     while (isSlamming) yield return null;
@@ -99,7 +101,8 @@ public sealed class DamagingTileAttack : BaseBossAbility
             SetEyeSlamHeight(SlamHeight(1f));
             var player = PlayerController.Instance;
             SoundManager.Instance?.PlaySFX(eyePrefab.ZoneExplosionSound);
-            if (player != null && !player.IsDead && IsInsideAnyZone(player.Rb.position, slamRadius))
+            if (player != null && !player.IsDead && IsInArena(player.Rb.position) &&
+                IsInsideAnyZone(player.Rb.position, slamRadius))
             {
                 player.PlayerHP.TakeGroundDamage(explosionDamage, enemy.gameObject);
             }
@@ -133,7 +136,7 @@ public sealed class DamagingTileAttack : BaseBossAbility
 
         var player = PlayerController.Instance;
         bool inZone = !isSlamming && zones.Count > 0 && player != null && !player.IsDead &&
-            IsInsideAnyZone(player.Rb.position, radius);
+            IsInArena(player.Rb.position) && IsInsideAnyZone(player.Rb.position, radius);
         SetSlowedPlayer(inZone && HasEarthUpgrade ? player.Movement : null);
         if (!inZone)
         {
@@ -181,12 +184,12 @@ public sealed class DamagingTileAttack : BaseBossAbility
         if (CanPlaceZone(position)) return true;
 
         float heading = zones.Count * 2.4f;
-        for (float distance = 2.5f; distance <= 4.5f; distance += 2f)
+        for (float distance = 2.5f; distance <= Mathf.Max(4.5f, radius + 2.5f); distance += 2f)
         {
             for (int i = 0; i < 8; i++)
             {
                 float angle = heading + i * Mathf.PI * 0.25f;
-                Vector2 candidate = position + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * distance;
+                Vector2 candidate = position + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle) * isometricYScale) * distance;
                 if (!CanPlaceZone(candidate)) continue;
 
                 landingPosition = candidate;
@@ -197,7 +200,26 @@ public sealed class DamagingTileAttack : BaseBossAbility
         return false;
     }
 
-    private bool CanPlaceZone(Vector2 position) => !IsInsideAnyZone(position, radius * 2f);
+    internal bool IsInArena(Vector2 position) =>
+        arena != null && arena.isActiveAndEnabled && arena.OverlapPoint(position);
+
+    private bool IsTargetInArena(PlayerController target) =>
+        target != null && target == enemy.TargetPlayer && !target.IsDead && IsInArena(target.Rb.position);
+
+    private bool CanPlaceZone(Vector2 position)
+    {
+        if (!IsInArena(position) || IsInsideAnyZone(position, radius * 2f)) return false;
+
+        // Lấy mẫu ngoài mép hình elip để các vùng sát biên vẫn nằm trong đấu trường.
+        float sampleRadius = radius / Mathf.Cos(Mathf.PI / ArenaEdgeSamples);
+        for (int i = 0; i < ArenaEdgeSamples; i++)
+        {
+            float angle = i * Mathf.PI * 2f / ArenaEdgeSamples;
+            Vector2 edge = position + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle) * isometricYScale) * sampleRadius;
+            if (!IsInArena(edge)) return false;
+        }
+        return true;
+    }
 
     private void TrySummonBonusEyes()
     {
@@ -214,14 +236,14 @@ public sealed class DamagingTileAttack : BaseBossAbility
         if (arena == null || !arena.isActiveAndEnabled) return false;
 
         var player = PlayerController.Instance;
-        if (player != null && !player.IsDead && TryGetLandingPosition(player.Rb.position, out position) &&
-            arena.OverlapPoint(position)) return true;
+        if (player != null && !player.IsDead && IsInArena(player.Rb.position) &&
+            TryGetLandingPosition(player.Rb.position, out position)) return true;
 
         Bounds bounds = arena.bounds;
         for (int i = 0; i < 48; i++)
         {
             position = new Vector2(Random.Range(bounds.min.x, bounds.max.x), Random.Range(bounds.min.y, bounds.max.y));
-            if (arena.OverlapPoint(position) && CanPlaceZone(position)) return true;
+            if (CanPlaceZone(position)) return true;
         }
         return false;
     }
@@ -248,13 +270,15 @@ public sealed class DamagingTileAttack : BaseBossAbility
         var renderer = visual.AddComponent<SpriteRenderer>();
         renderer.sortingOrder = 1;
         renderer.sprite = earthSprite;
+        renderer.color = earthColor;
         EarthEye eye = Instantiate(eyePrefab, zone.transform, false);
         eye.Init(this, HasEarthUpgrade ? 30f : 20f);
         zones.Add(eye);
         SoundManager.Instance?.PlaySFX(earthImpactSound);
 
         var player = PlayerController.Instance;
-        if (player != null && !player.IsDead && (player.Rb.position - position).sqrMagnitude <= 25f)
+        if (player != null && !player.IsDead && IsInArena(player.Rb.position) &&
+            (player.Rb.position - position).sqrMagnitude <= 25f)
             player.PlayerHP.TakeGroundDamage(10f, enemy.gameObject);
         if (zones.Count >= 3) StartCoroutine(SlamEyes());
     }

@@ -26,6 +26,9 @@ public class SquareRings : BaseBossAbility
     [SerializeField] private float warnPulseAlpha = 0.18f;
     [SerializeField] private float warnPulseSpeed = 0.2f;
     [SerializeField] private bool brightRedRings;
+    [SerializeField] private Color ringGlowColor = BrightRed;
+    [SerializeField] private Color ringGlowFallbackColor = new Color(1f, 0.1f, 0.07f);
+    [SerializeField] private Color ringGlowFlashColor = new Color(1f, 0.55f, 0.45f);
 
     [Header("Pha nổ (có hitbox)")]
     [SerializeField] private float activeDuration = 0.6f;
@@ -66,16 +69,16 @@ public class SquareRings : BaseBossAbility
             ring.RestoresStaminaOnBlock = IsOrbBoss;
             renderers[i] = ring.GetComponent<SpriteRenderer>();
             hitboxes[i] = ring.GetComponent<Collider2D>();
-            baseColors[i] = brightRedRings ? SetUpRedGlow(i) : renderers[i].color;
+            baseColors[i] = brightRedRings ? SetUpGlow(i) : renderers[i].color;
             basePositions[i] = ring.transform.localPosition;
             HideRing(i);
         }
     }
 
-    private Color SetUpRedGlow(int index)
+    private Color SetUpGlow(int index)
     {
         SpriteRenderer ring = renderers[index];
-        var visual = new GameObject("Red Ring Glow");
+        var visual = new GameObject("Ring Glow");
         visual.layer = ring.gameObject.layer;
         visual.transform.SetParent(ring.transform, false);
         visual.transform.localScale = new Vector3(1.06f, 1.06f, 1f);
@@ -93,14 +96,14 @@ public class SquareRings : BaseBossAbility
         glows[index] = glow;
 
         if (ring.sharedMaterial == null || !ring.sharedMaterial.HasProperty(BaseColor))
-            return new Color(1f, 0.1f, 0.07f);
+            return ringGlowFallbackColor;
 
         var properties = new MaterialPropertyBlock();
         ring.GetPropertyBlock(properties);
-        properties.SetColor(BaseColor, BrightRed);
+        properties.SetColor(BaseColor, ringGlowColor);
         ring.SetPropertyBlock(properties);
         properties.Clear();
-        properties.SetColor(BaseColor, BrightRed);
+        properties.SetColor(BaseColor, ringGlowColor);
         glow.SetPropertyBlock(properties);
         return Color.white;
     }
@@ -229,7 +232,7 @@ public class SquareRings : BaseBossAbility
         // ===== Nổ: loé sáng rồi chuyển mượt về màu gốc đặc, bật hitbox =====
         KillTweens(i);
         t.localPosition = basePos; // hitbox luôn đúng vị trí gốc khi bật
-        sr.color = brightRedRings ? new Color(1f, 0.55f, 0.45f) : flashColor;
+        sr.color = brightRedRings ? ringGlowFlashColor : flashColor;
         sr.DOColor(WithAlpha(baseColor, 1f), flashDuration).SetEase(Ease.OutQuad).SetLink(sr.gameObject);
         hitboxes[i].enabled = true;
         yield return new WaitForSeconds(activeDuration);

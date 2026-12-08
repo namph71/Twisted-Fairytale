@@ -1,20 +1,22 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class EnemyHP : MonoBehaviour, IDamageable, IHealth
 {
     private const float EnrageHealthFraction = 0.5f;
+    private const float HurtFlashDuration = 0.15f;
+    private static readonly WaitForSeconds HurtWait = new(HurtFlashDuration);
     private float HP;
     public bool IsEnraged { get; private set; }
     [SerializeField] private Color HurtColor;
     [SerializeField] private GameObject HitEffect;
     private BaseEnemy enemy;
+    private GuardianSideSwitch sideSwitch;
+    private DamagingTileAttack earthAttack;
     private SpriteRenderer[] EnemySpriteRenderers;
     private Color[] originalColors;
     private Coroutine hurtRoutine;
-    private WaitForSeconds hurtWait = new WaitForSeconds(0.15f);
     private Collider2D hitEffectArea;
     public event Action<float, float, bool> HealthChanged;
     // DamagePopupManager nghe sự kiện này 1 lần cho mọi enemy
@@ -22,6 +24,8 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
     private void Awake()
     {
         enemy = GetComponent<BaseEnemy>();
+        TryGetComponent(out sideSwitch);
+        TryGetComponent(out earthAttack);
         EnemySpriteRenderers = GetComponentsInChildren<SpriteRenderer>();
         originalColors = new Color[EnemySpriteRenderers.Length];
         for (int i = 0; i < EnemySpriteRenderers.Length; i++)
@@ -30,17 +34,6 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
         }
         HP = MaxHealth;
         hitEffectArea = GetComponent<Collider2D>();
-    }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
     }
     public float CurrentHealth => HP;
     // Góc nhìn thật: máu tối đa là AwakenMaxHP, còn lại là MaxHP
@@ -53,7 +46,6 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
     public void TakeDamage(float amount, GameObject source, bool Blockable)
     {
         if (source == this.gameObject || enemy.IsDead) return;
-        TryGetComponent(out GuardianSideSwitch sideSwitch);
         if (sideSwitch != null && sideSwitch.IsFeigningDeath) return;
         float previousHealth = HP;
         HP -= amount;
@@ -77,8 +69,8 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
                 attacker.Movement.KnockBack(attacker.Rb.position - (Vector2)transform.position, 68f, 0.825f,
                     carryMomentum: true);
         }
-        if (enemy.enemyData.UpgradeEarthAttacksBelowHalfHealth && TryGetComponent(out DamagingTileAttack earth))
-            earth.OnBossDamaged(previousHealth, HP, MaxHealth);
+        if (enemy.enemyData.UpgradeEarthAttacksBelowHalfHealth && earthAttack != null)
+            earthAttack.OnBossDamaged(previousHealth, HP, MaxHealth);
         if (sideSwitch != null) sideSwitch.CheckFeignedDeath(HP, MaxHealth);
         HealthChanged?.Invoke(HP, MaxHealth, false);
         if (hurtRoutine != null) StopCoroutine(hurtRoutine);
@@ -105,15 +97,18 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
             SpriteRenderer sprite = EnemySpriteRenderers[i];
             sprite.color = new Color(HurtColor.r, HurtColor.g, HurtColor.b, sprite.color.a);
         }
-        GameObject newEffect = Instantiate(HitEffect, RandomPointInArea(), Quaternion.identity);
-        yield return hurtWait;
+        if (HitEffect != null)
+        {
+            GameObject effect = Instantiate(HitEffect, RandomPointInArea(), Quaternion.identity);
+            Destroy(effect, HurtFlashDuration);
+        }
+        yield return HurtWait;
         for (int i = 0; i < EnemySpriteRenderers.Length; i++)
         {
             SpriteRenderer sprite = EnemySpriteRenderers[i];
             Color o = originalColors[i];
             sprite.color = new Color(o.r, o.g, o.b, sprite.color.a);
         }
-        Destroy(newEffect);
         hurtRoutine = null;
     }
     // Điểm ngẫu nhiên trong hình của hitEffectArea. Tính từ thông số collider nên chạy được cả khi collider bị tắt

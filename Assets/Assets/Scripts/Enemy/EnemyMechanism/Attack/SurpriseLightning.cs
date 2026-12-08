@@ -72,13 +72,13 @@ public class SurpriseLightning : BaseBossAbility
                 // Chờ -> nhắm -> nổ, lặp lại strikeCount lần
                 for (int i = 0; i < strikeCount; i++)
                 {
-                    yield return new WaitForSeconds(strikeInterval);
+                    yield return new WaitForSeconds(strikeInterval * AttackCadenceMultiplier);
                     if (enemy.TargetPlayer == null || enemy.TargetPlayer.IsDead ||
                         (sideSwitch != null && sideSwitch.IsFeigningDeath)) break;
                     yield return Strike();
                 }
                 if (sideSwitch != null) yield return sideSwitch.FinishAttack(this);
-                yield return new WaitForSeconds(Cooldown);
+                yield return new WaitForSeconds(Cooldown * AttackCadenceMultiplier);
             }
             yield return null;
         }

@@ -24,11 +24,14 @@ public class BaseEnemy : MonoBehaviour, IRespawnable
     [Header("Respawn")]
     [Tooltip("Spawner riêng của enemy này (bỏ tick isCheckpoint). Trống = hồi sinh tại vị trí đặt ban đầu")]
     [SerializeField] private Spawner homeSpawner;
-
     [Header("Die")]
     [Tooltip("Chờ bao lâu (giây) cho animation Die diễn xong rồi mới tắt enemy. 0 = tắt ngay như cũ. ")]
     [SerializeField] private float deathAnimationTime = 0f;
 
+    [SerializeField] private string storySaveId;
+    [SerializeField] private string[] legacyStorySaveIds;
+    internal string StorySaveId => storySaveId;
+    internal string[] LegacyStorySaveIds => legacyStorySaveIds;
     private EnemyChase enemyChase;
     private static readonly int IdleAnimation = Animator.StringToHash("Base Layer.idle");
     private static readonly int CapitalizedIdleAnimation = Animator.StringToHash("Base Layer.Idle");

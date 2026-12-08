@@ -18,7 +18,7 @@ public class TripleTarget : BaseBossAbility
         float lastCast = float.NegativeInfinity;
         while (true)
         {
-            float cooldown = IsEnraged ? 5f : Cooldown + 2f;
+            float cooldown = (IsEnraged ? 5f : Cooldown + 2f) * AttackCadenceMultiplier;
             if (CanUse && enemy.TargetPlayer != null &&
                 (!UsesGuardianHealthPhases || Time.time >= lastCast + cooldown))
             {
@@ -42,7 +42,7 @@ public class TripleTarget : BaseBossAbility
                 lastCast = castStarted;
                 yield return SpawnTargets(IsEnraged);
                 if (!UsesGuardianHealthPhases)
-                    yield return new WaitForSeconds(Cooldown);
+                    yield return new WaitForSeconds(Cooldown * AttackCadenceMultiplier);
             }
             yield return null;
         }
@@ -72,7 +72,7 @@ public class TripleTarget : BaseBossAbility
                     }
                 }
             }
-            yield return new WaitForSeconds(TargetInterval);
+            yield return new WaitForSeconds(TargetInterval * AttackCadenceMultiplier);
         }
     }
 

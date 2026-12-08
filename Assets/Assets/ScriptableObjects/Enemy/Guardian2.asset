@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 420a85bc3947cb149a66a34ddaad1c31, type: 3}
   m_Name: Guardian2
   m_EditorClassIdentifier: 
-  DisplayName: Eye of Twilights
+  DisplayName: Stymphalian Bird
   MaxHP: 300
   AwakenMaxHP: 900
   MoveSpeed: 0

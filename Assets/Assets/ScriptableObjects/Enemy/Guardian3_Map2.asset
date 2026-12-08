@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 420a85bc3947cb149a66a34ddaad1c31, type: 3}
   m_Name: Guardian3_Map2
   m_EditorClassIdentifier: 
-  DisplayName: Archeon
+  DisplayName: Cerynean Hind (Cursed)
   MaxHP: 800
   AwakenMaxHP: 800
   UseGuardianHealthPhases: 0

@@ -14,7 +14,9 @@ public class BaseBossAbility : MonoBehaviour
     protected bool IsEnraged => health != null && health.IsEnraged;
     protected bool HasEarthUpgrade => enemy.enemyData.UpgradeEarthAttacksBelowHalfHealth &&
         health != null && health.CurrentHealth < health.MaxHealth * 0.5f;
-    protected float MinAttackAnimationInterval => UsesGuardianHealthPhases && !IsEnraged ? 5f : 0f;
+    protected float AttackCadenceMultiplier => enemy.enemyData.AttackCadenceMultiplier;
+    protected float MinAttackAnimationInterval => UsesGuardianHealthPhases && !IsEnraged
+        ? enemy.enemyData.GuardianCalmAttackInterval : 0f;
     private EnemyHP health;
     private BossAttackAnimator attackAnimator;
     private ActivateOrbs orbPhase;

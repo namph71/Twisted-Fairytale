@@ -10,6 +10,7 @@ public sealed class BossAttackAnimator : MonoBehaviour
     private RuntimeAnimatorController idleController;
     private int idleState;
     private int startedFrame;
+    private bool holdUntilReleased;
     internal bool IsPlaying { get; private set; }
 
     private void Awake()
@@ -18,13 +19,14 @@ public sealed class BossAttackAnimator : MonoBehaviour
         idleController = animator.runtimeAnimatorController;
     }
 
-    internal bool TryPlay(bool back, int returnState = 0)
+    internal bool TryPlay(bool back, int returnState = 0, bool hold = false)
     {
         var controller = back ? backAttack : frontAttack;
         if (IsPlaying || !animator.isActiveAndEnabled || controller == null) return false;
 
         idleState = returnState;
         startedFrame = Time.frameCount;
+        holdUntilReleased = hold;
         IsPlaying = true;
         animator.runtimeAnimatorController = controller;
         return true;
@@ -36,7 +38,7 @@ public sealed class BossAttackAnimator : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (IsPlaying && !IsBefore(1f)) RestoreIdle();
+        if (IsPlaying && !holdUntilReleased && !IsBefore(1f)) RestoreIdle();
     }
 
     private void OnDisable() => RestoreIdle();

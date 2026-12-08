@@ -49,7 +49,7 @@ public class StoryManager : MonoBehaviour
 
     [Header("Enemy ở góc nhìn thật (không hồi sinh, phải giải thoát hết)")]
     [SerializeField] private BaseEnemy[] Map1Guardians;
-    [Tooltip("Guardian: hiện tiến độ trên banner. Save lưu theo đường dẫn Hierarchy, đừng đổi tên/di chuyển sau khi có save")]
+    [Tooltip("Guardian Map 2 được tính vào tiến độ giải thoát. Mỗi Guardian cần một ID lưu riêng.")]
     [SerializeField] private BaseEnemy[] Guardians;
     [Tooltip("Quái thường: cũng phải giải thoát nhưng tính ngầm, không hiện banner mỗi con")]
     [SerializeField] private BaseEnemy[] OtherEnemies;
@@ -199,30 +199,18 @@ public class StoryManager : MonoBehaviour
     {
         if (enemy == null || Data == null) return false;
         if (Data.FreedGuardians.Contains(EnemyId(enemy))) return true;
-
-        int index = Guardians != null ? Array.IndexOf(Guardians, enemy) : -1;
-        if (index < 0) return false;
-        if (HasSavedGuardianId(enemy, "_Map2")) return true;
-
-        // Save cũ dùng đường dẫn Guardian của Map 1 cho tiến độ True Story.
-        return Map1Guardians != null && index < Map1Guardians.Length &&
-            HasSavedGuardianId(Map1Guardians[index], "_Map1");
-    }
-
-    private static bool HasSavedGuardianId(BaseEnemy enemy, string suffix)
-    {
-        if (enemy == null) return false;
-        string id = EnemyId(enemy);
-        return Data.FreedGuardians.Contains(id) || (id.EndsWith(suffix, StringComparison.Ordinal) &&
-            Data.FreedGuardians.Contains(id.Substring(0, id.Length - suffix.Length)));
+        if (enemy.LegacyStorySaveIds == null) return false;
+        foreach (string legacyId in enemy.LegacyStorySaveIds)
+            if (Data.FreedGuardians.Contains(legacyId)) return true;
+        return false;
     }
 
     /// <summary>
-    /// ID lưu vào save: đường dẫn đầy đủ trong Hierarchy, vd "SmallEnemies (1)/SmallEnemy (5)".
-    /// Không dùng tên object vì các nhóm quái có con trùng tên.
+    /// Guardian dùng ID cố định; enemy chưa có ID riêng dùng đường dẫn đầy đủ trong Hierarchy.
     /// </summary>
     public static string EnemyId(BaseEnemy enemy)
     {
+        if (!string.IsNullOrEmpty(enemy.StorySaveId)) return enemy.StorySaveId;
         Transform t = enemy.transform;
         string path = t.name;
         for (t = t.parent; t != null; t = t.parent) path = t.name + "/" + path;
@@ -335,7 +323,7 @@ public class StoryManager : MonoBehaviour
             .Replace("{left}", left.ToString()));
     }
 
-    // Save lưu theo đường dẫn Hierarchy: trùng đường dẫn (2 con cùng tên trong cùng 1 nhóm) sẽ bị tính chung
+    // Phát hiện hai enemy dùng chung ID lưu.
     private void WarnDuplicateNames()
     {
         var seen = new HashSet<string>();
@@ -343,7 +331,7 @@ public class StoryManager : MonoBehaviour
         {
             string id = EnemyId(e);
             if (!seen.Add(id))
-                Debug.LogWarning($"[StoryManager] Trùng đường dẫn enemy '{id}'. Đổi tên cho khác nhau trong cùng nhóm.", e);
+                Debug.LogWarning($"[StoryManager] Trùng ID lưu của enemy '{id}'.", e);
         }
     }
 

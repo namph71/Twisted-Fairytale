@@ -34,9 +34,9 @@ public class SpinningLines : BaseBossAbility
                     if (beam != null) beam.Play();
 
                     angle += angleStep;
-                    yield return new WaitForSeconds(spawnInterval);
+                    yield return new WaitForSeconds(spawnInterval * AttackCadenceMultiplier);
                 }
-                yield return new WaitForSeconds(Cooldown);
+                yield return new WaitForSeconds(Cooldown * AttackCadenceMultiplier);
             }
             yield return null;
         }

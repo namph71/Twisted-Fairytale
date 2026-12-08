@@ -13,6 +13,7 @@ public class DelayedAOEDealer : HitDealer
     // Vùng nổ = tất cả collider trên object này và object con (vd: từng lưỡi của FeatherFang)
     private float timer;
     private bool detonated;
+    private readonly List<Collider2D> areas = new();
     private readonly List<Collider2D> overlaps = new();
     public override bool IsDangerous => detonated; // đang cảnh báo thì chưa tính là đòn nguy hiểm
     internal void SetTiming(float warning, float duration)
@@ -22,7 +23,9 @@ public class DelayedAOEDealer : HitDealer
     }
     private void Awake()
     {
-        foreach (Collider2D area in GetComponentsInChildren<Collider2D>()) area.isTrigger = true;
+        GetComponentsInChildren(false, areas);
+        foreach (Collider2D area in areas) area.isTrigger = true;
+        areas.Clear();
     }
     protected override void OnEnable()
     {
@@ -50,14 +53,18 @@ public class DelayedAOEDealer : HitDealer
         // sẽ không có sự kiện nào lúc nổ. Phải chủ động quét vùng.
         var filter = new ContactFilter2D { useTriggers = true };
         filter.SetLayerMask(hitMask);
-        foreach (Collider2D a in GetComponentsInChildren<Collider2D>())
+        // Một số chiêu thêm collider sau Awake, nên lấy danh sách tại lúc nổ.
+        GetComponentsInChildren(false, areas);
+        foreach (Collider2D area in areas)
         {
-            if (!a.gameObject.activeInHierarchy) continue;
+            if (area == null || !area.gameObject.activeInHierarchy) continue;
             overlaps.Clear();
-            a.Overlap(filter, overlaps);
+            area.Overlap(filter, overlaps);
             // Đứng ở chỗ 2 lưỡi chồng nhau vẫn chỉ trúng 1 lần: TryHit đã nhớ ai trúng rồi
             foreach (var col in overlaps) TryHit(col);
         }
+        areas.Clear();
+        overlaps.Clear();
         SoundManager.Instance.PlaySFX(DetonateSound);
         Destroy(gameObject, activeDuration); // 0 = huỷ cuối frame này
     }

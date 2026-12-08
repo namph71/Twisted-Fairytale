@@ -29,7 +29,7 @@ public class FireHomingProjectile : BaseBossAbility
         float lastCast = float.NegativeInfinity;
         while (true)
         {
-            float cooldown = IsEnraged ? 3f : Cooldown + 2f;
+            float cooldown = (IsEnraged ? 3f : Cooldown + 2f) * AttackCadenceMultiplier;
             if (CanUse && enemy.TargetPlayer != null &&
                 (!UsesGuardianHealthPhases || Time.time >= lastCast + cooldown))
             {
@@ -54,7 +54,8 @@ public class FireHomingProjectile : BaseBossAbility
 
                 lastCast = Time.time;
                 if (!UsesGuardianHealthPhases)
-                    yield return new WaitForSeconds(orb != null && orb.IsUpgraded ? Cooldown * 0.5f : Cooldown);
+                    yield return new WaitForSeconds(Cooldown * AttackCadenceMultiplier *
+                        (orb != null && orb.IsUpgraded ? 0.5f : 1f));
             }
             yield return null;
         }

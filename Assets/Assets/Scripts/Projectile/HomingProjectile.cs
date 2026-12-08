@@ -11,6 +11,11 @@ public class HomingProjectile : MonoBehaviour
     private IDamageable Target;
     [SerializeField] private float Damage;
     [SerializeField] private GameObject ExplodeEffect;
+    [SerializeField, Min(0f)] private float reflectedDamageOverride;
+    [SerializeField] private bool restoreStaminaOnFragmentBlock;
+    [SerializeField, Min(0f)] private float eyeExplosionDamage;
+    [SerializeField, Min(0f)] private float eyeExplosionRadius = 3f;
+    [SerializeField, Min(0f)] private float chargedEyeWindup;
 
     [Header("Bay")]
     [SerializeField] private float Speed = 5f;
@@ -100,6 +105,8 @@ public class HomingProjectile : MonoBehaviour
             main.startColor = red;
             particles.Clear(false);
         }
+        if (TryGetComponent(out BossAttackTint tint))
+            tint.Apply(new Color(0.40f, 0.01f, 0.02f), red);
     }
 
     internal void SetReflectionFollowUp(float staminaSurcharge, Action onSuccessfulReflection)
@@ -145,6 +152,8 @@ public class HomingProjectile : MonoBehaviour
             return;
         }
 
+        if (TryExplodeOnEye(collision)) return;
+
         // Hitbox nhát chém cũng là con của player nhưng nằm layer khác: bỏ qua, không tính là trúng người
         if ((HitMask.value & (1 << collision.gameObject.layer)) == 0) return;
         if (unblockable && collision.gameObject.layer == LayerMask.NameToLayer("Shield")) return;
@@ -157,6 +166,7 @@ public class HomingProjectile : MonoBehaviour
             if (playerHealth != null)
             {
                 bool canCounter = playerHealth.ReceiveHit(Damage, Source, blockable: !unblockable,
+                    restoreStaminaOnBlock: isFragment && restoreStaminaOnFragmentBlock,
                     extraBlockStaminaCost: extraBlockStaminaCost);
                 ResolveBlock(canCounter);
                 if (canCounter && ReflectToShooter(playerHealth.gameObject))
@@ -182,6 +192,28 @@ public class HomingProjectile : MonoBehaviour
         }
     }
 
+    private bool TryExplodeOnEye(Collider2D collision)
+    {
+        if (eyeExplosionDamage <= 0f || Source == null) return false;
+        var eye = collision.GetComponentInParent<EarthEye>();
+        if (eye == null || eye.Boss == null || eye.Boss.gameObject != Source) return false;
+
+        hasHit = true;
+        ResolveBlock(false);
+        Vector3 center = collision.bounds.center;
+        if (chargedEyeWindup > 0f && eye.TryChargeImpact(center, chargedEyeWindup,
+            eyeExplosionDamage, ExplodeEffect, transform.localScale))
+        {
+            Destroy(gameObject);
+            return true;
+        }
+        if (Target is PlayerHP player &&
+            ((Vector2)(targetTransform.position - center)).sqrMagnitude <= eyeExplosionRadius * eyeExplosionRadius)
+            player.ReceiveHit(eyeExplosionDamage, Source, blockable: false);
+        FinishImpact(center);
+        return true;
+    }
+
     private bool ReflectToShooter(GameObject blocker)
     {
         if (Source == null || !Source.activeInHierarchy ||
@@ -199,7 +231,7 @@ public class HomingProjectile : MonoBehaviour
         Source = blocker;
         Target = (IDamageable)shooter;
         targetTransform = shooter.transform;
-        Damage = isFragment ? 5f : 10f;
+        Damage = reflectedDamageOverride > 0f ? reflectedDamageOverride : isFragment ? 5f : 10f;
         reflected = true;
         hasHit = false;
         expiresAt = Time.time + 5f;
@@ -207,11 +239,11 @@ public class HomingProjectile : MonoBehaviour
         return true;
     }
 
-    private void FinishImpact()
+    private void FinishImpact(Vector3? position = null)
     {
         if (!isFragment && ExplodeEffect != null)
         {
-            GameObject explode = Instantiate(ExplodeEffect, transform.position, Quaternion.identity);
+            GameObject explode = Instantiate(ExplodeEffect, position ?? transform.position, Quaternion.identity);
             explode.transform.localScale = transform.localScale;
             Destroy(explode, 1f);
         }

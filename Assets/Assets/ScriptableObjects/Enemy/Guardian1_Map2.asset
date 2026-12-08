@@ -12,12 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 420a85bc3947cb149a66a34ddaad1c31, type: 3}
   m_Name: Guardian1_Map2
   m_EditorClassIdentifier: 
-  DisplayName: Darkar
-  MaxHP: 200
-  AwakenMaxHP: 200
+  DisplayName: Ladon (Cursed)
+  MaxHP: 900
+  AwakenMaxHP: 900
   UseGuardianHealthPhases: 1
   UpgradeEarthAttacksBelowHalfHealth: 0
   AttackDelayOnDetection: 0
+  AttackCadenceMultiplier: 0.75
+  GuardianCalmAttackInterval: 2.5
   MoveSpeed: 0
   canRespawn: 1
   RespawnCooldown: 120

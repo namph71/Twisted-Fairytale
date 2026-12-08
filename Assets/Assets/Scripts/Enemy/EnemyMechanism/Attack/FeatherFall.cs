@@ -18,7 +18,8 @@ public sealed class FeatherFall : BaseBossAbility
     {
         while (true)
         {
-            if (CanUse && enemy.TargetPlayer != null && TryBeginPositionedAttack())
+            if (CanUse && enemy.TargetPlayer != null &&
+                (sideSwitch != null ? TryBeginPositionedAttack() : TryStartStandardAttackAnimation()))
             {
                 activeDrops.Clear();
                 volleyInterrupted = false;

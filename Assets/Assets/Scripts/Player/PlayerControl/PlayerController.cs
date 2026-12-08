@@ -170,7 +170,9 @@ public class PlayerController : MonoBehaviour, IRespawnable
         SaveManager.Instance?.ApplyToPlayer(this);
 #if UNITY_EDITOR
         string testSpawnKey = "TwistedFairytale.TestSpawn." + gameObject.scene.path;
-        if (UnityEditor.SessionState.GetBool(testSpawnKey, false))
+        if (Map2BossTest.TryFindSpawn(gameObject.scene, out Vector2 bossTestPosition))
+            Movement.Teleport(bossTestPosition);
+        else if (!Map2BossTest.IsRunning && UnityEditor.SessionState.GetBool(testSpawnKey, false))
             Movement.Teleport(UnityEditor.SessionState.GetVector3(testSpawnKey + ".Position", transform.position));
 #endif
         if (SaveManager.Instance != null && SaveManager.Instance.Data.HasStarDrop)

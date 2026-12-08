@@ -45,7 +45,13 @@ public class SaveManager : MonoBehaviour
     /// <summary>Đọc lại từ PlayerPrefs. Gọi lại bất cứ lúc nào để reload.</summary>
     public void Load()
     {
+#if UNITY_EDITOR
+        Data = Map2BossTest.IsRunning
+            ? new UserData { StoryPhase = (int)StoryPhase.TrueStory }
+            : ReadFromPrefs() ?? new UserData();
+#else
         Data = ReadFromPrefs() ?? new UserData();
+#endif
         EnsureAllEntries();
         OnDataLoaded?.Invoke(Data);
     }
@@ -53,6 +59,9 @@ public class SaveManager : MonoBehaviour
     /// <summary>Xoá save và bắt đầu lại từ đầu (New Game).</summary>
     public void ResetData()
     {
+#if UNITY_EDITOR
+        if (Map2BossTest.IsRunning) return;
+#endif
         PlayerPrefs.DeleteKey(SaveKeys.UserData);
         PlayerPrefs.DeleteKey(SaveKeys.SaveVersion);
         Data = new UserData();
@@ -109,6 +118,9 @@ public class SaveManager : MonoBehaviour
 
     public void WriteToPrefs()
     {
+#if UNITY_EDITOR
+        if (Map2BossTest.IsRunning) return;
+#endif
         string json = JsonUtility.ToJson(Data, prettyPrint);
         PlayerPrefs.SetString(SaveKeys.UserData, json);
         PlayerPrefs.SetInt(SaveKeys.SaveVersion, CurrentVersion);
