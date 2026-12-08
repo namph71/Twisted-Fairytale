@@ -1,20 +1,26 @@
 ﻿using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 /// <summary>
 /// Thanh máu Guardian ở đỉnh HUD, kèm tên. Bật/tắt bằng SetActive để Vertical Layout Group tự dồn chỗ.
 /// Guardian nào phát hiện người chơi (RangeDetection tick Do Call Guardian Bar) thì thanh hiện máu của con đó.
 /// Để object thanh BẬT sẵn trong scene: nó tự đăng ký sự kiện rồi tự tắt khi vào game.
+/// Lúc Guardian giả chết: ẩn thanh máu, ghim gợi ý Feather Fang lên StarAnnouncement cho tới khi đánh thức xong.
 /// Thu nhỏ camera khi gặp boss, phóng to camera khi không gặp boss
 /// </summary>
 public class GuardianHealthBar : UIHealthBar
 {
+    private const string FangHintKey = "FeatherFangHint";
+
     [Header("Guardian")]
     [SerializeField] private TextMeshProUGUI nameText;
+    [Tooltip("Dòng ghim trên StarAnnouncement trong lúc Guardian giả chết")]
+    [TextArea]
+    [SerializeField]
+    private string fangHintMessage =
+        "Press <color=#FFD36B>F</color> just as Feather Fang hits to wake the Guardian.";
 
     private BaseEnemy target;
-    private GameObject fangHint;
 
     // Chưa có Guardian nào: không đọc máu
     protected override IHealth FindHealth() => null;
@@ -39,7 +45,6 @@ public class GuardianHealthBar : UIHealthBar
         RangeDetection.PlayerDetected -= OnPlayerDetected;
         RangeDetection.PlayerHidden -= OnPlayerHidden;
         GuardianSideSwitch.FeignedDeathChanged -= OnFeignedDeathChanged;
-        if (fangHint != null) Destroy(fangHint);
     }
 
     private void OnPlayerDetected(BaseEnemy enemy, string displayName)
@@ -75,43 +80,13 @@ public class GuardianHealthBar : UIHealthBar
         if (nameText != null) nameText.text = "";
     }
 
+    // Ghim / bỏ ghim gợi ý trên StarAnnouncement (key riêng, không đè dòng tiến độ Guardian)
     private void SetFangHintVisible(bool visible)
     {
-        if (visible && fangHint == null)
-        {
-            Canvas canvas = GetComponentInParent<Canvas>(true);
-            if (canvas == null) return;
+        StarAnnouncement announcement = StarAnnouncement.Instance;
+        if (announcement == null) return;
 
-            fangHint = new GameObject("Feather Fang Hint", typeof(RectTransform), typeof(Image));
-            var panel = (RectTransform)fangHint.transform;
-            panel.SetParent(canvas.transform, false);
-            panel.anchorMin = new Vector2(0.15f, 1f);
-            panel.anchorMax = new Vector2(0.85f, 1f);
-            panel.pivot = new Vector2(0.5f, 1f);
-            panel.anchoredPosition = new Vector2(0f, -48f);
-            panel.sizeDelta = new Vector2(0f, 62f);
-
-            var background = fangHint.GetComponent<Image>();
-            background.color = new Color(0.06f, 0.05f, 0.09f, 0.9f);
-            background.raycastTarget = false;
-
-            var label = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
-            var text = label.GetComponent<TextMeshProUGUI>();
-            text.rectTransform.SetParent(panel, false);
-            text.rectTransform.anchorMin = Vector2.zero;
-            text.rectTransform.anchorMax = Vector2.one;
-            text.rectTransform.offsetMin = new Vector2(16f, 4f);
-            text.rectTransform.offsetMax = new Vector2(-16f, -4f);
-            if (nameText != null) text.font = nameText.font;
-            text.text = "Press <color=#FFD36B>F</color> just as Feather Fang hits to wake the Guardian.";
-            text.fontSize = 32f;
-            text.enableAutoSizing = true;
-            text.fontSizeMin = 18f;
-            text.fontSizeMax = 32f;
-            text.alignment = TextAlignmentOptions.Center;
-            text.raycastTarget = false;
-        }
-
-        if (fangHint != null) fangHint.SetActive(visible);
+        if (visible) announcement.SetPinned(FangHintKey, fangHintMessage);
+        else announcement.ClearPinned(FangHintKey);
     }
 }

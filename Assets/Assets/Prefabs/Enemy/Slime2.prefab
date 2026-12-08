@@ -188,7 +188,7 @@ GameObject:
   - component: {fileID: 189143070398111285}
   - component: {fileID: 2507849608311385886}
   m_Layer: 7
-  m_Name: SmallEnemy
+  m_Name: Slime2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -620,11 +620,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3699608705693823274, guid: ce90db72fcd51d14989308bef62a7bb6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.018
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3699608705693823274, guid: ce90db72fcd51d14989308bef62a7bb6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.85
+      value: -1.5
       objectReference: {fileID: 0}
     - target: {fileID: 3699608705693823274, guid: ce90db72fcd51d14989308bef62a7bb6, type: 3}
       propertyPath: m_LocalPosition.z

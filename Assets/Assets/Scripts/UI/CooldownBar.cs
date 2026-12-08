@@ -10,6 +10,7 @@ public class CooldownBar : MonoBehaviour
     [SerializeField] private Image fillImage;
     private PlayerWeapon player;
     [SerializeField] private int UnlockLevel;
+    [SerializeField] private string UnlockAnnouncement;
     [SerializeField] private AttackType ChosenType;
 
     private int lastLevel; // level lần trước, để biết vừa vượt qua mốc mở khoá hay chưa
@@ -46,6 +47,7 @@ public class CooldownBar : MonoBehaviour
     /// <summary>Chưa mở khoá: che kín (fill = 1). Đã mở: trống (fill = 0). Không phát âm thanh.</summary>
     public void RefreshLock()
     {
+        if (fillImage == null) return;
         fillImage.DOKill();
         fillImage.fillAmount = IsUnlocked ? 0f : 1f;
     }
@@ -63,6 +65,7 @@ public class CooldownBar : MonoBehaviour
     // Tung chiêu bình thường: chỉ bắt đầu hồi khi đang không hồi dở
     private void OnCooldownChanged(float cooldown, AttackType type)
     {
+        if (fillImage == null) return;
         if (type != ChosenType || !IsUnlocked || fillImage.fillAmount != 0) return;
         PlayCooldown(cooldown);
     }
@@ -76,6 +79,7 @@ public class CooldownBar : MonoBehaviour
 
     private void PlayCooldown(float cooldown)
     {
+        if (fillImage == null) return;
         fillImage.DOKill();
         if (cooldown <= 0f) { fillImage.fillAmount = 0f; return; } // không có cooldown: không cần hiện
 
@@ -88,6 +92,7 @@ public class CooldownBar : MonoBehaviour
         // Chỉ phát đúng lần vượt qua mốc: trước đó chưa đủ level, giờ đã đủ
         if (lastLevel < UnlockLevel && level >= UnlockLevel)
         {
+            StarAnnouncement.Instance.SpawnAny(UnlockAnnouncement);
             SoundManager.Instance?.PlayUI(SoundManager.Instance.SkillUnlock_Sound);
             RefreshLock();
         }
