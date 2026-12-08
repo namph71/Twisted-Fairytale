@@ -57,7 +57,7 @@ public class BaseEnemy : MonoBehaviour, IRespawnable
             else
                 Debug.LogWarning("[BaseEnemy] Scene không có SpawnerManager, enemy sẽ không hồi sinh", this);
         }
-        if (TryGetComponent(out EnemyCorpse corpse)) corpse.Show();
+        if (TryGetComponent(out EnemyCorpse corpse)) corpse.Show(finalDeath: true);
         gameObject.SetActive(false);
     }
 

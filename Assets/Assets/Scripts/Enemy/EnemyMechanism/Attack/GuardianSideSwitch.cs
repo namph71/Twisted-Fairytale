@@ -155,6 +155,8 @@ public sealed class GuardianSideSwitch : MonoBehaviour
 
     private Vector3 ToWorld(Vector3 localPosition) =>
         transform.parent != null ? transform.parent.TransformPoint(localPosition) : localPosition;
+    internal Vector3 FrontWorldPosition => ToWorld(frontLocalPosition);
+    internal Vector3 BackWorldPosition => ToWorld(backLocalPosition);
 
     private void OnWaveParried(PlayerHP blocker)
     {
