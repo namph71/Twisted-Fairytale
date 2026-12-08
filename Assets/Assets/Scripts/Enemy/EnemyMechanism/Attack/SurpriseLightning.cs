@@ -114,6 +114,7 @@ public class SurpriseLightning : BaseBossAbility
 
         // ===== 2. Nổ: tắt tia ngắm, sinh tia sét dài, gây sát thương ngay =====
         if (sideSwitch != null) yield return sideSwitch.PlayAttack();
+        else TryStartStandardAttackAnimation();
         aimLine.enabled = false;
         if (player == null || player.IsDead || (sideSwitch != null && sideSwitch.IsFeigningDeath)) yield break;
         Vector2 to = TargetPos(player);

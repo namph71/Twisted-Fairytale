@@ -48,6 +48,7 @@ public class StoryManager : MonoBehaviour
     [SerializeField] private float LineDuration = 2.5f;
 
     [Header("Enemy ở góc nhìn thật (không hồi sinh, phải giải thoát hết)")]
+    [SerializeField] private BaseEnemy[] Map1Guardians;
     [Tooltip("Guardian: hiện tiến độ trên banner. Save lưu theo đường dẫn Hierarchy, đừng đổi tên/di chuyển sau khi có save")]
     [SerializeField] private BaseEnemy[] Guardians;
     [Tooltip("Quái thường: cũng phải giải thoát nhưng tính ngầm, không hiện banner mỗi con")]
@@ -60,7 +61,7 @@ public class StoryManager : MonoBehaviour
     // ===== Dựng thế giới theo giai đoạn =====
 
     [Header("Boss cuối")]
-    [Tooltip("Để TẮT sẵn trong scene. StoryManager bật ở Distorted và Finished, giữ tắt ở TrueStory")]
+    [Tooltip("Boss cuối của Map 1, chỉ xuất hiện ở Distorted.")]
     [SerializeField] private BaseEnemy FinalBoss;
 
     [Header("Kết thúc (giải thoát hết quái)")]
@@ -126,14 +127,28 @@ public class StoryManager : MonoBehaviour
         if (FalseMap != null) FalseMap.SetActive(!truth);
         if (TrueMap != null) TrueMap.SetActive(truth);
 
-        // Góc nhìn thật: boss đã thành companion, không xuất hiện
-        if (FinalBoss != null) FinalBoss.gameObject.SetActive(Phase != StoryPhase.TrueStory);
+        if (truth && Map1Guardians != null)
+            foreach (BaseEnemy guardian in Map1Guardians) HideMap1Enemy(guardian);
+        if (FinalBoss != null)
+        {
+            if (truth) HideMap1Enemy(FinalBoss);
+            else FinalBoss.gameObject.SetActive(true);
+        }
+    }
+
+    private static void HideMap1Enemy(BaseEnemy enemy)
+    {
+        if (enemy == null) return;
+        if (enemy.TryGetComponent(out EnemyCorpse corpse)) corpse.Hide();
+        enemy.gameObject.SetActive(false);
     }
 
     public bool AllowSpawn(BaseEnemy enemy)
     {
+        if (enemy == FinalBoss || Contains(Map1Guardians, enemy)) return Phase == StoryPhase.Distorted;
+        if (Contains(Guardians, enemy) && Map1Guardians != null && Map1Guardians.Length > 0 &&
+            Phase == StoryPhase.Distorted) return false;
         if (Phase != StoryPhase.TrueStory) return true;
-        if (enemy == FinalBoss) return false;
         return !IsFreed(enemy);
     }
 
@@ -178,8 +193,27 @@ public class StoryManager : MonoBehaviour
 
     // ===== Enemy ở góc nhìn thật =====
 
-    public bool IsFreed(BaseEnemy enemy) =>
-        enemy != null && Data != null && Data.FreedGuardians.Contains(EnemyId(enemy));
+    public bool IsFreed(BaseEnemy enemy)
+    {
+        if (enemy == null || Data == null) return false;
+        if (Data.FreedGuardians.Contains(EnemyId(enemy))) return true;
+
+        int index = Guardians != null ? Array.IndexOf(Guardians, enemy) : -1;
+        if (index < 0) return false;
+        if (HasSavedGuardianId(enemy, "_Map2")) return true;
+
+        // Save cũ dùng đường dẫn Guardian của Map 1 cho tiến độ True Story.
+        return Map1Guardians != null && index < Map1Guardians.Length &&
+            HasSavedGuardianId(Map1Guardians[index], "_Map1");
+    }
+
+    private static bool HasSavedGuardianId(BaseEnemy enemy, string suffix)
+    {
+        if (enemy == null) return false;
+        string id = EnemyId(enemy);
+        return Data.FreedGuardians.Contains(id) || (id.EndsWith(suffix, StringComparison.Ordinal) &&
+            Data.FreedGuardians.Contains(id.Substring(0, id.Length - suffix.Length)));
+    }
 
     /// <summary>
     /// ID lưu vào save: đường dẫn đầy đủ trong Hierarchy, vd "SmallEnemies (1)/SmallEnemy (5)".
@@ -259,7 +293,7 @@ public class StoryManager : MonoBehaviour
         bool isGuardian = Contains(Guardians, enemy);
         if (!isGuardian && !Contains(OtherEnemies, enemy)) return false;
         string id = EnemyId(enemy);
-        if (Data.FreedGuardians.Contains(id)) return true;
+        if (IsFreed(enemy)) return true;
 
         Data.FreedGuardians.Add(id);
         SoundManager.Instance.PlayUI(SoundManager.Instance.ObjectiveUpdate_Sound);

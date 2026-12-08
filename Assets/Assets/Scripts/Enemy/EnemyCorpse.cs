@@ -3,6 +3,7 @@ using UnityEngine;
 public sealed class EnemyCorpse : MonoBehaviour
 {
     [SerializeField] private GameObject visualTemplate;
+    [SerializeField, Min(0.01f)] private float visualScaleMultiplier = 1f;
     private GameObject corpse;
 
     public void Show(bool finalDeath = false)
@@ -12,7 +13,8 @@ public sealed class EnemyCorpse : MonoBehaviour
         corpse = Instantiate(visualTemplate, transform.parent, false);
         corpse.name = gameObject.name + " Corpse";
         corpse.transform.SetLocalPositionAndRotation(transform.localPosition, transform.localRotation);
-        corpse.transform.localScale = transform.localScale;
+        Vector3 scale = transform.localScale;
+        corpse.transform.localScale = new Vector3(scale.x * visualScaleMultiplier, scale.y * visualScaleMultiplier, scale.z);
         if (TryGetComponent(out GuardianSideSwitch sides))
         {
             if (TryGetComponent(out SpriteRenderer ownerSprite) && corpse.TryGetComponent(out SpriteRenderer corpseSprite))

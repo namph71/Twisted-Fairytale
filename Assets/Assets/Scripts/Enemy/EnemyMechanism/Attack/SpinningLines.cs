@@ -16,7 +16,7 @@ public class SpinningLines : BaseBossAbility
     {
         while (true)
         {
-            if (CanUse && enemy.TargetPlayer != null)
+            if (CanUse && enemy.TargetPlayer != null && TryStartStandardAttackAnimation())
             {
                 // Line đầu tiên chĩa về phía player, các line sau xoay thêm angleStep mỗi lần
                 Vector2 d = enemy.TargetPlayer.Rb.position - (Vector2)enemy.transform.position;
