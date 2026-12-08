@@ -128,15 +128,17 @@ public class StoryManager : MonoBehaviour
         if (TrueMap != null) TrueMap.SetActive(truth);
 
         if (truth && Map1Guardians != null)
-            foreach (BaseEnemy guardian in Map1Guardians) HideMap1Enemy(guardian);
+            foreach (BaseEnemy guardian in Map1Guardians) HideEnemy(guardian);
+        if (!truth && Map1Guardians != null && Map1Guardians.Length > 0 && Guardians != null)
+            foreach (BaseEnemy guardian in Guardians) HideEnemy(guardian);
         if (FinalBoss != null)
         {
-            if (truth) HideMap1Enemy(FinalBoss);
+            if (truth) HideEnemy(FinalBoss);
             else FinalBoss.gameObject.SetActive(true);
         }
     }
 
-    private static void HideMap1Enemy(BaseEnemy enemy)
+    private static void HideEnemy(BaseEnemy enemy)
     {
         if (enemy == null) return;
         if (enemy.TryGetComponent(out EnemyCorpse corpse)) corpse.Hide();

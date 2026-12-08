@@ -16,6 +16,7 @@ public class BaseBossAbility : MonoBehaviour
         health != null && health.CurrentHealth < health.MaxHealth * 0.5f;
     protected float MinAttackAnimationInterval => UsesGuardianHealthPhases && !IsEnraged ? 5f : 0f;
     private EnemyHP health;
+    private BossAttackAnimator attackAnimator;
     private ActivateOrbs orbPhase;
     protected bool IsOrbBoss => orbPhase != null;
     protected bool HasOrbUpgrade => orbPhase != null && orbPhase.IsUpgraded;
@@ -31,6 +32,7 @@ public class BaseBossAbility : MonoBehaviour
         animator = GetComponent<Animator>();
         sideSwitch = GetComponent<GuardianSideSwitch>();
         health = GetComponent<EnemyHP>();
+        attackAnimator = GetComponent<BossAttackAnimator>();
         orbPhase = GetComponent<ActivateOrbs>();
     }
 
@@ -38,6 +40,7 @@ public class BaseBossAbility : MonoBehaviour
 
     protected bool TryStartStandardAttackAnimation()
     {
+        if (attackAnimator != null) return attackAnimator.TryPlay(back: false);
         if (animator == null || !animator.isActiveAndEnabled || !animator.HasState(0, StandardAttack))
             return true;
 

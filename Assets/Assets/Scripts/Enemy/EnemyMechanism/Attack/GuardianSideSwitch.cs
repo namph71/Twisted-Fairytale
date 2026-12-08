@@ -25,6 +25,7 @@ public sealed class GuardianSideSwitch : MonoBehaviour
     [SerializeField] private AnimationClip recallBack;
 
     private Animator animator;
+    private BossAttackAnimator attackAnimator;
     private Rigidbody2D body;
     private Transform detection;
     private Vector3 detectionPosition;
@@ -47,6 +48,7 @@ public sealed class GuardianSideSwitch : MonoBehaviour
     private void Awake()
     {
         animator = GetComponent<Animator>();
+        attackAnimator = GetComponent<BossAttackAnimator>();
         body = GetComponent<Rigidbody2D>();
         enemy = GetComponent<BaseEnemy>();
         corpse = GetComponent<EnemyCorpse>();
@@ -99,6 +101,7 @@ public sealed class GuardianSideSwitch : MonoBehaviour
 
         hasFeignedDeath = true;
         IsFeigningDeath = true;
+        if (attackAnimator != null) attackAnimator.RestoreIdle();
         fang.CancelNormalFan();
         if (TryGetComponent(out FeatherFall fall)) fall.CancelVolley();
         FeignedDeathChanged?.Invoke(enemy, true);
@@ -191,7 +194,8 @@ public sealed class GuardianSideSwitch : MonoBehaviour
     {
         if (activeAttack != ability) yield break;
 
-        while (!IsFeigningDeath && activeAttackAnimation != 0 && IsStateBefore(activeAttackAnimation, 1f))
+        while (!IsFeigningDeath && (attackAnimator != null ? attackAnimator.IsPlaying :
+            activeAttackAnimation != 0 && IsStateBefore(activeAttackAnimation, 1f)))
             yield return null;
 
         activeAttackAnimation = 0;
@@ -218,12 +222,20 @@ public sealed class GuardianSideSwitch : MonoBehaviour
     internal IEnumerator PlayAttack()
     {
         if (IsFeigningDeath) yield break;
+        float releaseProgress = isBack ? 0.4f : 0.5625f;
+        if (attackAnimator != null)
+        {
+            if (!attackAnimator.TryPlay(isBack, isBack ? IdleBack : IdleFront)) yield break;
+            while (attackAnimator.IsBefore(releaseProgress)) yield return null;
+            yield break;
+        }
+
         int state = isBack ? AttackBack : AttackFront;
         if (!animator.HasState(0, state)) yield break;
 
         activeAttackAnimation = state;
         // Front releases on the 0.75s pose; Back releases on the third sprite.
-        yield return PlayStateUntil(state, isBack ? 0.4f : 0.5625f);
+        yield return PlayStateUntil(state, releaseProgress);
     }
 
     private IEnumerator PlayStateUntil(int state, float progress)
