@@ -209,15 +209,12 @@ public class SaveManager : MonoBehaviour
 
 
     // ===== Tự lưu =====
-
     private void OnApplicationQuit()
     {
-        if (autoSaveOnQuit && Instance == this) Save();
+        if (autoSaveOnQuit && Instance == this && PlayerController.Instance != null) Save();
     }
-
-    // Mobile: app bị đưa xuống nền có thể bị kill mà không gọi OnApplicationQuit
     private void OnApplicationPause(bool paused)
     {
-        if (paused && autoSaveOnQuit && Instance == this) Save();
+        if (paused && autoSaveOnQuit && Instance == this && PlayerController.Instance != null) Save();
     }
 }

@@ -169,15 +169,23 @@ public class StoryManager : MonoBehaviour
         if (FalseMap != null) FalseMap.SetActive(!truth);
         if (TrueMap != null) TrueMap.SetActive(truth);
 
-        if (truth && Map1Guardians != null)
-            foreach (BaseEnemy guardian in Map1Guardians) HideEnemy(guardian);
-        if (!truth && Map1Guardians != null && Map1Guardians.Length > 0 && Guardians != null)
-            foreach (BaseEnemy guardian in Guardians) HideEnemy(guardian);
+        // Giai đoạn 1: Guardian map 1 + boss cuối. Giai đoạn 2: tắt hết
+        if (Map1Guardians != null)
+            foreach (BaseEnemy g in Map1Guardians)
+            {
+                if (truth) HideEnemy(g);
+                else if (g != null) g.gameObject.SetActive(true);
+            }
+
         if (FinalBoss != null)
         {
             if (truth) HideEnemy(FinalBoss);
             else FinalBoss.gameObject.SetActive(true);
         }
+
+        // Giai đoạn 1: tắt Guardian map 2. Giai đoạn 2: SpawnGuardians bật những con chưa giải thoát
+        if (!truth && Map1Guardians != null && Map1Guardians.Length > 0 && Guardians != null)
+            foreach (BaseEnemy g in Guardians) HideEnemy(g);
     }
 
     private static void HideEnemy(BaseEnemy enemy)
