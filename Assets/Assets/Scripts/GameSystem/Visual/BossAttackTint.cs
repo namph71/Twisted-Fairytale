@@ -9,10 +9,12 @@ public sealed class BossAttackTint : MonoBehaviour
 
     private void Awake() => Apply(shadow, highlight);
 
-    internal void Apply(Color shadow, Color highlight)
+    internal void Apply(Color shadow, Color highlight) => Apply(gameObject, shadow, highlight);
+
+    internal static void Apply(GameObject root, Color shadow, Color highlight)
     {
         var properties = new MaterialPropertyBlock();
-        foreach (var system in GetComponentsInChildren<ParticleSystem>(true))
+        foreach (var system in root.GetComponentsInChildren<ParticleSystem>(true))
         {
             var main = system.main;
             main.startColor = Recolor(main.startColor, shadow, highlight);
@@ -22,7 +24,7 @@ public sealed class BossAttackTint : MonoBehaviour
             if (speed.enabled) speed.color = Recolor(speed.color, shadow, highlight);
             ResetMaterialTint(system.GetComponent<ParticleSystemRenderer>(), properties);
         }
-        foreach (var trail in GetComponentsInChildren<TrailRenderer>(true))
+        foreach (var trail in root.GetComponentsInChildren<TrailRenderer>(true))
         {
             trail.colorGradient = Recolor(trail.colorGradient, shadow, highlight);
             ResetMaterialTint(trail, properties);

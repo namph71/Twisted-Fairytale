@@ -26,6 +26,7 @@ public class Puzzle
 [DefaultExecutionOrder(-120)]
 public class StoryManager : MonoBehaviour
 {
+    internal const string FinalArenaScene = "Map 3";
     public static StoryManager Instance { get; private set; }
 
     [Header("Map")]
@@ -33,6 +34,8 @@ public class StoryManager : MonoBehaviour
     [SerializeField] private GameObject TrueMap;
     [Tooltip("Điểm hồi sinh ở cuối map, dùng từ khi bước vào góc nhìn thật")]
     [SerializeField] private Transform TrueStorySpawnPoint;
+    [SerializeField] private Transform FinalArenaEntrance;
+    [SerializeField, Min(0.1f)] private float FinalArenaEntranceRadius = 4f;
     [Tooltip("Chờ bao lâu sau khi hạ boss mới bắt đầu cutscene")]
     [SerializeField] private float DelayBeforeCutscene = 5f;
 
@@ -119,6 +122,45 @@ public class StoryManager : MonoBehaviour
     private void OnDestroy()
     {
         if (Instance == this) Instance = null;
+    }
+
+    private void Update()
+    {
+        bool isReturningThroughMap2 = Phase == StoryPhase.TrueStory ||
+            (Phase == StoryPhase.Finished && Data?.ReachedFinalArena == false);
+        if (!isReturningThroughMap2 || IsPlayingCutscene || FinalArenaEntrance == null) return;
+
+        var player = PlayerController.Instance;
+        if (player == null || player.IsDead) return;
+
+        Vector2 offset = player.Rb.position - (Vector2)FinalArenaEntrance.position;
+        if (offset.sqrMagnitude <= FinalArenaEntranceRadius * FinalArenaEntranceRadius)
+            StartCoroutine(EnterFinalArena());
+    }
+
+    private IEnumerator EnterFinalArena()
+    {
+        IsPlayingCutscene = true;
+        if (Data != null)
+        {
+            Data.StoryPhase = (int)StoryPhase.TrueStory;
+            Data.ReachedFinalArena = true;
+            if (Data.HasStarDrop)
+                StarManager.Instance.PickUpStars(Data.DroppedStars, Data.DroppedHalfStarsLeft);
+            SaveManager.Instance.Save();
+        }
+
+        Time.timeScale = 0f;
+        if (BlackScreen != null)
+        {
+            BlackScreen.transform.SetAsLastSibling();
+            BlackScreen.gameObject.SetActive(true);
+            BlackScreen.blocksRaycasts = true;
+            yield return BlackScreen.DOFade(1f, FadeDuration).SetUpdate(true).WaitForCompletion();
+        }
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(FinalArenaScene);
     }
 
     private void ApplyWorld()
@@ -295,7 +337,7 @@ public class StoryManager : MonoBehaviour
         if (FreedEnemyCount >= TotalEnemyCount)
         {
             AllGuardiansFreed?.Invoke();
-            StartCoroutine(EndingSequence());
+            if (FinalArenaEntrance == null) StartCoroutine(EndingSequence());
         }
         return true;
     }

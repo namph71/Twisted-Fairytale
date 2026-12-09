@@ -14,6 +14,7 @@ public class SaveManager : MonoBehaviour
     [Tooltip("JSON xuống dòng dễ đọc khi log. Tắt khi build để file gọn hơn")]
     [SerializeField] private bool prettyPrint = true;
     [SerializeField] private bool autoSaveOnQuit = true;
+    [SerializeField] private bool persistToDisk = true;
 
     public UserData Data { get; private set; }
 
@@ -28,7 +29,11 @@ public class SaveManager : MonoBehaviour
             return;
         }
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+        if (persistToDisk)
+        {
+            if (transform.parent != null) transform.SetParent(null);
+            DontDestroyOnLoad(gameObject);
+        }
 
         Load();
     }
@@ -62,15 +67,18 @@ public class SaveManager : MonoBehaviour
 #if UNITY_EDITOR
         if (Map2BossTest.IsRunning) return;
 #endif
-        PlayerPrefs.DeleteKey(SaveKeys.UserData);
-        PlayerPrefs.DeleteKey(SaveKeys.SaveVersion);
+        if (persistToDisk)
+        {
+            PlayerPrefs.DeleteKey(SaveKeys.UserData);
+            PlayerPrefs.DeleteKey(SaveKeys.SaveVersion);
+        }
         Data = new UserData();
         EnsureAllEntries();
         WriteToPrefs(); // KHÔNG gọi Save(): Save sẽ chép trạng thái player cũ đè lên dữ liệu vừa reset
         OnDataLoaded?.Invoke(Data);
     }
 
-    public bool HasSave() => PlayerPrefs.HasKey(SaveKeys.UserData);
+    public bool HasSave() => persistToDisk && PlayerPrefs.HasKey(SaveKeys.UserData);
 
     // ===== Trạng thái player =====
 
@@ -98,7 +106,7 @@ public class SaveManager : MonoBehaviour
 
         p.Movement.Teleport(p.GetRespawnPosition()); // checkpoint, hoặc chỗ đặt trong scene nếu chưa có
 
-        if (!HasSave() || !Data.HasPlayerState)
+        if (!Data.HasPlayerState)
         {
             Debug.Log("[Save] Chưa có trạng thái player đã lưu, dùng mặc định từ PlayerData.");
             return;
@@ -118,6 +126,7 @@ public class SaveManager : MonoBehaviour
 
     public void WriteToPrefs()
     {
+        if (!persistToDisk) return;
 #if UNITY_EDITOR
         if (Map2BossTest.IsRunning) return;
 #endif

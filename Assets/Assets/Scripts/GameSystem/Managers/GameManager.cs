@@ -58,7 +58,9 @@ public class GameManager : MonoBehaviour
     // Vào game với dữ liệu đang có
     public void PlayAgain()
     {
-        SceneManager.LoadScene(GameSceneName);
+        var data = SaveManager.Instance?.Data;
+        bool resumeFinalArena = data != null && data.ReachedFinalArena && data.StoryPhase == (int)StoryPhase.TrueStory;
+        SceneManager.LoadScene(resumeFinalArena ? StoryManager.FinalArenaScene : GameSceneName);
     }
     public void QuitGame()
     {

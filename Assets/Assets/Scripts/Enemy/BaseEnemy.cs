@@ -49,6 +49,7 @@ public class BaseEnemy : MonoBehaviour, IRespawnable
     public Vector2 InitialPosition { get; private set; }
     // Experience
     public static event Action<float> GiveWeaponExperience;
+    internal event Action DeathFinished;
     protected virtual void Awake()
     {
         InitialPosition = transform.position;
@@ -105,6 +106,7 @@ public class BaseEnemy : MonoBehaviour, IRespawnable
 
         if (TryGetComponent(out EnemyCorpse corpse)) corpse.Show(finalDeath: true);
         gameObject.SetActive(false);
+        DeathFinished?.Invoke();
     }
 
     public virtual void Respawn(Vector2 position)

@@ -51,6 +51,14 @@ public class PlayerMovement : MonoBehaviour
         Facing = startFacing;
     }
 
+    internal void CopyMotionSettings(PlayerMovement source)
+    {
+        isoYScale = source.isoYScale;
+        obstacleMask = source.obstacleMask;
+        moveRadius = source.moveRadius;
+        skinWidth = source.skinWidth;
+    }
+
     // ===== Facing =====
     public void UpdateFacing(Vector2 move)
     {

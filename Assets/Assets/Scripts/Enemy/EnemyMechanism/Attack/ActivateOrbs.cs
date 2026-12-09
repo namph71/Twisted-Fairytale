@@ -4,11 +4,14 @@ using UnityEngine;
 public class ActivateOrbs : BaseBossAbility
 {
     [SerializeField] private Orb[] OrbPositions;
+    [SerializeField] private PlayerWeaponData shadowSword;
+    [SerializeField] private Material shadowEffectMaterial;
     private const float DamagePerDefeatedOrb = 50f;
     private const float OrbSquareInterval = 5f;
     private const float OrbSquareDamage = 8f;
     private const float ReflectionStaminaStep = 10f;
     private EnemyHP bossHealth;
+    private ShadowSwordsman shadow;
     private float nextOrbSquareTime;
     internal bool IsUpgraded { get; private set; }
 
@@ -28,6 +31,7 @@ public class ActivateOrbs : BaseBossAbility
     {
         foreach (Orb orb in OrbPositions)
             if (orb != null) orb.Defeated -= OnOrbDefeated;
+        if (shadow != null) shadow.gameObject.SetActive(false);
     }
     public override IEnumerator PerformAbility()
     {
@@ -82,6 +86,13 @@ public class ActivateOrbs : BaseBossAbility
         if (enemy.IsDead || IsUpgraded || !AllFourOrbsDefeated()) return;
 
         IsUpgraded = true;
+        if (shadowSword != null)
+        {
+            shadow = ShadowSwordsman.Spawn(enemy, PlayerController.Instance, OrbPositions[0].transform.position,
+                shadowSword, shadowEffectMaterial);
+            return;
+        }
+
         nextOrbSquareTime = Time.time + OrbSquareInterval;
         foreach (Orb orb in OrbPositions)
         {
@@ -118,7 +129,7 @@ public class ActivateOrbs : BaseBossAbility
 
     private void Update()
     {
-        if (!IsUpgraded || Prefab == null || enemy.TargetPlayer == null || enemy.TargetPlayer.IsDead ||
+        if (!IsUpgraded || shadowSword != null || Prefab == null || enemy.TargetPlayer == null || enemy.TargetPlayer.IsDead ||
             Time.time < nextOrbSquareTime) return;
 
         nextOrbSquareTime = Time.time + OrbSquareInterval;

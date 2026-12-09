@@ -28,7 +28,6 @@ public class SkillLockUI : MonoBehaviour
 
     private void Awake()
     {
-        player = PlayerController.Instance.GetComponent<PlayerWeapon>();
         if (button == null) button = GetComponent<Selectable>();
 
         originalScales = new Vector3[lockedObjects.Length];
@@ -38,6 +37,8 @@ public class SkillLockUI : MonoBehaviour
 
     private void Update()
     {
+        if (player == null && PlayerController.Instance != null)
+            player = PlayerController.Instance.GetComponent<PlayerWeapon>();
         if (player == null || player.CurrentWeaponEquipped == null) return;
 
         bool now = player.CurrentWeaponEquipped.Level >= unlockLevel;

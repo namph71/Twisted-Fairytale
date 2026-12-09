@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Assets/Scenes/GameScene.unity
     guid: 2a8462b3bdeae6b4eaf319ba910aebae
+  - enabled: 1
+    path: Assets/Assets/Scenes/Map 3.unity
+    guid: b0b4b5dad42bc4d2598b47c2e0bbc86c
   - enabled: 0
     path: Assets/Epic Toon FX/Demo/Scenes/etfx_fire.unity
     guid: 88a9ddda0ca72bb488c72771c26caba4
