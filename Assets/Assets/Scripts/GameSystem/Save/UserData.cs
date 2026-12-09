@@ -32,4 +32,5 @@ public class UserData
     public int StoryPhase; // 0: góc nhìn bóp méo, 1: góc nhìn thật, 2: đã xong game
     public List<string> FreedGuardians = new List<string>(); // tên object của Guardian đã giải thoát
     public List<string> unlocked = new List<string>();
+    public List<string> OwnedCards = new List<string>(); // id CardData đã mua ở Marginalia
 }

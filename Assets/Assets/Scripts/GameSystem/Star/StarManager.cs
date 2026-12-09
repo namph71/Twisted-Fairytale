@@ -183,4 +183,12 @@ public class StarManager : MonoBehaviour
         SaveManager.Instance.WriteToPrefs();
         OnStarsModified(); // MaxHealth/MaxStamina tăng lại: cập nhật thanh máu, stamina và bảng Stats
     }
+    /// <summary>Marginalia: trừ sao dư. Không đủ thì trả false, không trừ gì.</summary>
+    public bool SpendStarsLeft(int halfStars)
+    {
+        if (halfStars < 0 || Data.HalfStarsLeft < halfStars) return false;
+        Data.HalfStarsLeft -= halfStars;
+        StarsChanged?.Invoke();
+        return true;
+    }
 }
