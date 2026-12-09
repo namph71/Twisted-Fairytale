@@ -148,7 +148,7 @@ public class MarginaliaPanel : MonoBehaviour
         SaveManager.Instance.WriteToPrefs();
         CardEffectManager.Instance?.Add(card); // hiệu ứng có tác dụng ngay
         SoundManager.Instance.PlayUI(SoundManager.Instance.StarAssign_Sound);
-
+        CardFlyFX.Instance?.Play((RectTransform)selected.transform, PlayerController.Instance.transform, card.Icon);
         // Thẻ vừa mua biến mất, bốc 1 thẻ khác vào đúng chỗ đó. Hết thẻ thì thôi
         int slot = selected.transform.GetSiblingIndex();
         int index = hand.IndexOf(selected);

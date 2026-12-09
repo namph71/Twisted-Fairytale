@@ -9,6 +9,7 @@ using UnityEngine;
 /// Mọi bước di chuyển đều được chặn bởi vật cản trong PathGrid.ObstacleMask,
 /// nên kể cả khi collider của enemy là trigger, enemy vẫn không đi xuyên vật cản.
 /// Cần PathGrid trong scene; không có thì chỉ chạy thẳng và không chặn vật cản.
+/// Không có player để dí: đi lang thang quanh chỗ xuất hiện (đi một đoạn, đứng nghỉ, đi tiếp).
 /// </summary>
 public class EnemyChase : MonoBehaviour
 {
@@ -26,6 +27,25 @@ public class EnemyChase : MonoBehaviour
     [Tooltip("Khoảng hở giữ lại để không dính sát vào vật cản")]
     [SerializeField] private float skinWidth = 0.02f;
     [SerializeField] private bool drawPath = true;
+
+    [Header("Đi lang thang khi không có player")]
+    [SerializeField] private bool wander = true;
+    [Tooltip("Chỉ đi quanh chỗ xuất hiện trong bán kính này (unit, tính trên màn hình)")]
+    [SerializeField] private float wanderRadius = 2.5f;
+    [Tooltip("Tốc độ lang thang so với tốc độ dí (0.5 = bằng nửa)")]
+    [SerializeField, Range(0.1f, 1f)] private float wanderSpeedMultiplier = 0.5f;
+    [Tooltip("Tới nơi thì đứng nghỉ ngẫu nhiên trong khoảng này (giây)")]
+    [SerializeField] private float wanderPauseMin = 1f;
+    [SerializeField] private float wanderPauseMax = 3f;
+    [Tooltip("Đi mãi không tới (bị kẹt) quá chừng này giây thì bỏ, chọn chỗ khác")]
+    [SerializeField] private float wanderGiveUpTime = 4f;
+
+    private Vector2 home;               // chỗ xuất hiện (vào scene / hồi sinh)
+    private Vector2 wanderTarget;
+    private bool hasWanderTarget;
+    private float wanderWaitUntil;
+    private float wanderGiveUpAt;
+
     private float pauseUntil; // tới mốc này mới được đi tiếp
     public bool IsMoving { get; private set; }
     public Vector2 MoveDirection { get; private set; }
@@ -46,6 +66,14 @@ public class EnemyChase : MonoBehaviour
         moveSpeed = enemy.enemyData.MoveSpeed;
     }
 
+    private void OnEnable()
+    {
+        // Mỗi lần xuất hiện (vào scene, hồi sinh) thì lấy chỗ đó làm tâm đi lang thang
+        home = transform.position;
+        hasWanderTarget = false;
+        wanderWaitUntil = Time.time + Random.Range(0f, wanderPauseMax); // các con không cùng lúc bắt đầu đi
+    }
+
     private void OnDisable()
     {
         ClearPath();
@@ -56,8 +84,10 @@ public class EnemyChase : MonoBehaviour
     private void FixedUpdate()
     {
         if (Time.time < pauseUntil) { Stop(); return; }
+        if (enemy.IsDead) { Stop(); return; }
         PlayerController target = enemy.TargetPlayer;
-        if (target == null || target.IsDead || enemy.IsDead) { Stop(); return; }
+        if (target == null || target.IsDead) { Wander(); return; }
+        hasWanderTarget = false; // đang dí: thôi lang thang, mất dấu thì chọn chỗ mới
         Vector2 pos = rb.position;
         Vector2 goal = target.Rb.position;
         if ((goal - pos).sqrMagnitude <= stopDistance * stopDistance) { Stop(); return; }
@@ -89,13 +119,61 @@ public class EnemyChase : MonoBehaviour
         else MoveToward(goal);
     }
 
-    private void MoveToward(Vector2 point)
+    // ===== Đi lang thang =====
+
+    private void Wander()
+    {
+        ClearPath();
+        if (!wander || Time.time < wanderWaitUntil) { Stop(); return; }
+
+        if (!hasWanderTarget && !PickWanderPoint())
+        {
+            wanderWaitUntil = Time.time + 1f; // quanh đây toàn vật cản: đứng chờ rồi thử lại
+            Stop();
+            return;
+        }
+
+        float tol = waypointTolerance * waypointTolerance;
+        bool arrived = (wanderTarget - rb.position).sqrMagnitude <= tol;
+        if (arrived || Time.time >= wanderGiveUpAt)
+        {
+            hasWanderTarget = false;
+            wanderWaitUntil = Time.time + Random.Range(wanderPauseMin, wanderPauseMax);
+            Stop();
+            return;
+        }
+
+        MoveToward(wanderTarget, moveSpeed * wanderSpeedMultiplier);
+        if (!IsMoving) wanderGiveUpAt = Time.time; // bị chặn hẳn: frame sau chọn chỗ khác
+    }
+
+    // Chọn 1 điểm ngẫu nhiên quanh chỗ xuất hiện mà đi thẳng tới được (không xuyên vật cản)
+    private bool PickWanderPoint()
+    {
+        PathGrid grid = PathGrid.Instance;
+        for (int i = 0; i < 8; i++)
+        {
+            Vector2 offset = Random.insideUnitCircle * wanderRadius;
+            Vector2 p = home + new Vector2(offset.x, offset.y * isoYScale); // dẹt theo tỉ lệ isometric
+            if (grid != null && !grid.HasClearPath(rb.position, p)) continue;
+
+            wanderTarget = p;
+            hasWanderTarget = true;
+            wanderGiveUpAt = Time.time + wanderGiveUpTime;
+            return true;
+        }
+        return false;
+    }
+
+    private void MoveToward(Vector2 point) => MoveToward(point, moveSpeed);
+
+    private void MoveToward(Vector2 point, float speed)
     {
         Vector2 worldDir = point - rb.position;
         if (worldDir.sqrMagnitude < 0.000001f) { Stop(); return; }
         Vector2 screenDir = new Vector2(worldDir.x, worldDir.y / isoYScale).normalized;
         MoveDirection = screenDir;
-        Vector2 v = BlockByObstacles(IsoDirection.ToIso(screenDir, isoYScale) * moveSpeed);
+        Vector2 v = BlockByObstacles(IsoDirection.ToIso(screenDir, isoYScale) * speed);
         rb.linearVelocity = v;
         IsMoving = v.sqrMagnitude > 0.000001f;
     }
@@ -146,6 +224,22 @@ public class EnemyChase : MonoBehaviour
         Vector2 d = point - rb.position;
         return new Vector2(d.x, d.y / isoYScale).normalized;
     }
+    // Chọn enemy trong Scene: thấy vùng đi lang thang (hình elip màu xanh)
+    private void OnDrawGizmosSelected()
+    {
+        if (!wander) return;
+        Vector3 center = Application.isPlaying ? (Vector3)home : transform.position;
+        Gizmos.color = new Color(0.3f, 0.8f, 1f, 0.8f);
+        Vector3 prev = center + new Vector3(wanderRadius, 0f);
+        for (int i = 1; i <= 32; i++)
+        {
+            float a = i / 32f * Mathf.PI * 2f;
+            Vector3 next = center + new Vector3(Mathf.Cos(a) * wanderRadius, Mathf.Sin(a) * wanderRadius * isoYScale);
+            Gizmos.DrawLine(prev, next);
+            prev = next;
+        }
+    }
+
     private void OnDrawGizmos()
     {
         if (!drawPath || !Application.isPlaying || !IsDetouring) return;

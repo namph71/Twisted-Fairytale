@@ -18,7 +18,9 @@ MonoBehaviour:
   UseGuardianHealthPhases: 0
   UpgradeEarthAttacksBelowHalfHealth: 0
   AttackDelayOnDetection: 0
+  AttackCadenceMultiplier: 1
+  GuardianCalmAttackInterval: 5
   MoveSpeed: 0
   canRespawn: 1
   RespawnCooldown: 360
-  WeaponExperience: 1500
+  WeaponExperience: 5000

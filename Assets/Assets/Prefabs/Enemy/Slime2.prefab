@@ -300,6 +300,12 @@ MonoBehaviour:
   isoYScale: 0.5
   skinWidth: 0.02
   drawPath: 1
+  wander: 1
+  wanderRadius: 2.5
+  wanderSpeedMultiplier: 0.5
+  wanderPauseMin: 0
+  wanderPauseMax: 0.2
+  wanderGiveUpTime: 4
 --- !u!114 &767849991022914963
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -318,6 +324,8 @@ MonoBehaviour:
     m_Bits: 64
   homeSpawner: {fileID: 0}
   deathAnimationTime: 0.25
+  storySaveId: 
+  legacyStorySaveIds: []
 --- !u!114 &7107509657530066126
 MonoBehaviour:
   m_ObjectHideFlags: 0

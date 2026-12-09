@@ -22,7 +22,6 @@ public sealed class RollingCharge : BaseBossAbility
     private Collider2D arena;
     private SpriteRenderer bossSprite;
     private float normalOpacity;
-    private BossAttackAnimator attackAnimator;
     private EnemyHP bossHealth;
     private ContactFilter2D walls;
     private ContactFilter2D players;
@@ -36,7 +35,6 @@ public sealed class RollingCharge : BaseBossAbility
         base.Awake();
         body = GetComponent<Rigidbody2D>();
         hurtbox = GetComponent<CapsuleCollider2D>();
-        attackAnimator = GetComponent<BossAttackAnimator>();
         bossHealth = GetComponent<EnemyHP>();
         bossSprite = GetComponent<SpriteRenderer>();
         if (bossSprite != null) normalOpacity = bossSprite.color.a;

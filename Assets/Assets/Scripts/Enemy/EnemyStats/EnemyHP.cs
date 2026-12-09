@@ -55,6 +55,7 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
             amount = previousHealth - HP;
         }
         AnyDamaged?.Invoke(amount, RandomPointInArea());
+        ImpactFeedback.OnEnemyHit(source, HP <= 0);
         if (HP <= 0)
         {
             HP = 0;

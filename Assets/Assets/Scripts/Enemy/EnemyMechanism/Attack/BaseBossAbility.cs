@@ -18,7 +18,7 @@ public class BaseBossAbility : MonoBehaviour
     protected float MinAttackAnimationInterval => UsesGuardianHealthPhases && !IsEnraged
         ? enemy.enemyData.GuardianCalmAttackInterval : 0f;
     private EnemyHP health;
-    private BossAttackAnimator attackAnimator;
+    protected BossAttackAnimator attackAnimator;
     private ActivateOrbs orbPhase;
     protected bool IsOrbBoss => orbPhase != null;
     protected bool HasOrbUpgrade => orbPhase != null && orbPhase.IsUpgraded;

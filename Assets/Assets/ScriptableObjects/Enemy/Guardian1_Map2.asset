@@ -23,4 +23,4 @@ MonoBehaviour:
   MoveSpeed: 0
   canRespawn: 1
   RespawnCooldown: 120
-  WeaponExperience: 400
+  WeaponExperience: 2500

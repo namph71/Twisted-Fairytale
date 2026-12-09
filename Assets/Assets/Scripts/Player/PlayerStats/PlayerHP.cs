@@ -77,6 +77,7 @@ public class PlayerHP : MonoBehaviour, IDamageable, IHealth
         if (hurtRoutine != null) StopCoroutine(hurtRoutine);
         hurtRoutine = StartCoroutine(HurtEffect());
         SoundManager.Instance.PlaySFX(SoundManager.Instance.DamageSound);
+        ImpactFeedback.OnPlayerHurt(amount, MaxHealth, HP <= 0f, ignoreInvulnerability);
         return false;
     }
 

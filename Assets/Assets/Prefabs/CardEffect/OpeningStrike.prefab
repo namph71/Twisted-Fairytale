@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 226fdc6225201e74986abdbd9fe9c9ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 100
-  damagePerMastery: 5
+  damage: 50
+  damagePerMastery: 2
   cooldown: 20
   StrikeVFX: {fileID: 166006, guid: d788483dee89ba84494ca6b444059981, type: 3}

@@ -15,6 +15,11 @@ MonoBehaviour:
   DisplayName: 
   MaxHP: 15
   AwakenMaxHP: 50
+  UseGuardianHealthPhases: 0
+  UpgradeEarthAttacksBelowHalfHealth: 0
+  AttackDelayOnDetection: 0
+  AttackCadenceMultiplier: 1
+  GuardianCalmAttackInterval: 5
   MoveSpeed: 4
   canRespawn: 1
   RespawnCooldown: 30

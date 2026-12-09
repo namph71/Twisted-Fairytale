@@ -56,6 +56,10 @@ public class StoryManager : MonoBehaviour
     [SerializeField] private BaseEnemy[] Guardians;
     [Tooltip("Quái thường: cũng phải giải thoát nhưng tính ngầm, không hiện banner mỗi con")]
     [SerializeField] private BaseEnemy[] OtherEnemies;
+    [Tooltip("Quái nhỏ CHỈ có ở giai đoạn 1 (Distorted). Sang góc nhìn thật thì tắt hẳn, không tính vào tiến độ")]
+    [SerializeField] private BaseEnemy[] Map1OtherEnemies;
+    [Tooltip("Quái nhỏ CHỈ có ở giai đoạn 2 (góc nhìn thật). Giai đoạn 1 thì tắt hẳn")]
+    [SerializeField] private BaseEnemy[] Map2OtherEnemies;
     [Tooltip("{freed} và {total}: số Guardian đã giải thoát / tổng")]
     [SerializeField] private string FreeProgressMessage = "Free the Guardians ({freed}/{total})";
     [Tooltip("Hiện khi đã xong hết Guardian mà vẫn còn quái thường. {left}: số quái còn lại")]
@@ -94,7 +98,12 @@ public class StoryManager : MonoBehaviour
             return;
         }
         Instance = this;
-
+        // Đã sang Map 3 mà chưa hạ boss cuối: vào game là đưa thẳng tới Map 3, không phải giải cứu lại
+        if (ShouldGoToFinalArena())
+        {
+            SceneManager.LoadScene(FinalArenaScene);
+            return;
+        }
         Phase = Data != null ? (StoryPhase)Data.StoryPhase : StoryPhase.Distorted;
         WarnDuplicateNames();
         ApplyWorld();
@@ -103,7 +112,11 @@ public class StoryManager : MonoBehaviour
         if (BlackScreen != null) { BlackScreen.alpha = 0f; BlackScreen.blocksRaycasts = false; }
         if (DialogueText != null) DialogueText.text = "";
     }
-
+    // Save ghi đã vào Map 3 (ReachedFinalArena) và chưa xong game (vẫn TrueStory), mà đang ở scene khác Map 3
+    private static bool ShouldGoToFinalArena() =>
+        Data != null && Data.ReachedFinalArena &&
+        Data.StoryPhase == (int)StoryPhase.TrueStory &&
+        SceneManager.GetActiveScene().name != FinalArenaScene;
     private void Start()
     {
         // Góc nhìn thật: dựng lại các enemy chưa được giải thoát
@@ -162,7 +175,6 @@ public class StoryManager : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene(FinalArenaScene);
     }
-
     private void ApplyWorld()
     {
         bool truth = Phase >= StoryPhase.TrueStory;
@@ -176,28 +188,48 @@ public class StoryManager : MonoBehaviour
                 if (truth) HideEnemy(g);
                 else if (g != null) g.gameObject.SetActive(true);
             }
-
         if (FinalBoss != null)
         {
             if (truth) HideEnemy(FinalBoss);
             else FinalBoss.gameObject.SetActive(true);
         }
-
+        // Quái nhỏ theo giai đoạn
+        SetPhaseGroup(Map1OtherEnemies, !truth);
+        SetPhaseGroup(Map2OtherEnemies, truth);
         // Giai đoạn 1: tắt Guardian map 2. Giai đoạn 2: SpawnGuardians bật những con chưa giải thoát
         if (!truth && Map1Guardians != null && Map1Guardians.Length > 0 && Guardians != null)
             foreach (BaseEnemy g in Guardians) HideEnemy(g);
     }
-
+    // Bật / tắt cả nhóm quái theo giai đoạn.
+    // Góc nhìn thật: con nào đã được giải thoát (nằm trong OtherEnemies và có trong save) thì giữ tắt
+    private void SetPhaseGroup(BaseEnemy[] list, bool active)
+    {
+        if (list == null) return;
+        bool hideFreed = Phase == StoryPhase.TrueStory;
+        foreach (BaseEnemy e in list)
+        {
+            if (e == null) continue;
+            if (!active || (hideFreed && IsFreed(e))) HideEnemy(e);
+            else
+            {
+                ActivateParents(e.transform); // nhóm cha đang tắt thì bật lên, không thì con không hiện
+                e.gameObject.SetActive(true);
+            }
+        }
+    }
     private static void HideEnemy(BaseEnemy enemy)
     {
         if (enemy == null) return;
         if (enemy.TryGetComponent(out EnemyCorpse corpse)) corpse.Hide();
         enemy.gameObject.SetActive(false);
     }
-
     public bool AllowSpawn(BaseEnemy enemy)
     {
-        if (enemy == FinalBoss || Contains(Map1Guardians, enemy)) return Phase == StoryPhase.Distorted;
+        // Chỉ có ở giai đoạn 1
+        if (enemy == FinalBoss || Contains(Map1Guardians, enemy) || Contains(Map1OtherEnemies, enemy))
+            return Phase == StoryPhase.Distorted;
+        // Chỉ có ở giai đoạn 2
+        if (Contains(Map2OtherEnemies, enemy) && Phase == StoryPhase.Distorted) return false;
         if (Contains(Guardians, enemy) && Map1Guardians != null && Map1Guardians.Length > 0 &&
             Phase == StoryPhase.Distorted) return false;
         if (Phase != StoryPhase.TrueStory) return true;
@@ -492,7 +524,6 @@ public class StoryManager : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene("Menu");
     }
-
     private void SetPhase(StoryPhase phase)
     {
         Phase = phase;
