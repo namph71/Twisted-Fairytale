@@ -15,6 +15,7 @@ public class HitDealer : MonoBehaviour
     private HashSet<IDamageable> alreadyHit = new();
     private readonly HashSet<IDamageable> ignored = new();
     // Bật lại (SetActive true) = một lượt đánh mới: quên ai đã trúng, ai đã né ở lượt trước
+    public static event System.Action<IDamageable, float> PlayerHitEnemy;
     protected virtual void OnEnable()
     {
         alreadyHit.Clear();
@@ -48,6 +49,7 @@ public class HitDealer : MonoBehaviour
         Init(player.gameObject, rawDamage, player.attackHitMask, lifetime);
         playerAttack = player.Attack;
         isPlayerAttack = true;
+        OnPlayerAttackInit();   // cuối InitPlayerAttack
     }
 
     protected virtual void OnTriggerEnter2D(Collider2D col) => TryHit(col);
@@ -82,6 +84,7 @@ public class HitDealer : MonoBehaviour
         if (target == null || !alreadyHit.Add(target)) return false;
         OnHit(target);
         SoundManager.Instance.PlaySFX(SoundManager.Instance.Hit_Sound);
+
         return true;
     }
     internal void SetBlockCounter(System.Action<PlayerHP> counter) => blockCounter = counter;
@@ -138,9 +141,17 @@ public class HitDealer : MonoBehaviour
             if (player.ReceiveHit(damage, owner, Blockable, RestoresStaminaOnBlock))
                 blockCounter?.Invoke(player);
         }
+        else if (isPlayerAttack)
+        {
+            float dealt = CardEffectManager.ModifyDamage(target, damage);
+            target.TakeDamage(dealt, owner, Blockable);
+            PlayerHitEnemy?.Invoke(target, dealt);
+        }
         else
             target.TakeDamage(damage, owner, Blockable);
     }
+    protected virtual void OnPlayerAttackInit() { }
+    public void MarkAsPlayerAttack() => isPlayerAttack = true;
     /// <summary>Quên ai đã trúng: lượt đánh mới đánh lại được mục tiêu cũ.</summary>
     public void ClearHits() => alreadyHit.Clear();
 }

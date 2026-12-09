@@ -84,6 +84,6 @@ public class StatPopup : MonoBehaviour
             : 0;
 
         if (MasteryLevel != null) MasteryLevel.text = $"Total level: {earned}";
-        if (MasteryBonus != null) MasteryBonus.text = $"+ {bonus:0} HP & Stamina";
+        if (MasteryBonus != null) MasteryBonus.text = $"+ {bonus:0} HP & ST";
     }
 }

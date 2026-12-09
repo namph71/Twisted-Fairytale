@@ -70,6 +70,7 @@ public class SoundManager : MonoBehaviour
     public AudioClip PuzzleComplete_Sound;
     public AudioClip StarDropPickup_Sound;
     public AudioClip StartNewGame;
+    public AudioClip CardClick_Sound;
 
     private Coroutine exploreRoutine;
     private AudioClip lastExplore;

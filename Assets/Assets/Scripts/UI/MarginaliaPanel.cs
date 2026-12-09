@@ -146,6 +146,7 @@ public class MarginaliaPanel : MonoBehaviour
 
         Owned.Add(card.Id);
         SaveManager.Instance.WriteToPrefs();
+        CardEffectManager.Instance?.Add(card); // hiệu ứng có tác dụng ngay
         SoundManager.Instance.PlayUI(SoundManager.Instance.StarAssign_Sound);
 
         // Thẻ vừa mua biến mất, bốc 1 thẻ khác vào đúng chỗ đó. Hết thẻ thì thôi

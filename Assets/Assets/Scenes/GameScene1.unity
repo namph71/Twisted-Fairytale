@@ -26538,9 +26538,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1318075821}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 2275.3042, y: -232.5}
+  m_AnchorMin: {x: 1, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchoredPosition: {x: -144.6958, y: 307.5}
   m_SizeDelta: {x: 200, y: 125}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &231324144
@@ -27555,6 +27555,7 @@ GameObject:
   - component: {fileID: 246847952}
   - component: {fileID: 246847951}
   - component: {fileID: 246847950}
+  - component: {fileID: 246847957}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -27588,6 +27589,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0723a5fb144e62e46954bc17632077e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  HealEffect: {fileID: 4569046032541823318, guid: 448ffbcf71db27749b98c4ed68e15143, type: 3}
   HurtColor:
     serializedVersion: 2
     rgba: 4290164479
@@ -27830,6 +27832,24 @@ MonoBehaviour:
   inputDeadzone: 0.2
   animator: {fileID: 400920033}
   <currentStateName>k__BackingField: 
+--- !u!114 &246847957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 246847944}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7b193bb31367b24abf51618fdbe9205, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  allCards:
+  - {fileID: 11400000, guid: c0645c9a499465c4698ea811aba67e20, type: 2}
+  - {fileID: 11400000, guid: b1e249046cf8cb34aa78f254e7a487c5, type: 2}
+  - {fileID: 11400000, guid: aff57cb1ac3f2704fad47f3a3840951a, type: 2}
+  - {fileID: 11400000, guid: 160ca1ba3fc431242b8c5b902ab4802d, type: 2}
+  - {fileID: 11400000, guid: 937720ad3acacf54ab4ec921e45e700d, type: 2}
 --- !u!1 &248829138
 GameObject:
   m_ObjectHideFlags: 0
@@ -28674,7 +28694,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 25}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &254256503
 MonoBehaviour:
@@ -28705,7 +28725,7 @@ MonoBehaviour:
   m_Padding:
     m_Left: 0
     m_Right: 0
-    m_Top: 0
+    m_Top: 25
     m_Bottom: 0
   m_ChildAlignment: 1
   m_Spacing: 10
@@ -71662,8 +71682,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 619.55536, y: -250}
-  m_SizeDelta: {x: 1189.1107, y: 100}
+  m_AnchoredPosition: {x: 452.6974, y: -250}
+  m_SizeDelta: {x: 855.3948, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &719653951
 GameObject:
@@ -90737,7 +90757,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &878283407
 RectTransform:
   m_ObjectHideFlags: 0
@@ -90777,7 +90797,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: + 30 HP & Stamina
+  m_text: + 30 HP & ST
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bbf71d8a58305463e9d91aeaca31eaa0, type: 2}
   m_sharedMaterial: {fileID: -4171563015097924827, guid: bbf71d8a58305463e9d91aeaca31eaa0, type: 2}
@@ -102670,8 +102690,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 619.55536, y: -350}
-  m_SizeDelta: {x: 1189.1107, y: 100}
+  m_AnchoredPosition: {x: 452.6974, y: -350}
+  m_SizeDelta: {x: 855.3948, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1003984980
 GameObject:
@@ -133347,6 +133367,7 @@ RectTransform:
   - {fileID: 647806395}
   - {fileID: 1298192404}
   - {fileID: 1381000249}
+  - {fileID: 1720385929}
   - {fileID: 2051267866}
   - {fileID: 751093478}
   - {fileID: 765530131}
@@ -146062,8 +146083,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 619.55536, y: -50}
-  m_SizeDelta: {x: 1189.1107, y: 100}
+  m_AnchoredPosition: {x: 452.6974, y: -50}
+  m_SizeDelta: {x: 855.3948, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1451039184
 GameObject:
@@ -148617,8 +148638,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 619.55536, y: -450}
-  m_SizeDelta: {x: 1189.1107, y: 100}
+  m_AnchoredPosition: {x: 452.6974, y: -450}
+  m_SizeDelta: {x: 855.3948, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1475114062
 GameObject:
@@ -170432,6 +170453,82 @@ RectTransform:
   m_AnchoredPosition: {x: 309.99994, y: -35}
   m_SizeDelta: {x: 479.99988, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1720385928
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1720385929}
+  - component: {fileID: 1720385931}
+  - component: {fileID: 1720385930}
+  m_Layer: 5
+  m_Name: CardCooldowns
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1720385929
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1720385928}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1323981744}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: 245.5}
+  m_SizeDelta: {x: 275, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1720385930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1720385928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86b3d453ba0332141bc70fc0bc49bf7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  slotPrefab: {fileID: 8104592254824885698, guid: cbd7fa557698d724b81d64581a1ce814, type: 3}
+--- !u!114 &1720385931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1720385928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 6
+  m_Spacing: 20
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 0
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!1 &1721343463
 GameObject:
   m_ObjectHideFlags: 0
@@ -201535,7 +201632,7 @@ MonoBehaviour:
         m_MethodName: PlayUI
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 8300000, guid: b954b6cd606f02c4690612cd2306398e, type: 3}
+          m_ObjectArgument: {fileID: 8300000, guid: 8e0e27f84436ab1418f7d66a8a116599, type: 3}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
@@ -206374,8 +206471,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 619.55536, y: -150}
-  m_SizeDelta: {x: 1189.1107, y: 100}
+  m_AnchoredPosition: {x: 452.6974, y: -150}
+  m_SizeDelta: {x: 855.3948, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &2104148118
 PrefabInstance:

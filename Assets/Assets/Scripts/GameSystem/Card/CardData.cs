@@ -11,6 +11,7 @@ public class CardData : ScriptableObject
     [TextArea(2, 5)] public string Description;
     [Tooltip("Giá tính bằng sao")]
     [Min(0)] public int Price = 1;
-
+    [Tooltip("Prefab có 1 component kế thừa CardEffect")]
+    public CardEffect EffectPrefab;
     public string Id => name;
 }

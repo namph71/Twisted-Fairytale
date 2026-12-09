@@ -14,5 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Icon: {fileID: 21300000, guid: 5e9d1fb5074084a03bbe34aac2ebe3b3, type: 3}
   CardName: Burning Core
-  Description: Your attack burns enemies, deals 3 (+0.5 per Mastery) damage per second.
+  Description: Your attacks burn enemies for 3 (+0.05 per Mastery) damage per second
+    over 5s. Doesn't stack.
   Price: 2
+  EffectPrefab: {fileID: 4020024113649367041, guid: d8d82025f01caad41adf83bbe3891573, type: 3}

@@ -38,7 +38,11 @@ public class PhasedHitDealer : HitDealer
 
     // Gốc không tự gây damage, tránh trúng 2 lần
     protected override void OnTriggerEnter2D(Collider2D col) { }
-
+    protected override void OnPlayerAttackInit()
+    {
+        foreach (Phase p in phases)
+            if (p != null && p.TryGetComponent(out HitDealer hit)) hit.MarkAsPlayerAttack();
+    }
     // Thời gian theo Time.timeScale: perfect dodge làm chậm cả các pha
     private IEnumerator RunPhases()
     {
