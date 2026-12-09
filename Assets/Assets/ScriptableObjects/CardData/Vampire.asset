@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Icon: {fileID: 21300000, guid: 5978a0b46f33543a2a2940dc79874f8c, type: 3}
   CardName: Vampire
-  Description: Heal yourself by 2% damage dealt to your enemies.
+  Description: Heal yourself by 10% damage dealt to your enemies.
   Price: 5
+  EffectPrefab: {fileID: 7896132849988984032, guid: dbeeec883deb17f429c2f62309c2f291, type: 3}

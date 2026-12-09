@@ -23,6 +23,7 @@ public class CardUI : MonoBehaviour
         descriptionText.text = data.Description;
         priceText.text = $"<sprite index=0> {data.Price}";
         GetComponent<Button>().onClick.AddListener(() => onClick(this));
+        GetComponent<Button>().onClick.AddListener(() => SoundManager.Instance.PlayUI(SoundManager.Instance.CardClick_Sound));
         SetSelected(false);
     }
 

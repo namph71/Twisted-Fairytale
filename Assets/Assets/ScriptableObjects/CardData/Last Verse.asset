@@ -16,3 +16,4 @@ MonoBehaviour:
   CardName: Last Verse
   Description: Reduce your ultimate cooldown by 20%.
   Price: 3
+  EffectPrefab: {fileID: 8778957649899137824, guid: 9810c90cf8c534a42b3d06e8d246150f, type: 3}

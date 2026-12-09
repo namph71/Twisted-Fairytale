@@ -8,7 +8,6 @@ public class PlayerWeapon : MonoBehaviour
     [field: SerializeField] public PlayerWeaponInformation CurrentWeaponEquipped { get; private set; }
 
     [Header("Đổi vũ khí")]
-    [Tooltip("Đổi sang vũ khí khác: Normal/Heavy bị khoá bao nhiêu giây. Ultimate hồi lại đủ Ultimate Cooldown của vũ khí mới")]
     [SerializeField] private float switchCooldown = 1f;
 
     private float ultimateReadyTime = -1f;
@@ -22,7 +21,7 @@ public class PlayerWeapon : MonoBehaviour
     public Action<float, AttackType> PerformAttack;
     /// <summary>Ép thanh hồi chiêu chạy lại từ đầu dù đang hồi dở (đổi vũ khí).</summary>
     public event Action<float, AttackType> CooldownForced;
-
+    public float UltimateCooldown => CardEffectManager.ModifyUltimateCooldown(CurrentWeaponEquipped.weaponData.UltimateCooldown);
     private void Start()
     {
         int index = Mathf.Clamp(SaveManager.Instance.Data.CurrentWeaponIndex, 0, WeaponEquipped.Length - 1);
@@ -60,13 +59,12 @@ public class PlayerWeapon : MonoBehaviour
     // Đổi vũ khí: mọi kỹ năng của vũ khí vào hồi chiêu ngay
     private void StartSwitchCooldown()
     {
-        float ultiCd = CurrentWeaponEquipped.weaponData.UltimateCooldown;
         attackReadyTime = Time.time + switchCooldown;
-        ultimateReadyTime = Time.time + ultiCd;
+        ultimateReadyTime = Time.time + UltimateCooldown;
 
         CooldownForced?.Invoke(switchCooldown, AttackType.Normal);
         CooldownForced?.Invoke(switchCooldown, AttackType.Heavy);
-        CooldownForced?.Invoke(ultiCd, AttackType.Ultimate);
+        CooldownForced?.Invoke(UltimateCooldown, AttackType.Ultimate);
     }
 
     public void PerformUltimate()
@@ -77,9 +75,9 @@ public class PlayerWeapon : MonoBehaviour
         var cur = PlayerController.Instance.Machine.Current;
         if (cur != PlayerController.Instance.IdleState && cur != PlayerController.Instance.RunState) return;
 
-        ultimateReadyTime = Time.time + CurrentWeaponEquipped.weaponData.UltimateCooldown;
+        ultimateReadyTime = Time.time + UltimateCooldown;
         PlayerController.Instance.AttackState.SetAttack(PlayerController.Instance.ultimateAttack, ultimate: true);
         PlayerController.Instance.Machine.ChangeState(PlayerController.Instance.AttackState);
-        PerformAttack?.Invoke(CurrentWeaponEquipped.weaponData.UltimateCooldown, AttackType.Ultimate);
+        PerformAttack?.Invoke(UltimateCooldown, AttackType.Ultimate);
     }
 }

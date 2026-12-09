@@ -233,6 +233,7 @@ MonoBehaviour:
   PuzzleComplete_Sound: {fileID: 8300000, guid: fea5e3958b463464abbcd7b6a501dc2b, type: 3}
   StarDropPickup_Sound: {fileID: 8300000, guid: e0724ec4a6ba8714b9c3b9ece55f60d9, type: 3}
   StartNewGame: {fileID: 8300000, guid: ccf69a185b5e9a04fab502e3ec2d56c4, type: 3}
+  CardClick_Sound: {fileID: 8300000, guid: 147de0b7453ca8042b0c64981cbe6d3e, type: 3}
 --- !u!1 &6260330201968708891
 GameObject:
   m_ObjectHideFlags: 0

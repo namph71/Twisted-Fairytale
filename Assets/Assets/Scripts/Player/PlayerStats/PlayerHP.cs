@@ -7,7 +7,7 @@ public class PlayerHP : MonoBehaviour, IDamageable, IHealth
 {
     private float HP;
     private PlayerInformation info;
-
+    [SerializeField] private GameObject HealEffect;
     public float CurrentHealth => HP;
 
     // Cộng phần thưởng cấp vũ khí sau khi áp dụng hệ số sao.
@@ -87,6 +87,7 @@ public class PlayerHP : MonoBehaviour, IDamageable, IHealth
         if (HP > MaxHealth) HP = MaxHealth;
         HealthChanged?.Invoke(HP, MaxHealth, true);
         SoundManager.Instance.PlaySFX(SoundManager.Instance.Heal_Sound);
+        Destroy(Instantiate(HealEffect, transform), 1f);
     }
 
     public void UseHealthPotion()
