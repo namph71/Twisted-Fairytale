@@ -91,8 +91,29 @@ public class HitDealer : MonoBehaviour
     }
     internal void SetBlockCounter(System.Action<PlayerHP> counter) => blockCounter = counter;
 
-    public virtual bool Blockable => blockCounter != null || RestoresStaminaOnBlock ||
-        gameObject.layer != LayerMask.NameToLayer("Dodgeable");
+    // Đỡ được khi: đòn có phản đòn khi đỡ (Feather Fang), hoặc đòn KHÔNG nằm ở layer Dodgeable
+    // (AOE: chỉ né được, không đỡ được). RestoresStaminaOnBlock (boss orb) KHÔNG làm đòn thành đỡ được,
+    // nó chỉ thưởng stamina khi đòn vốn đỡ được bị đỡ trúng
+    public virtual bool Blockable => blockCounter != null || gameObject.layer != DodgeableLayer;
+
+    // Tên layer gõ sai / chưa tạo thì NameToLayer trả -1, khi đó MỌI đòn đều thành đỡ được.
+    // Báo lỗi đỏ 1 lần để biết ngay thay vì im lặng
+    private const string DodgeableLayerName = "Dodgeable";
+    private static int dodgeableLayer = int.MinValue;
+    private static int DodgeableLayer
+    {
+        get
+        {
+            if (dodgeableLayer == int.MinValue)
+            {
+                dodgeableLayer = LayerMask.NameToLayer(DodgeableLayerName);
+                if (dodgeableLayer < 0)
+                    Debug.LogError($"[HitDealer] Không có layer tên '{DodgeableLayerName}' (Project Settings > Tags and Layers). " +
+                                   "Mọi đòn AOE đang bị coi là đỡ được");
+            }
+            return dodgeableLayer;
+        }
+    }
 
     protected virtual void OnHit(IDamageable target)
     {
@@ -132,6 +153,8 @@ public class HitDealer : MonoBehaviour
 
     private void ApplyDamage(IDamageable target)
     {
+        if (target is PlayerHP) Debug.Log($"[HitDealer] {name} layer={LayerMask.LayerToName(gameObject.layer)} " +
+    $"blockable={Blockable} counter={blockCounter != null} orb={RestoresStaminaOnBlock}", this);
         if (playerAttack != null)
         {
             damage = playerAttack.ResolveDamage(damage);

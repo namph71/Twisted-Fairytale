@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5434501043681174328}
   - component: {fileID: 6907175785483783655}
   - component: {fileID: -6978676313387393866}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: EoT_FeatherFall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -89,7 +89,7 @@ GameObject:
   - component: {fileID: 1178470369091547471}
   - component: {fileID: 7798312616720912572}
   - component: {fileID: 3790374023445088676}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: HitBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -241,6 +241,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5434501043681174328}
     m_Modifications:
+    - target: {fileID: 216100240727808727, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 503385641847414234, guid: 867c572a5be680d42a042d2349f10143, type: 3}
       propertyPath: looping
       value: 1
@@ -256,6 +260,10 @@ PrefabInstance:
     - target: {fileID: 1218978338253383016, guid: 867c572a5be680d42a042d2349f10143, type: 3}
       propertyPath: lengthInSec
       value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1324379452237150465, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 2144124106150056640, guid: 867c572a5be680d42a042d2349f10143, type: 3}
       propertyPath: m_SortingOrder
@@ -277,6 +285,10 @@ PrefabInstance:
       propertyPath: lengthInSec
       value: 1.5
       objectReference: {fileID: 0}
+    - target: {fileID: 2764665395302294166, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 3010810982877829160, guid: 867c572a5be680d42a042d2349f10143, type: 3}
       propertyPath: m_SortingOrder
       value: 8
@@ -297,6 +309,10 @@ PrefabInstance:
       propertyPath: InitialModule.startSpeed.minScalar
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 3303599984920405668, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 4071703275497007380, guid: 867c572a5be680d42a042d2349f10143, type: 3}
       propertyPath: looping
       value: 1
@@ -312,6 +328,14 @@ PrefabInstance:
     - target: {fileID: 4071703275497007380, guid: 867c572a5be680d42a042d2349f10143, type: 3}
       propertyPath: InitialModule.startSpeed.minScalar
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4330321692804568454, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4558185065991297487, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 4995461573065839325, guid: 867c572a5be680d42a042d2349f10143, type: 3}
       propertyPath: looping
@@ -385,6 +409,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5354097676405065749, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 5555007084276090537, guid: 867c572a5be680d42a042d2349f10143, type: 3}
       propertyPath: m_SortingOrder
       value: 8
@@ -429,6 +457,10 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 6942441854421822255, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 7953545044103025980, guid: 867c572a5be680d42a042d2349f10143, type: 3}
       propertyPath: m_SortingOrder
       value: 8
@@ -445,6 +477,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Red energy explosion
       objectReference: {fileID: 0}
+    - target: {fileID: 8378648546881499446, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 8507343944333215554, guid: 867c572a5be680d42a042d2349f10143, type: 3}
       propertyPath: m_SortingOrder
       value: 8
@@ -453,9 +489,17 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 9098514075732951805, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 9198643070652686321, guid: 867c572a5be680d42a042d2349f10143, type: 3}
       propertyPath: m_SortingOrder
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 9206057966430598094, guid: 867c572a5be680d42a042d2349f10143, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

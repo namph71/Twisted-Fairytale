@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8748374436161192284}
   - component: {fileID: 521707180950161998}
   - component: {fileID: 174610139483339873}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Square (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -282,7 +282,7 @@ GameObject:
   - component: {fileID: 8028827809435688899}
   - component: {fileID: 4729757063273193995}
   - component: {fileID: 8297879228298218184}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Square (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -550,7 +550,7 @@ GameObject:
   - component: {fileID: 1698767892411424073}
   - component: {fileID: 4574127862495368280}
   - component: {fileID: 2463648363837404890}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Boss1_Cross
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -651,7 +651,7 @@ GameObject:
   - component: {fileID: 4162410892656626950}
   - component: {fileID: 324189374437361659}
   - component: {fileID: 6724023215948137617}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -920,7 +920,7 @@ GameObject:
   - component: {fileID: 6213223931266206503}
   - component: {fileID: 3663099962323145327}
   - component: {fileID: 5725669831806988571}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Square (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

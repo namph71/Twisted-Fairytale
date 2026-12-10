@@ -14,8 +14,8 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
     private BaseEnemy enemy;
     private GuardianSideSwitch sideSwitch;
     private DamagingTileAttack earthAttack;
-    private SpriteRenderer[] EnemySpriteRenderers;
-    private Color[] originalColors;
+    private SpriteRenderer enemySprite; // chỉ sprite của chính enemy, không đụng thanh máu / sprite con
+    private Color originalColor;
     private Coroutine hurtRoutine;
     private Collider2D hitEffectArea;
     public event Action<float, float, bool> HealthChanged;
@@ -26,12 +26,8 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
         enemy = GetComponent<BaseEnemy>();
         TryGetComponent(out sideSwitch);
         TryGetComponent(out earthAttack);
-        EnemySpriteRenderers = GetComponentsInChildren<SpriteRenderer>();
-        originalColors = new Color[EnemySpriteRenderers.Length];
-        for (int i = 0; i < EnemySpriteRenderers.Length; i++)
-        {
-            originalColors[i] = EnemySpriteRenderers[i].color;
-        }
+        enemySprite = GetComponent<SpriteRenderer>();
+        if (enemySprite != null) originalColor = enemySprite.color;
         HP = MaxHealth;
         hitEffectArea = GetComponent<Collider2D>();
     }
@@ -93,23 +89,16 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
     }
     private IEnumerator HurtEffect()
     {
-        for (int i = 0; i < EnemySpriteRenderers.Length; i++)
-        {
-            SpriteRenderer sprite = EnemySpriteRenderers[i];
-            sprite.color = new Color(HurtColor.r, HurtColor.g, HurtColor.b, sprite.color.a);
-        }
+        if (enemySprite != null)
+            enemySprite.color = new Color(HurtColor.r, HurtColor.g, HurtColor.b, enemySprite.color.a);
         if (HitEffect != null)
         {
             GameObject effect = Instantiate(HitEffect, RandomPointInArea(), Quaternion.identity);
             Destroy(effect, HurtFlashDuration);
         }
         yield return HurtWait;
-        for (int i = 0; i < EnemySpriteRenderers.Length; i++)
-        {
-            SpriteRenderer sprite = EnemySpriteRenderers[i];
-            Color o = originalColors[i];
-            sprite.color = new Color(o.r, o.g, o.b, sprite.color.a);
-        }
+        if (enemySprite != null)
+            enemySprite.color = new Color(originalColor.r, originalColor.g, originalColor.b, enemySprite.color.a);
         hurtRoutine = null;
     }
     // Điểm ngẫu nhiên trong hình của hitEffectArea. Tính từ thông số collider nên chạy được cả khi collider bị tắt

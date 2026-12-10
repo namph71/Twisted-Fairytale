@@ -84,7 +84,9 @@ public class SpawnerManager : MonoBehaviour
     // Điểm ngẫu nhiên trong vùng collider của spawner, tránh chỗ đang có vật cản.
     // Chọn trong khung bao rồi hỏi chính collider "điểm này có nằm trong không", nên chạy với mọi hình
     // (Box, Circle, Capsule, Polygon). Collider phải đang bật.
-    // Spawner không có Collider2D, hoặc thử mãi không ra chỗ trống: dùng điểm spawn cố định như cũ.
+    // Spawner không có Collider2D: dùng điểm spawn cố định như cũ.
+    // Thử mãi không ra chỗ trống: KHÔNG lùi về vị trí object spawner (có thể nằm ngoài map, vì collider được
+    // kéo lệch khỏi pivot), mà lấy 1 điểm vẫn nằm TRONG vùng collider dù sát vật cản.
     private Vector2 RandomPointInSpawner(Spawner spawner)
     {
         if (!spawner.TryGetComponent(out Collider2D area) || !area.enabled) return spawner.SpawnPosition;
@@ -92,14 +94,20 @@ public class SpawnerManager : MonoBehaviour
         LayerMask mask = blockedMask.value != 0 ? blockedMask
                        : PathGrid.Instance != null ? PathGrid.Instance.ObstacleMask : default;
         Bounds b = area.bounds;
+        Vector2? insideFallback = null;
 
         for (int i = 0; i < maxTries; i++)
         {
             Vector2 p = new(UnityEngine.Random.Range(b.min.x, b.max.x), UnityEngine.Random.Range(b.min.y, b.max.y));
             if (!area.OverlapPoint(p)) continue; // rơi vào góc khung bao nhưng ngoài hình thật
+            insideFallback ??= p;                // nhớ điểm đầu tiên nằm trong vùng, để dự phòng
             if (mask.value == 0 || Physics2D.OverlapCircle(p, clearRadius, mask) == null) return p;
         }
-        return spawner.SpawnPosition;
+
+        if (insideFallback.HasValue) return insideFallback.Value;
+        // Không bốc trúng điểm nào trong vùng (vùng quá mảnh): lấy điểm của vùng gần điểm spawn cố định nhất
+        Debug.LogWarning($"[SpawnerManager] Không chọn được điểm trong vùng của '{spawner.name}', dùng điểm sát mép vùng", spawner);
+        return area.ClosestPoint(spawner.SpawnPosition);
     }
 
     /// <summary>Hồi sinh sau delay giây. Gọi được cả khi đối tượng đã SetActive(false).</summary>

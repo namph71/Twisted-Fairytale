@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8144376790374741216}
   - component: {fileID: 5510798816870945660}
   - component: {fileID: 5792377348468365722}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -147,7 +147,7 @@ GameObject:
   - component: {fileID: 5084353407721865012}
   - component: {fileID: 489219723417136415}
   - component: {fileID: 4382602267067254432}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Line
   m_TagString: Untagged
   m_Icon: {fileID: 0}

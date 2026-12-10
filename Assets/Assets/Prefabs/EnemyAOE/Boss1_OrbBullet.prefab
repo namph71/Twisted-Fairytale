@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5360573867548715492}
   - component: {fileID: 2069564015980190787}
   - component: {fileID: 7237338315336967838}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Boss1_OrbBullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50,6 +50,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Damage: 3
   ExplodeEffect: {fileID: 1444128857353730, guid: d2751e617f2191a4da790e7429534835, type: 3}
+  reflectedDamageOverride: 0
+  restoreStaminaOnFragmentBlock: 0
+  eyeExplosionDamage: 0
+  eyeExplosionRadius: 3
+  chargedEyeWindup: 0
   Speed: 35
   TurnSpeed: 180
   isoYScale: 0.615
@@ -246,9 +251,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 141848367164640127}
     m_Modifications:
+    - target: {fileID: 1108205603613676, guid: 73d9f4ee08774eb49bec9a482d3873b0, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1723184530847978, guid: 73d9f4ee08774eb49bec9a482d3873b0, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 1887154481864212, guid: 73d9f4ee08774eb49bec9a482d3873b0, type: 3}
       propertyPath: m_Name
       value: FireballSharpMissileBlue
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887154481864212, guid: 73d9f4ee08774eb49bec9a482d3873b0, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1994040346946204, guid: 73d9f4ee08774eb49bec9a482d3873b0, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 4591887381545258, guid: 73d9f4ee08774eb49bec9a482d3873b0, type: 3}
       propertyPath: m_LocalScale.x

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8854308942033788334}
   - component: {fileID: 380195540754590322}
   - component: {fileID: 817790190645195632}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Circle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4902,7 +4902,7 @@ GameObject:
   - component: {fileID: 3567417058965419606}
   - component: {fileID: 7691004390205475705}
   - component: {fileID: 7286404369797911398}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Guard1_Spike
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4980,7 +4980,7 @@ GameObject:
   - component: {fileID: 8850608866005029581}
   - component: {fileID: 6859808102273537127}
   - component: {fileID: 3806557686239965835}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: HitBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5136,6 +5136,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Crystals crossfade
       objectReference: {fileID: 0}
+    - target: {fileID: 176822597162087251, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 519298826972395001, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
       propertyPath: startDelay.scalar
       value: 1.5
@@ -5160,9 +5164,17 @@ PrefabInstance:
       propertyPath: InitialModule.startLifetime.minScalar
       value: 1.5
       objectReference: {fileID: 0}
+    - target: {fileID: 851939861782742427, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 1021139125272174628, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
       propertyPath: m_SortingOrder
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1050493830772447075, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1215030772492927087, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
       propertyPath: startDelay.scalar
@@ -5203,6 +5215,10 @@ PrefabInstance:
     - target: {fileID: 1346777992046549538, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
       propertyPath: InitialModule.startColor.maxColor.r
       value: 0.5294118
+      objectReference: {fileID: 0}
+    - target: {fileID: 2022328993829292886, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 2113731745083094130, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
       propertyPath: m_SortingOrder
@@ -5256,6 +5272,10 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 3103622091392389050, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 3215338325743728992, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
       propertyPath: m_SortingOrder
       value: 8
@@ -5280,6 +5300,10 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 4736318331478346741, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 5358780709673032948, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.5
@@ -5287,6 +5311,10 @@ PrefabInstance:
     - target: {fileID: 5358780709673032948, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
       propertyPath: m_LocalScale.y
       value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5570310291354507532, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5636531294136567838, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
       propertyPath: m_SortingOrder
@@ -5319,6 +5347,14 @@ PrefabInstance:
     - target: {fileID: 6008575118813134781, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
       propertyPath: InitialModule.startColor.maxColor.r
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7027463057630174188, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7400627041377629831, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8049365380948186837, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
       propertyPath: startDelay.scalar
@@ -5380,9 +5416,17 @@ PrefabInstance:
       propertyPath: InitialModule.startLifetime.minScalar
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 8415446990068764118, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 8432586971973938266, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
       propertyPath: m_SortingOrder
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8443669331325262472, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8472979306410876238, guid: 46009f57772e5e743bec9df57a49ed66, type: 3}
       propertyPath: startDelay.scalar
