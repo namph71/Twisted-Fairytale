@@ -1,29 +1,20 @@
-﻿using System.Collections;
 using UnityEngine;
 
-/// <summary>
-/// Gắn lên boss cuối.
-/// - Distorted: boss chết (bị tắt) thì báo StoryManager chuyển sang góc nhìn thật.
-/// - TrueStory: boss đã thành companion, tự tắt mỗi khi bị bật lên.
-/// - Finished: boss xuất hiện và hồi sinh bình thường như mọi enemy khác.
-/// </summary>
+/// <summary>Mở góc nhìn thật sau khi boss cuối Map 1 kết thúc hoạt ảnh chết.</summary>
 public class ActivateTrueStory : MonoBehaviour
 {
-    private static bool isQuitting;
+    private BaseEnemy boss;
 
     private void Awake()
     {
-        Application.quitting += () => isQuitting = true;
+        boss = GetComponent<BaseEnemy>();
+        boss.DeathFinished += OnBossDefeated;
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
-        // Thoát game, đổi scene: bỏ qua. Chỉ ở Distorted thì boss chết mới mở góc nhìn thật
-        if (isQuitting || !gameObject.scene.isLoaded) return;
-        if (StoryManager.Instance == null || StoryManager.Instance.Phase != StoryPhase.Distorted) return;
-        StoryManager.Instance.EnterTrueStory();
+        if (boss != null) boss.DeathFinished -= OnBossDefeated;
     }
 
-    private static bool IsTrueStory =>
-        StoryManager.Instance != null && StoryManager.Instance.Phase == StoryPhase.TrueStory;
+    private void OnBossDefeated() => StoryManager.Instance?.EnterTrueStory();
 }

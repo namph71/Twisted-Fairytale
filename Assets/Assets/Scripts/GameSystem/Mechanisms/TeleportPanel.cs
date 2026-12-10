@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -9,6 +10,7 @@ public class TeleportPanel : MonoBehaviour
     public GameObject panel;
     public TextMeshProUGUI nameText;   // chữ của ChosenMilestone
     public GameObject teleportButton;  // kéo nút Teleport vào
+    [SerializeField] private LoadingScreen.Artwork loadingArtwork;
 
     private readonly List<Milestone> available = new();
     private int index;
@@ -57,9 +59,24 @@ public class TeleportPanel : MonoBehaviour
 
     public void Teleport()
     {
-        MilestoneManager.Instance.TeleportTo(available[index]);
-        PlayerController.Instance.CameraPreview = null;
-        SoundManager.Instance.PlaySFX(SoundManager.Instance.TeleportSound);
+        if (LoadingScreen.IsVisible || available.Count == 0) return;
+        StartCoroutine(TeleportWithLoading(available[index]));
+    }
+
+    private IEnumerator TeleportWithLoading(Milestone destination)
+    {
+        PlayerController.Instance.EndPerfectDodgeSlowMotion();
+        float previousTimeScale = Time.timeScale;
+        Time.timeScale = 0f;
+
+        yield return LoadingScreen.Run(transform, loadingArtwork, () =>
+        {
+            MilestoneManager.Instance.TeleportTo(destination);
+            PlayerController.Instance.CameraPreview = null;
+            SoundManager.Instance.PlaySFX(SoundManager.Instance.TeleportSound);
+        });
+
+        Time.timeScale = previousTimeScale;
         panel.SetActive(false);
     }
 

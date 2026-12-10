@@ -36,6 +36,7 @@ public class HomingProjectile : MonoBehaviour
     private bool isFragment;
     private float fragmentArmedAt;
     private bool reflected;
+    private BaseEnemy attackBoss;
     private float expiresAt;
     private Collider2D returnCollider;
     [Header("Xoay sprite theo hướng bay")]
@@ -87,6 +88,8 @@ public class HomingProjectile : MonoBehaviour
         Source = source;
         Target = target;
         this.knockbackOnHit = knockbackOnHit;
+        attackBoss = source != null ? source.GetComponent<BaseEnemy>() : null;
+        attackBoss?.TrackAttack(gameObject);
     }
 
     public void MakeUnblockable()
@@ -245,6 +248,7 @@ public class HomingProjectile : MonoBehaviour
         {
             GameObject explode = Instantiate(ExplodeEffect, position ?? transform.position, Quaternion.identity);
             explode.transform.localScale = transform.localScale;
+            attackBoss?.TrackAttack(explode);
             Destroy(explode, 1f);
         }
         Destroy(gameObject);
@@ -262,6 +266,8 @@ public class HomingProjectile : MonoBehaviour
             Vector3 offset = IsoDirection.ToIso(direction, isoYScale) * 0.6f;
             HomingProjectile fragment = Instantiate(this, transform.position + offset, transform.rotation);
             fragment.Init(Source, Target, knockbackOnHit);
+            fragment.attackBoss = attackBoss;
+            attackBoss?.TrackAttack(fragment.gameObject);
             fragment.isFragment = true;
             fragment.dir = direction;
             fragment.fragmentArmedAt = Time.time + 0.12f;

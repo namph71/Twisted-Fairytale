@@ -76,7 +76,11 @@ public class FeatherFang : BaseBossAbility
         enemy.TryGetComponent(out CapsuleCollider2D hurtbox);
         GameObject bolt = counterLightning != null
             ? Instantiate(counterLightning, position, Quaternion.identity) : null;
-        if (bolt != null) Destroy(bolt, 2f);
+        if (bolt != null)
+        {
+            enemy.TrackAttack(bolt);
+            Destroy(bolt, 2f);
+        }
 
         const float speed = 60f;
         while (enemy != null && !enemy.IsDead)

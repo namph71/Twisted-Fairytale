@@ -26,6 +26,16 @@ public class Puzzle
 [DefaultExecutionOrder(-120)]
 public class StoryManager : MonoBehaviour
 {
+    [Serializable]
+    private class BossImages
+    {
+        public BaseEnemy Boss;
+        public Texture2D Enter;
+        public Texture2D Defeated;
+        [NonSerialized] public bool EnterShown;
+        [NonSerialized] public bool DefeatedShown;
+    }
+
     internal const string FinalArenaScene = "Map 3";
     public static StoryManager Instance { get; private set; }
 
@@ -37,7 +47,7 @@ public class StoryManager : MonoBehaviour
     [SerializeField] private Transform FinalArenaEntrance;
     [SerializeField, Min(0.1f)] private float FinalArenaEntranceRadius = 4f;
     [Tooltip("Chờ bao lâu sau khi hạ boss mới bắt đầu cutscene")]
-    [SerializeField] private float DelayBeforeCutscene = 5f;
+    [SerializeField] private float DelayBeforeCutscene = 3f;
 
     [Header("Puzzle (đăng ký toàn bộ puzzle trong scene)")]
     [SerializeField] private List<Puzzle> Puzzles = new List<Puzzle>();
@@ -49,6 +59,23 @@ public class StoryManager : MonoBehaviour
     [TextArea][SerializeField] private string[] DialogueLines;
     [SerializeField] private float FadeDuration = 1f;
     [SerializeField] private float LineDuration = 2.5f;
+    [SerializeField] private BossImages[] bossImages;
+    [SerializeField] private Texture2D[] finalBossEntranceImages;
+    [SerializeField] private Texture2D[] finalBossDefeatedImages;
+    [SerializeField] private Texture2D finalArenaEntranceImage;
+    [SerializeField] private LoadingScreen.Artwork loadingArtwork;
+    [SerializeField, Min(0f)] private float bossImageDuration = 3f;
+
+    // Zero-based positions of images 12–15 and 19–21 in the Boss 1 sequence.
+    private static readonly int[] FinalBossAutomaticFrames = { 0, 1, 2, 3, 7, 8, 9 };
+    private readonly Queue<IEnumerator> pendingBossImages = new();
+    private int bossesFinishingAttacks;
+    private bool finalBossEntranceShown;
+    private bool leftFinalArenaEntrance;
+    private float timeScaleBeforeBossImages;
+    private bool IsPlayingBossImages { get; set; }
+    internal bool BlocksPlayerInput => IsPlayingBossImages || FinalArena.IsPlayingEnding ||
+        (IsPlayingCutscene && Time.timeScale == 0f);
 
     [Header("Enemy ở góc nhìn thật (không hồi sinh, phải giải thoát hết)")]
     [SerializeField] private BaseEnemy[] Map1Guardians;
@@ -101,7 +128,8 @@ public class StoryManager : MonoBehaviour
         // Đã sang Map 3 mà chưa hạ boss cuối: vào game là đưa thẳng tới Map 3, không phải giải cứu lại
         if (ShouldGoToFinalArena())
         {
-            SceneManager.LoadScene(FinalArenaScene);
+            IsPlayingCutscene = true;
+            StartCoroutine(LoadingScreen.LoadScene(transform, loadingArtwork, FinalArenaScene));
             return;
         }
         Phase = Data != null ? (StoryPhase)Data.StoryPhase : StoryPhase.Distorted;
@@ -119,6 +147,8 @@ public class StoryManager : MonoBehaviour
         SceneManager.GetActiveScene().name != FinalArenaScene;
     private void Start()
     {
+        RangeDetection.PlayerDetected += OnBossDetected;
+
         // Góc nhìn thật: dựng lại các enemy chưa được giải thoát
         if (Phase == StoryPhase.TrueStory)
         {
@@ -134,20 +164,95 @@ public class StoryManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        RangeDetection.PlayerDetected -= OnBossDetected;
+        if (IsPlayingBossImages) Time.timeScale = timeScaleBeforeBossImages;
         if (Instance == this) Instance = null;
+    }
+
+    private void OnBossDetected(BaseEnemy boss, string displayName)
+    {
+        if (boss == FinalBoss && Phase == StoryPhase.Distorted &&
+            !finalBossEntranceShown && finalBossEntranceImages?.Length > 0)
+        {
+            finalBossEntranceShown = true;
+            QueueBossImages(ImageCutscene.Play(transform, finalBossEntranceImages, bossImageDuration,
+                automaticFrameIndices: FinalBossAutomaticFrames));
+            return;
+        }
+
+        ShowBossImage(boss, defeated: false);
+    }
+
+    internal void OnBossDeathFinished(BaseEnemy boss) => ShowBossImage(boss, defeated: true);
+
+    private void ShowBossImage(BaseEnemy boss, bool defeated)
+    {
+        if (bossImages == null || !gameObject.scene.isLoaded) return;
+        if (Phase != StoryPhase.Distorted &&
+            (Phase != StoryPhase.TrueStory || !defeated || !Contains(Guardians, boss))) return;
+
+        foreach (BossImages entry in bossImages)
+        {
+            if (entry.Boss != boss) continue;
+            Texture2D image = defeated ? entry.Defeated : entry.Enter;
+            if (image == null || (defeated ? entry.DefeatedShown : entry.EnterShown)) return;
+
+            if (defeated) entry.DefeatedShown = true;
+            else entry.EnterShown = true;
+
+            if (defeated) StartCoroutine(PlayDefeatImageAfterAttacks(boss, image));
+            else QueueBossImages(ImageCutscene.Play(transform, new[] { image }, bossImageDuration));
+            return;
+        }
+    }
+
+    private IEnumerator PlayDefeatImageAfterAttacks(BaseEnemy boss, Texture2D image)
+    {
+        bossesFinishingAttacks++;
+        yield return boss.WaitForAttacksToFinish();
+        bossesFinishingAttacks--;
+        QueueBossImages(ImageCutscene.Play(transform, new[] { image }, bossImageDuration));
+    }
+
+    private void QueueBossImages(IEnumerator sequence)
+    {
+        pendingBossImages.Enqueue(sequence);
+        if (!IsPlayingBossImages) StartCoroutine(PlayBossImages());
+    }
+
+    private IEnumerator PlayBossImages()
+    {
+        IsPlayingBossImages = true;
+        PlayerController.Instance?.EndPerfectDodgeSlowMotion();
+        timeScaleBeforeBossImages = Time.timeScale;
+        Time.timeScale = 0f;
+
+        while (pendingBossImages.Count > 0)
+            yield return pendingBossImages.Dequeue();
+
+        Time.timeScale = timeScaleBeforeBossImages;
+        IsPlayingBossImages = false;
     }
 
     private void Update()
     {
-        bool isReturningThroughMap2 = Phase == StoryPhase.TrueStory ||
-            (Phase == StoryPhase.Finished && Data?.ReachedFinalArena == false);
-        if (!isReturningThroughMap2 || IsPlayingCutscene || FinalArenaEntrance == null) return;
+        bool isReturningThroughMap2 = Phase == StoryPhase.TrueStory || Phase == StoryPhase.Finished;
+        if (!isReturningThroughMap2 || IsPlayingCutscene || IsPlayingBossImages || bossesFinishingAttacks > 0 ||
+            LoadingScreen.IsVisible || FinalArenaEntrance == null) return;
 
         var player = PlayerController.Instance;
         if (player == null || player.IsDead) return;
 
         Vector2 offset = player.Rb.position - (Vector2)FinalArenaEntrance.position;
-        if (offset.sqrMagnitude <= FinalArenaEntranceRadius * FinalArenaEntranceRadius)
+        bool outsideEntrance = offset.sqrMagnitude > FinalArenaEntranceRadius * FinalArenaEntranceRadius;
+        if (outsideEntrance)
+        {
+            leftFinalArenaEntrance = true;
+            return;
+        }
+
+        // Continue places the player at this checkpoint. Let them walk away before re-entering.
+        if (Phase != StoryPhase.Finished || leftFinalArenaEntrance)
             StartCoroutine(EnterFinalArena());
     }
 
@@ -156,7 +261,6 @@ public class StoryManager : MonoBehaviour
         IsPlayingCutscene = true;
         if (Data != null)
         {
-            Data.StoryPhase = (int)StoryPhase.TrueStory;
             Data.ReachedFinalArena = true;
             if (Data.HasStarDrop)
                 StarManager.Instance.PickUpStars(Data.DroppedStars, Data.DroppedHalfStarsLeft);
@@ -172,8 +276,11 @@ public class StoryManager : MonoBehaviour
             yield return BlackScreen.DOFade(1f, FadeDuration).SetUpdate(true).WaitForCompletion();
         }
 
+        if (Phase == StoryPhase.TrueStory && finalArenaEntranceImage != null)
+            yield return ImageCutscene.Play(transform, new[] { finalArenaEntranceImage }, bossImageDuration);
+
         Time.timeScale = 1f;
-        SceneManager.LoadScene(FinalArenaScene);
+        yield return LoadingScreen.LoadScene(transform, loadingArtwork, FinalArenaScene);
     }
     private void ApplyWorld()
     {
@@ -238,11 +345,13 @@ public class StoryManager : MonoBehaviour
 
     /// <summary>
     /// PlayerController.GetRespawnPosition hỏi hàm này trước.
-    /// Chỉ ở góc nhìn thật: luôn hồi sinh ở cuối map. Finished: về vị trí ban đầu như bình thường.
+    /// Góc nhìn thật và đấu trường cuối dùng điểm hồi sinh riêng.
     /// </summary>
     public bool TryGetSpawnOverride(out Vector2 position)
     {
-        if (Phase == StoryPhase.TrueStory && TrueStorySpawnPoint != null)
+        bool usesStorySpawn = Phase == StoryPhase.TrueStory ||
+            (Phase == StoryPhase.Finished && gameObject.scene.name == FinalArenaScene);
+        if (usesStorySpawn && TrueStorySpawnPoint != null)
         {
             position = TrueStorySpawnPoint.position;
             return true;
@@ -429,18 +538,20 @@ public class StoryManager : MonoBehaviour
     private IEnumerator TrueStoryCutscene()
     {
         IsPlayingCutscene = true;
+        while (IsPlayingBossImages) yield return null;
 
         // Lưu ngay từ đầu: lỡ người chơi tắt game giữa chừng thì lần sau vẫn ở góc nhìn thật
         SetPhase(StoryPhase.TrueStory);
         // Cho người chơi nhìn boss gục ngã vài giây trước khi màn đen phủ xuống
         yield return new WaitForSeconds(DelayBeforeCutscene);
+        if (FinalBoss != null) yield return FinalBoss.WaitForAttacksToFinish();
 
+        PlayerController.Instance?.EndPerfectDodgeSlowMotion();
         float oldTimeScale = Time.timeScale;
         Time.timeScale = 0f; // dừng mọi thứ trong lúc cutscene, tween và chờ đều chạy theo giờ thật
 
         // Object UI có thể đang tắt sẵn trong scene: bật lên cho cutscene
         if (BlackScreen != null) { BlackScreen.alpha = 0f; BlackScreen.gameObject.SetActive(true); }
-        if (DialogueText != null) { DialogueText.text = ""; DialogueText.gameObject.SetActive(true); }
 
         // 1. Màn đen phủ xuống
         if (BlackScreen != null)
@@ -449,13 +560,14 @@ public class StoryManager : MonoBehaviour
             yield return BlackScreen.DOFade(1f, FadeDuration).SetUpdate(true).WaitForCompletion();
         }
 
-        // 2. Đổi map khi màn hình đang đen
-        ApplyWorld();
-        ApplyPuzzles();
-
-        // 3. Từng câu thoại hiện lên rồi mờ đi
-        if (DialogueText != null && DialogueLines != null)
+        // Hiện ảnh trước khi đổi sang bản đồ thật.
+        if (finalBossDefeatedImages?.Length > 0)
         {
+            yield return ImageCutscene.Play(transform, finalBossDefeatedImages, bossImageDuration);
+        }
+        else if (DialogueText != null && DialogueLines?.Length > 0)
+        {
+            DialogueText.gameObject.SetActive(true);
             foreach (string line in DialogueLines)
             {
                 DialogueText.text = line;
@@ -467,15 +579,19 @@ public class StoryManager : MonoBehaviour
             DialogueText.text = "";
         }
 
-        // 4. Màn đen tan ra, map thật hiện lên
+        yield return LoadingScreen.Run(transform, loadingArtwork, () =>
+        {
+            ApplyWorld();
+            ApplyPuzzles();
+            SpawnGuardians();
+        });
+
+        // Màn đen tan ra, map thật hiện lên
         if (BlackScreen != null)
         {
             yield return BlackScreen.DOFade(0f, FadeDuration).SetUpdate(true).WaitForCompletion();
             BlackScreen.blocksRaycasts = false;
         }
-
-        // 5. Đưa các Guardian vào trận với máu thức tỉnh
-        SpawnGuardians();
 
         // Trả UI về trạng thái tắt như ban đầu
         if (DialogueText != null) DialogueText.gameObject.SetActive(false);

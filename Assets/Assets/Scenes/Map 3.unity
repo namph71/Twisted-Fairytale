@@ -21647,6 +21647,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   boss: {fileID: 8000000247}
   fade: {fileID: 42369142}
+  endingImages:
+  - {fileID: 2800000, guid: 9d072bed6c62c461096ac82daf66702a, type: 3}
+  - {fileID: 2800000, guid: da38eaebe262c408487962a6b091a4d8, type: 3}
+  - {fileID: 2800000, guid: 0d6504b38c16c4f2e92abe992aefe6a6, type: 3}
+  - {fileID: 2800000, guid: 9e045c114ab384534b697175cd196206, type: 3}
 --- !u!1 &1329155639
 GameObject:
   m_ObjectHideFlags: 0

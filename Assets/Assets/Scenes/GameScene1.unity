@@ -14314,6 +14314,12 @@ MonoBehaviour:
   isoYScale: 0.5
   skinWidth: 0.02
   drawPath: 1
+  wander: 1
+  wanderRadius: 2.5
+  wanderSpeedMultiplier: 0.5
+  wanderPauseMin: 1
+  wanderPauseMax: 3
+  wanderGiveUpTime: 4
 --- !u!70 &131683342
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -14448,6 +14454,8 @@ MonoBehaviour:
     m_Bits: 64
   homeSpawner: {fileID: 0}
   deathAnimationTime: 0
+  storySaveId: 
+  legacyStorySaveIds: []
 --- !u!1 &131789280
 GameObject:
   m_ObjectHideFlags: 0
@@ -33392,6 +33400,8 @@ MonoBehaviour:
     m_Bits: 64
   homeSpawner: {fileID: 0}
   deathAnimationTime: 0
+  storySaveId: 
+  legacyStorySaveIds: []
 --- !u!114 &302149450
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33411,6 +33421,7 @@ MonoBehaviour:
   radius: 12
   isometricYScale: 0.5
   earthSprite: {fileID: 21300000, guid: faefd769039d6410baa5f7fecfabf583, type: 3}
+  earthColor: {r: 1, g: 1, b: 1, a: 1}
   earthImpactSound: {fileID: 8300000, guid: f9ccdb916ca1dea4ea6ecbdd7dc4d9f9, type: 3}
   landingDelay: 0.9
   eyePrefab: {fileID: 3147240249408640287, guid: 5f164b9a43bbd4aa49d8e0ab9fe05e38, type: 3}
@@ -33481,6 +33492,9 @@ MonoBehaviour:
   warnPulseAlpha: 0.18
   warnPulseSpeed: 0.2
   brightRedRings: 1
+  ringGlowColor: {r: 2.1, g: 0.12, b: 0.08, a: 1}
+  ringGlowFallbackColor: {r: 1, g: 0.1, b: 0.07, a: 1}
+  ringGlowFlashColor: {r: 1, g: 0.55, b: 0.45, a: 1}
   activeDuration: 0.6
   flashColor: {r: 1, g: 1, b: 1, a: 1}
   flashDuration: 0.15
@@ -37549,6 +37563,8 @@ MonoBehaviour:
   FalseMap: {fileID: 1174478017}
   TrueMap: {fileID: 1832624912}
   TrueStorySpawnPoint: {fileID: 343371577}
+  FinalArenaEntrance: {fileID: 0}
+  FinalArenaEntranceRadius: 4
   DelayBeforeCutscene: 5
   Puzzles:
   - Data: {fileID: 11400000, guid: 34ddb0bbac99e4d4fac627f5215e969c, type: 2}
@@ -37600,6 +37616,8 @@ MonoBehaviour:
   - {fileID: 1767236094}
   - {fileID: 1274476269}
   - {fileID: 2091612667}
+  Map1OtherEnemies: []
+  Map2OtherEnemies: []
   FreeProgressMessage: Free the Guardians ({freed}/{total})
   RemainingMessage: The corruption lingers... ({left} creatures remain)
   FinalBoss: {fileID: 2113966167}
@@ -73793,7 +73811,7 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 14.05, y: 13.24}
+    oldSize: {x: 12.23, y: 12.89}
     newSize: {x: 14.05, y: 13.24}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -74988,8 +75006,8 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 23
-  m_Sprite: {fileID: 21300000, guid: ff8069e5fbb344232b3b3afc98ee202f, type: 3}
+  m_SortingOrder: 21
+  m_Sprite: {fileID: 21300000, guid: 7b0c0c64f25c34977a4480e99d94ef7c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -81129,6 +81147,9 @@ MonoBehaviour:
   id: guard1
   displayName: Oathbound Trail
   unlockedByDefault: 0
+  spriteRenderer: {fileID: 0}
+  distortedSprite: {fileID: 0}
+  trueSprite: {fileID: 0}
 --- !u!212 &806147084
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -111000,6 +111021,9 @@ MonoBehaviour:
   id: guard3
   displayName: Spirit Passage
   unlockedByDefault: 0
+  spriteRenderer: {fileID: 0}
+  distortedSprite: {fileID: 0}
+  trueSprite: {fileID: 0}
 --- !u!212 &1077536490
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -114479,6 +114503,8 @@ MonoBehaviour:
     m_Bits: 64
   homeSpawner: {fileID: 0}
   deathAnimationTime: 0
+  storySaveId: 
+  legacyStorySaveIds: []
 --- !u!114 &1109364695
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -126119,6 +126145,9 @@ MonoBehaviour:
   id: start
   displayName: Moonwhisper Vale
   unlockedByDefault: 1
+  spriteRenderer: {fileID: 0}
+  distortedSprite: {fileID: 0}
+  trueSprite: {fileID: 0}
 --- !u!212 &1239173080
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -130211,7 +130240,7 @@ SpriteRenderer:
   m_Size: {x: 7.55, y: 8.95}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &1289926195
@@ -160400,7 +160429,7 @@ SpriteRenderer:
   m_Size: {x: 7.55, y: 8.95}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &1602433011
@@ -178034,6 +178063,9 @@ MonoBehaviour:
   id: guard2
   displayName: Silvermoon Path
   unlockedByDefault: 0
+  spriteRenderer: {fileID: 0}
+  distortedSprite: {fileID: 0}
+  trueSprite: {fileID: 0}
 --- !u!212 &1787274700
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -204887,6 +204919,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   prettyPrint: 1
   autoSaveOnQuit: 1
+  persistToDisk: 1
 --- !u!1 &2092141315
 GameObject:
   m_ObjectHideFlags: 0
@@ -207848,6 +207881,9 @@ MonoBehaviour:
   warnPulseAlpha: 0.12
   warnPulseSpeed: 0.15
   brightRedRings: 0
+  ringGlowColor: {r: 2.1, g: 0.12, b: 0.08, a: 1}
+  ringGlowFallbackColor: {r: 1, g: 0.1, b: 0.07, a: 1}
+  ringGlowFlashColor: {r: 1, g: 0.55, b: 0.45, a: 1}
   activeDuration: 0.6
   flashColor: {r: 0.57, g: 0.98, b: 1, a: 1}
   flashDuration: 0.08
@@ -207889,6 +207925,8 @@ MonoBehaviour:
   - {fileID: 1013599272}
   - {fileID: 1083246839}
   - {fileID: 2029794469}
+  shadowSword: {fileID: 0}
+  shadowEffectMaterial: {fileID: 0}
 --- !u!114 &2113966166
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207921,6 +207959,8 @@ MonoBehaviour:
     m_Bits: 64
   homeSpawner: {fileID: 0}
   deathAnimationTime: 0
+  storySaveId: 
+  legacyStorySaveIds: []
 --- !u!114 &2113966168
 MonoBehaviour:
   m_ObjectHideFlags: 0

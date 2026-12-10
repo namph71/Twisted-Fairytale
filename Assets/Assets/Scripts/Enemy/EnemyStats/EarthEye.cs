@@ -52,6 +52,7 @@ public sealed class EarthEye : MonoBehaviour, IDamageable, IHealth
         {
             var effect = Instantiate(explosion, center, Quaternion.identity);
             effect.transform.localScale = effectScale;
+            Boss.TrackAttack(effect);
             Destroy(effect, 1f);
         }
         SoundManager.Instance?.PlaySFX(zoneExplosionSound);

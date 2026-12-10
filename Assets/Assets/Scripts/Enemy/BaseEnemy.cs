@@ -41,6 +41,28 @@ public class BaseEnemy : MonoBehaviour, IRespawnable
     private Coroutine deathRoutine;
     private bool deathFinished = true;
     private readonly List<Collider2D> disabledColliders = new List<Collider2D>();
+    private readonly HashSet<GameObject> spawnedAttacks = new();
+
+    internal void TrackAttack(GameObject attack)
+    {
+        if (attack == null || attack.transform.IsChildOf(transform)) return;
+        spawnedAttacks.RemoveWhere(AttackHasFinished);
+        spawnedAttacks.Add(attack);
+    }
+
+    internal IEnumerator WaitForAttacksToFinish()
+    {
+        // Let OnDisable cleanup and Destroy calls from the death frame run first.
+        yield return null;
+        spawnedAttacks.RemoveWhere(AttackHasFinished);
+        while (spawnedAttacks.Count > 0)
+        {
+            yield return null;
+            spawnedAttacks.RemoveWhere(AttackHasFinished);
+        }
+    }
+
+    private static bool AttackHasFinished(GameObject attack) => attack == null || !attack.activeInHierarchy;
 
     // ===== IRespawnable =====
     public bool IsDead { get; protected set; }
@@ -107,6 +129,7 @@ public class BaseEnemy : MonoBehaviour, IRespawnable
         if (TryGetComponent(out EnemyCorpse corpse)) corpse.Show(finalDeath: true);
         gameObject.SetActive(false);
         DeathFinished?.Invoke();
+        StoryManager.Instance?.OnBossDeathFinished(this);
     }
 
     public virtual void Respawn(Vector2 position)

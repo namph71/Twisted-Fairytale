@@ -25,7 +25,7 @@ public class BaseBossAbility : MonoBehaviour
 
     /// <summary>Kiểm tra giai đoạn câu chuyện và thời gian chờ sau khi phát hiện mục tiêu.</summary>
     protected bool CanUse =>
-        enemy.IsAttackDelayComplete &&
+        !enemy.IsDead && enemy.IsAttackDelayComplete &&
         (!RequireAwaken || (StoryManager.Instance != null && StoryManager.Instance.Phase >= StoryPhase.TrueStory));
 
     protected virtual void Awake()

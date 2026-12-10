@@ -57,6 +57,8 @@ public class PlayerInputReader : MonoBehaviour
 
     private void Update()
     {
+        if (LoadingScreen.IsVisible || StoryManager.Instance?.BlocksPlayerInput == true) return;
+
         ReadMove();
         ReadMouseAttack();
 

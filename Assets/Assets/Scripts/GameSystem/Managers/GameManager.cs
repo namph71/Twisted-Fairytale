@@ -1,5 +1,5 @@
-﻿using UnityEngine;
-using UnityEngine.SceneManagement;
+﻿using System.Collections;
+using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
@@ -12,6 +12,22 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject WarningButton;
     [Tooltip("Tên scene chơi, phải khớp chính xác và có trong Build Settings")]
     [SerializeField] private string GameSceneName = "GameScene";
+    [SerializeField] private Texture2D[] openingImages;
+    [SerializeField, Min(0f)] private float openingImageDuration = 3f;
+    [SerializeField] private LoadingScreen.Artwork loadingArtwork;
+
+    private bool startingNewGame;
+
+#if UNITY_EDITOR
+    private static bool loadingNewGame;
+
+    internal static bool ConsumeNewGameStart()
+    {
+        bool isNewGame = loadingNewGame;
+        loadingNewGame = false;
+        return isNewGame;
+    }
+#endif
 
     public static GameManager Instance;
 
@@ -38,6 +54,8 @@ public class GameManager : MonoBehaviour
     // Xoá đè save cũ (chỉ 1 save duy nhất), tạo dữ liệu mới rồi vào game
     public void EnterNewGame()
     {
+        if (startingNewGame) return;
+
         // Nếu không có data, lập tức vào game mới
         if (SaveManager.Instance != null && !SaveManager.Instance.HasSave())
         {
@@ -51,19 +69,38 @@ public class GameManager : MonoBehaviour
     }
     public void NewGame()
     {
-        SaveManager.Instance?.ResetData();
+        if (startingNewGame) return;
+        startingNewGame = true;
+
         SoundManager.Instance.PlaySFX(SoundManager.Instance.StartNewGame);
-        SceneManager.LoadScene(GameSceneName);
+        StartCoroutine(PlayOpening());
+    }
+
+    private IEnumerator PlayOpening()
+    {
+        yield return ImageCutscene.Play(transform, openingImages, openingImageDuration,
+            initialBlackDuration: 2f, keepLastFrameUntilSceneExit: true);
+
+        SaveManager.Instance?.ResetData();
+#if UNITY_EDITOR
+        loadingNewGame = true;
+#endif
+        yield return LoadingScreen.LoadScene(transform, loadingArtwork, GameSceneName);
     }
     // Vào game với dữ liệu đang có
     public void PlayAgain()
     {
+        if (startingNewGame) return;
+        startingNewGame = true;
+
         var data = SaveManager.Instance?.Data;
         bool resumeFinalArena = data != null && data.ReachedFinalArena && data.StoryPhase == (int)StoryPhase.TrueStory;
-        SceneManager.LoadScene(resumeFinalArena ? StoryManager.FinalArenaScene : GameSceneName);
+        StartCoroutine(LoadingScreen.LoadScene(transform, loadingArtwork,
+            resumeFinalArena ? StoryManager.FinalArenaScene : GameSceneName));
     }
     public void QuitGame()
     {
+        if (startingNewGame) return;
         Application.Quit();
     }
 }

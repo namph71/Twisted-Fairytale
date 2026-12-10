@@ -7,6 +7,9 @@ public sealed class FinalArena : MonoBehaviour
 {
     [SerializeField] private BaseEnemy boss;
     [SerializeField] private CanvasGroup fade;
+    [SerializeField] private Texture2D[] endingImages;
+
+    internal static bool IsPlayingEnding { get; private set; }
 
     private void Awake()
     {
@@ -14,7 +17,13 @@ public sealed class FinalArena : MonoBehaviour
         boss.DeathFinished += OnBossDefeated;
     }
 
-    private void OnDestroy() => boss.DeathFinished -= OnBossDefeated;
+    private void OnDestroy()
+    {
+        boss.DeathFinished -= OnBossDefeated;
+        if (!IsPlayingEnding) return;
+        IsPlayingEnding = false;
+        Time.timeScale = 1f;
+    }
 
     private void OnBossDefeated()
     {
@@ -29,13 +38,18 @@ public sealed class FinalArena : MonoBehaviour
     private IEnumerator ReturnToMenu()
     {
         yield return new WaitForSecondsRealtime(3f);
+        yield return boss.WaitForAttacksToFinish();
+        PlayerController.Instance?.EndPerfectDodgeSlowMotion();
+        IsPlayingEnding = true;
         Time.timeScale = 0f;
         fade.transform.SetAsLastSibling();
         fade.gameObject.SetActive(true);
         fade.blocksRaycasts = true;
         yield return fade.DOFade(1f, 1f).SetUpdate(true).WaitForCompletion();
 
-        Time.timeScale = 1f;
+        yield return ImageCutscene.Play(transform, endingImages, 3f, keepLastFrameUntilSceneExit: true);
+
+        SaveManager.Instance?.Save();
         SceneManager.LoadScene("Menu");
     }
 }

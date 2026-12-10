@@ -41,6 +41,8 @@ public class HitDealer : MonoBehaviour
     public virtual void Init(GameObject owner, float damage, LayerMask hitMask, float lifetime)
     {
         Setup(owner, damage, hitMask);
+        if (owner != null && owner.TryGetComponent(out BaseEnemy enemy))
+            enemy.TrackAttack(gameObject);
         Destroy(gameObject, lifetime);
     }
 

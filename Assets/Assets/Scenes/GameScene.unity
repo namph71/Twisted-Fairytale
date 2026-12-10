@@ -35837,7 +35837,7 @@ MonoBehaviour:
   TrueStorySpawnPoint: {fileID: 115953861}
   FinalArenaEntrance: {fileID: 1123214121}
   FinalArenaEntranceRadius: 4
-  DelayBeforeCutscene: 5
+  DelayBeforeCutscene: 3
   Puzzles:
   - Data: {fileID: 11400000, guid: 34ddb0bbac99e4d4fac627f5215e969c, type: 2}
     PuzzleGroup: {fileID: 1442072017}
@@ -35847,14 +35847,52 @@ MonoBehaviour:
     PuzzleGroup: {fileID: 1086914606}
   BlackScreen: {fileID: 1258284502}
   DialogueText: {fileID: 1184629315}
-  DialogueLines:
-  - Why did you defeat me?
-  - Your world was not true. A false dimension unfolded the moment you were lost
-    in this book.
-  - Now the true dimension shall expand, as my power fades away.
-  - You have freed me, reader. Now free the other Guardians!
+  DialogueLines: []
   FadeDuration: 1
   LineDuration: 2.5
+  bossImages:
+  - Boss: {fileID: 2001845949}
+    Enter: {fileID: 2800000, guid: b1bc1c133516f45178d06e9d577a8c53, type: 3}
+    Defeated: {fileID: 2800000, guid: 07369cc4383954d288e65384e76b853d, type: 3}
+  - Boss: {fileID: 2079689476}
+    Enter: {fileID: 2800000, guid: 046306437f11d472abb7ff79a69058cb, type: 3}
+    Defeated: {fileID: 2800000, guid: ca064d71991074a73aa1a3bbe5a9c52e, type: 3}
+  - Boss: {fileID: 452919721}
+    Enter: {fileID: 2800000, guid: 61ee9e0deaf294bb397106eec4cde5d9, type: 3}
+    Defeated: {fileID: 2800000, guid: d3b6f48e997eb45b59d6cb4cdb9a9bcf, type: 3}
+  - Boss: {fileID: 1605257955}
+    Enter: {fileID: 0}
+    Defeated: {fileID: 2800000, guid: 15343d1cd6adf49ee9084fc8c98034c8, type: 3}
+  - Boss: {fileID: 1333301846}
+    Enter: {fileID: 0}
+    Defeated: {fileID: 2800000, guid: b774dc3d4c7994d2eaac4d9bd9837b80, type: 3}
+  - Boss: {fileID: 272558310}
+    Enter: {fileID: 0}
+    Defeated: {fileID: 2800000, guid: c1ab81c7b134d41ae83099aabf2ba8fd, type: 3}
+  finalBossEntranceImages:
+  - {fileID: 2800000, guid: 765e10d5f1cf84248858ba9bff6f0ccd, type: 3}
+  - {fileID: 2800000, guid: d48299e12ab934fd1bc7a9f17df9286a, type: 3}
+  - {fileID: 2800000, guid: eb8d8c96d0cf541a39bf42a61e960293, type: 3}
+  - {fileID: 2800000, guid: 0c70ca6158f8d4786829da1a45c49e57, type: 3}
+  - {fileID: 2800000, guid: 9128565aeaf2149d8a4129d7ae292713, type: 3}
+  - {fileID: 2800000, guid: af850ade3b6e34d93a24b0adcbc16020, type: 3}
+  - {fileID: 2800000, guid: 5f404f67609544ed992ef41fae2a2a2e, type: 3}
+  - {fileID: 2800000, guid: cc5bd0af849a6464c89fe05897896db8, type: 3}
+  - {fileID: 2800000, guid: 8e3af4281518b46b88fe615051fe2957, type: 3}
+  - {fileID: 2800000, guid: 3829c8984ac654113bbc89685082bcfa, type: 3}
+  - {fileID: 2800000, guid: 57ceecb8f8d244390990e57fd5288867, type: 3}
+  finalBossDefeatedImages:
+  - {fileID: 2800000, guid: 350b81d1ecc1a4b95825f7099ce23370, type: 3}
+  - {fileID: 2800000, guid: ea68017e7fa3f4e05a7b526cf0456ab6, type: 3}
+  - {fileID: 2800000, guid: fd42b58e695e949caaabf56318998be1, type: 3}
+  finalArenaEntranceImage: {fileID: 2800000, guid: 7c78830e4f72e47cdac15eeb36961930, type: 3}
+  loadingArtwork:
+    Background: {fileID: 2800000, guid: 17f15d73147df4e86bc25bc2ba9e9979, type: 3}
+    ProgressImages:
+    - {fileID: 2800000, guid: 6adf2b69f2ea043888b7baa1c17a341a, type: 3}
+    - {fileID: 2800000, guid: 3f8d1ee91c42142fdb327b7175f5c1bc, type: 3}
+    - {fileID: 2800000, guid: 1fd89ef7a8c1e42778ac1c03fad456f2, type: 3}
+  bossImageDuration: 3
   Map1Guardians:
   - {fileID: 2001845949}
   - {fileID: 2079689476}
@@ -38176,7 +38214,7 @@ Transform:
   m_GameObject: {fileID: 135560498}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalPosition: {x: 0, y: 1.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -291420,6 +291458,12 @@ MonoBehaviour:
   panel: {fileID: 107499036}
   nameText: {fileID: 1226354964}
   teleportButton: {fileID: 196375754}
+  loadingArtwork:
+    Background: {fileID: 2800000, guid: 17f15d73147df4e86bc25bc2ba9e9979, type: 3}
+    ProgressImages:
+    - {fileID: 2800000, guid: 6adf2b69f2ea043888b7baa1c17a341a, type: 3}
+    - {fileID: 2800000, guid: 3f8d1ee91c42142fdb327b7175f5c1bc, type: 3}
+    - {fileID: 2800000, guid: 1fd89ef7a8c1e42778ac1c03fad456f2, type: 3}
 --- !u!1 &1316342084
 GameObject:
   m_ObjectHideFlags: 0

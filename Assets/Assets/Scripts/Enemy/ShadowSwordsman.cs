@@ -199,6 +199,7 @@ public sealed class ShadowSwordsman : MonoBehaviour
         TintAttack(hit.gameObject);
 
         if (!ultimate) return;
+        boss.TrackAttack(hit.gameObject);
         ultimateEffect = hit;
         if (hit.TryGetComponent(out MovingProjectile projectile))
             projectile.Launch(aimedDirection, movement.IsoYScale);

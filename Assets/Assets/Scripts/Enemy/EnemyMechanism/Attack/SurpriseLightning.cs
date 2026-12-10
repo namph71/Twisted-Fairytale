@@ -145,6 +145,8 @@ public class SurpriseLightning : BaseBossAbility
     private void SpawnBlast(Vector2 at)
     {
         if (blastPrefab == null) return;
-        Destroy(Instantiate(blastPrefab, at, Quaternion.identity), blastLifetime);
+        GameObject blast = Instantiate(blastPrefab, at, Quaternion.identity);
+        enemy.TrackAttack(blast);
+        Destroy(blast, blastLifetime);
     }
 }

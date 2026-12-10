@@ -169,11 +169,14 @@ public class PlayerController : MonoBehaviour, IRespawnable
         yield return null;
         SaveManager.Instance?.ApplyToPlayer(this);
 #if UNITY_EDITOR
-        string testSpawnKey = "TwistedFairytale.TestSpawn." + gameObject.scene.path;
-        if (Map2BossTest.TryFindSpawn(gameObject.scene, out Vector2 bossTestPosition))
-            Movement.Teleport(bossTestPosition);
-        else if (!Map2BossTest.IsRunning && UnityEditor.SessionState.GetBool(testSpawnKey, false))
-            Movement.Teleport(UnityEditor.SessionState.GetVector3(testSpawnKey + ".Position", transform.position));
+        if (!GameManager.ConsumeNewGameStart())
+        {
+            string testSpawnKey = "TwistedFairytale.TestSpawn." + gameObject.scene.path;
+            if (Map2BossTest.TryFindSpawn(gameObject.scene, out Vector2 bossTestPosition))
+                Movement.Teleport(bossTestPosition);
+            else if (!Map2BossTest.IsRunning && UnityEditor.SessionState.GetBool(testSpawnKey, false))
+                Movement.Teleport(UnityEditor.SessionState.GetVector3(testSpawnKey + ".Position", transform.position));
+        }
 #endif
         if (SaveManager.Instance != null && SaveManager.Instance.Data.HasStarDrop)
         {
@@ -189,6 +192,8 @@ public class PlayerController : MonoBehaviour, IRespawnable
 
     private void Update()
     {
+        if (LoadingScreen.IsVisible || StoryManager.Instance?.BlocksPlayerInput == true) return;
+
         Machine.Current.LogicUpdate();
         currentStateName = Machine.Current.ToString();
         UpdateAnimatorFacing();
@@ -271,6 +276,13 @@ public class PlayerController : MonoBehaviour, IRespawnable
         Time.timeScale = 1f;
         Time.fixedDeltaTime = baseFixedDeltaTime;
         slowRoutine = null;
+    }
+
+    internal void EndPerfectDodgeSlowMotion()
+    {
+        if (slowRoutine == null) return;
+        StopCoroutine(slowRoutine);
+        RestoreTime();
     }
 
     // ===== Attack/Parry =====
