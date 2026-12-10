@@ -187,6 +187,7 @@ GameObject:
   - component: {fileID: 2027314189697645149}
   - component: {fileID: 189143070398111285}
   - component: {fileID: 2507849608311385886}
+  - component: {fileID: -4991016974870030581}
   m_Layer: 7
   m_Name: Slime2
   m_TagString: Untagged
@@ -448,6 +449,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   frontAngle: 45
+--- !u!114 &-4991016974870030581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5477719145002844165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e50bb83eff7c2541bbc1e19dc8df497, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hiddenAlpha: 0.5
+  fadeSpeed: 4
 --- !u!1 &6589629443506001581
 GameObject:
   m_ObjectHideFlags: 0

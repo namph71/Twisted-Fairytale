@@ -187,6 +187,7 @@ GameObject:
   - component: {fileID: 3230766626819662086}
   - component: {fileID: 4196453377221185747}
   - component: {fileID: 7097115832981591463}
+  - component: {fileID: -466805074901832280}
   m_Layer: 7
   m_Name: BigSlime2
   m_TagString: Untagged
@@ -448,6 +449,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   frontAngle: 45
+--- !u!114 &-466805074901832280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1796337446072647986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e50bb83eff7c2541bbc1e19dc8df497, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hiddenAlpha: 0.5
+  fadeSpeed: 4
 --- !u!1 &2818169253455227692
 GameObject:
   m_ObjectHideFlags: 0

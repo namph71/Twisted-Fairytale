@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6907175785483783655}
   - component: {fileID: -6978676313387393866}
   - component: {fileID: 8011031294424271665}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: EoT_FeatherFall_Map2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -79,6 +79,20 @@ MonoBehaviour:
   delay: 1
   activeDuration: 0.5
   DetonateSound: {fileID: 8300000, guid: 8b3848d6900879843a1ffd2a0ce93090, type: 3}
+--- !u!114 &8011031294424271665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1049812034251851088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99630aa5476f449f9ddf736872e4d4c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shadow: {r: 0.003, g: 0.006, b: 0.022, a: 1}
+  highlight: {r: 0.075, g: 0.2, b: 0.68, a: 1}
 --- !u!1 &5775194456720524145
 GameObject:
   m_ObjectHideFlags: 0
@@ -90,7 +104,7 @@ GameObject:
   - component: {fileID: 1178470369091547471}
   - component: {fileID: 7798312616720912572}
   - component: {fileID: 3790374023445088676}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: HitBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -573,17 +587,3 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &8011031294424271665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1049812034251851088}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 99630aa5476f449f9ddf736872e4d4c0, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  shadow: {r: 0.003, g: 0.006, b: 0.022, a: 1}
-  highlight: {r: 0.075, g: 0.20, b: 0.68, a: 1}

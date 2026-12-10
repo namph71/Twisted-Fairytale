@@ -296,6 +296,7 @@ GameObject:
   - component: {fileID: 2550808437287634127}
   - component: {fileID: 829042943637077924}
   - component: {fileID: 1501985249842012482}
+  - component: {fileID: 2103869029667706694}
   m_Layer: 7
   m_Name: Circle
   m_TagString: Untagged
@@ -472,6 +473,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   homeSpawner: {fileID: 0}
+  deathAnimationTime: 0
+  storySaveId: 
+  legacyStorySaveIds: []
 --- !u!114 &2550808437287634127
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -512,6 +516,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ebd3d7fffab6e94f9f3687b056e12b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &2103869029667706694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8493634251580837090}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e50bb83eff7c2541bbc1e19dc8df497, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hiddenAlpha: 0.5
+  fadeSpeed: 4
 --- !u!1001 &5787768199382232141
 PrefabInstance:
   m_ObjectHideFlags: 0

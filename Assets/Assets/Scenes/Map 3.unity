@@ -5369,7 +5369,7 @@ Transform:
   m_GameObject: {fileID: 316186092}
   serializedVersion: 2
   m_LocalRotation: {x: 0.05807752, y: -0.4727668, z: 0.48334834, w: -0.73450184}
-  m_LocalPosition: {x: 57.088127, y: 40.15092, z: 46.89701}
+  m_LocalPosition: {x: 50.6, y: 45.6, z: 44.3}
   m_LocalScale: {x: 5.0310397, y: 3.6026099, z: 3.6026099}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -28897,6 +28897,9 @@ MonoBehaviour:
   panel: {fileID: 1291219978}
   nameText: {fileID: 1713716205}
   teleportButton: {fileID: 62282454}
+  loadingArtwork:
+    Background: {fileID: 0}
+    ProgressImages: []
 --- !u!1 &1861246450
 GameObject:
   m_ObjectHideFlags: 0
@@ -32387,6 +32390,14 @@ MonoBehaviour:
   - You have freed me, reader. Now free the other Guardians!
   FadeDuration: 1
   LineDuration: 2.5
+  bossImages: []
+  finalBossEntranceImages: []
+  finalBossDefeatedImages: []
+  finalArenaEntranceImage: {fileID: 0}
+  loadingArtwork:
+    Background: {fileID: 0}
+    ProgressImages: []
+  bossImageDuration: 3
   Map1Guardians:
   - {fileID: 0}
   - {fileID: 0}
@@ -32472,6 +32483,7 @@ MonoBehaviour:
   - {fileID: 0}
   FreeProgressMessage: Free the Guardians ({freed}/{total})
   RemainingMessage: The corruption lingers... ({left} creatures remain)
+  GoToArenaMessage: The darkness awaits where your journey began.
   FinalBoss: {fileID: 0}
   DelayBeforeEnding: 3
   EndingLines: []
@@ -32827,7 +32839,7 @@ GameObject:
   - component: {fileID: 8000000229}
   - component: {fileID: 8000000228}
   - component: {fileID: 8000000227}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Ring1 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32995,6 +33007,7 @@ GameObject:
   - component: {fileID: 8000000240}
   - component: {fileID: 8000000239}
   - component: {fileID: 8101000001}
+  - component: {fileID: 8101000002}
   m_Layer: 7
   m_Name: Boss1
   m_TagString: Untagged
@@ -33011,7 +33024,7 @@ Transform:
   m_GameObject: {fileID: 8000000237}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 39, y: 37, z: 0}
+  m_LocalPosition: {x: 54.9, y: 40.2, z: 0}
   m_LocalScale: {x: 0.9715, y: 0.9715, z: 0.09715}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -33311,7 +33324,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 2
+  m_SortingOrder: -1
   m_Sprite: {fileID: 21300000, guid: 52495c1181262494e8d788c6e5b2e32d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -33335,7 +33348,7 @@ GameObject:
   - component: {fileID: 8000000315}
   - component: {fileID: 8000000314}
   - component: {fileID: 8000000313}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Ring1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34355,7 +34368,7 @@ GameObject:
   - component: {fileID: 8000000923}
   - component: {fileID: 8000000922}
   - component: {fileID: 8000000921}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Ring1 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34564,6 +34577,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   frontAttack: {fileID: 9100000, guid: ef98a9afd258c4825be63eba9212d6c1, type: 2}
   backAttack: {fileID: 0}
+--- !u!114 &8101000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8000000237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e50bb83eff7c2541bbc1e19dc8df497, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hiddenAlpha: 0.5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -36265,6 +36265,7 @@ MonoBehaviour:
   - {fileID: 793689386}
   FreeProgressMessage: Free the Guardians ({freed}/{total})
   RemainingMessage: The corruption lingers... ({left} creatures remain)
+  GoToArenaMessage: The darkness awaits where your journey began.
   FinalBoss: {fileID: 1443121758}
   DelayBeforeEnding: 3
   EndingLines: []
@@ -45395,7 +45396,7 @@ GameObject:
   - component: {fileID: 153247817}
   - component: {fileID: 153247816}
   - component: {fileID: 153247815}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46137,7 +46138,7 @@ GameObject:
   - component: {fileID: 160017626}
   - component: {fileID: 160017625}
   - component: {fileID: 160017627}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Ring1 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48602,7 +48603,7 @@ GameObject:
   - component: {fileID: 190424826}
   - component: {fileID: 190424825}
   - component: {fileID: 190424824}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -60233,6 +60234,7 @@ GameObject:
   - component: {fileID: 272558300}
   - component: {fileID: 272558299}
   - component: {fileID: 272558298}
+  - component: {fileID: 272558311}
   m_Layer: 7
   m_Name: Guardian1_Map2
   m_TagString: Guardian
@@ -60642,6 +60644,19 @@ MonoBehaviour:
   - Enemy/Guardian/Guardian1_Map2
   - Map/Map2/Guardians/Guardian1
   - Map/Map2/Guardians/Guardian1_Map2
+--- !u!114 &272558311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 272558296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e50bb83eff7c2541bbc1e19dc8df497, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hiddenAlpha: 0.5
 --- !u!1 &272937085
 GameObject:
   m_ObjectHideFlags: 0
@@ -61189,7 +61204,7 @@ Transform:
   m_GameObject: {fileID: 278879144}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -201.81, y: 176.14, z: -0.2575384}
+  m_LocalPosition: {x: -203.41, y: 175.04, z: -0.2575384}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -87145,7 +87160,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 355610642}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Rotate45
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -105626,6 +105641,7 @@ GameObject:
   - component: {fileID: 452919724}
   - component: {fileID: 452919723}
   - component: {fileID: 452919722}
+  - component: {fileID: 452919734}
   m_Layer: 7
   m_Name: Guardian3_Map1
   m_TagString: Guardian
@@ -105931,6 +105947,19 @@ Transform:
   - {fileID: 1178369248}
   m_Father: {fileID: 2636929}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &452919734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 452919720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e50bb83eff7c2541bbc1e19dc8df497, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hiddenAlpha: 0.5
 --- !u!1 &453467706
 GameObject:
   m_ObjectHideFlags: 0
@@ -124557,7 +124586,8 @@ EdgeCollider2D:
   - {x: -220.78194, y: 243.19502}
   - {x: -228.75029, y: 248.33951}
   - {x: -237.31252, y: 242.97746}
-  - {x: -277.23608, y: 268.00632}
+  - {x: -253.72379, y: 253.15276}
+  - {x: -244.3399, y: 258.89798}
   - {x: -268.6641, y: 272.80045}
   - {x: -276.77023, y: 277.72043}
   - {x: -235.7348, y: 303.22366}
@@ -127389,7 +127419,7 @@ GameObject:
   - component: {fileID: 522415661}
   - component: {fileID: 522415660}
   - component: {fileID: 522415659}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -140425,7 +140455,7 @@ GameObject:
   - component: {fileID: 619936659}
   - component: {fileID: 619936658}
   - component: {fileID: 619936657}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -171085,7 +171115,7 @@ GameObject:
   - component: {fileID: 774306264}
   - component: {fileID: 774306263}
   - component: {fileID: 774306262}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -195078,7 +195108,7 @@ GameObject:
   - component: {fileID: 872663522}
   - component: {fileID: 872663521}
   - component: {fileID: 872663520}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -202827,7 +202857,7 @@ GameObject:
   - component: {fileID: 894452552}
   - component: {fileID: 894452551}
   - component: {fileID: 894452550}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Ring1 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -204569,7 +204599,7 @@ GameObject:
   m_Component:
   - component: {fileID: 913425382}
   - component: {fileID: 913425383}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Guard3_Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -205096,7 +205126,7 @@ GameObject:
   - component: {fileID: 917931139}
   - component: {fileID: 917931138}
   - component: {fileID: 917931137}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -230128,7 +230158,7 @@ GameObject:
   - component: {fileID: 1023597989}
   - component: {fileID: 1023597988}
   - component: {fileID: 1023597990}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Ring1 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -266671,7 +266701,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1144555738}
   - component: {fileID: 1144555739}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Boss1_Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -277500,7 +277530,7 @@ GameObject:
   - component: {fileID: 1215792328}
   - component: {fileID: 1215792327}
   - component: {fileID: 1215792326}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Ring1 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -278433,7 +278463,7 @@ GameObject:
   - component: {fileID: 1223478231}
   - component: {fileID: 1223478230}
   - component: {fileID: 1223478229}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -280546,7 +280576,7 @@ GameObject:
   - component: {fileID: 1243364706}
   - component: {fileID: 1243364705}
   - component: {fileID: 1243364704}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -282766,7 +282796,7 @@ GameObject:
   - component: {fileID: 1276677113}
   - component: {fileID: 1276677112}
   - component: {fileID: 1276677111}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -290221,7 +290251,7 @@ GameObject:
   - component: {fileID: 1296965650}
   - component: {fileID: 1296965649}
   - component: {fileID: 1296965648}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -293300,6 +293330,7 @@ GameObject:
   - component: {fileID: 1333301832}
   - component: {fileID: 1333301847}
   - component: {fileID: 1333301848}
+  - component: {fileID: 1333301849}
   m_Layer: 7
   m_Name: Guardian2_Map2
   m_TagString: Guardian
@@ -293645,6 +293676,19 @@ MonoBehaviour:
   knockbackSpeed: 21
   knockbackDuration: 0.28
   nearPlayerDistance: 5
+--- !u!114 &1333301849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1333301829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e50bb83eff7c2541bbc1e19dc8df497, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hiddenAlpha: 0.5
 --- !u!1 &1333930702
 GameObject:
   m_ObjectHideFlags: 0
@@ -327408,7 +327452,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1417595835
 Transform:
   m_ObjectHideFlags: 0
@@ -332670,7 +332714,7 @@ GameObject:
   - component: {fileID: 1422854716}
   - component: {fileID: 1422854715}
   - component: {fileID: 1422854714}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Ring1 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -335017,6 +335061,7 @@ GameObject:
   - component: {fileID: 1443121752}
   - component: {fileID: 1443121751}
   - component: {fileID: 1443121750}
+  - component: {fileID: 1443121763}
   m_Layer: 7
   m_Name: Boss1
   m_TagString: Untagged
@@ -335345,6 +335390,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1443121763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1443121748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e50bb83eff7c2541bbc1e19dc8df497, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hiddenAlpha: 0.5
 --- !u!1 &1443541548
 GameObject:
   m_ObjectHideFlags: 0
@@ -341691,7 +341749,7 @@ GameObject:
   - component: {fileID: 1505975975}
   - component: {fileID: 1505975974}
   - component: {fileID: 1505975973}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -342366,7 +342424,7 @@ GameObject:
   - component: {fileID: 1510146429}
   - component: {fileID: 1510146428}
   - component: {fileID: 1510146427}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -343220,7 +343278,7 @@ GameObject:
   - component: {fileID: 1518768671}
   - component: {fileID: 1518768670}
   - component: {fileID: 1518768669}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -344829,14 +344887,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b18c5f3803d03d4d9cd58d94be3352a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PuzzleMissionUI: {fileID: 0}
-  PuzzleText: {fileID: 0}
-  Description: Touch ({collected}/{amount}) distorted plates to unlock this door!
+  PuzzleMissionUI: {fileID: 1579394949}
+  PuzzleText: {fileID: 1179424414}
+  Description: Touch ({collected}/{amount}) distorted grass to unlock this door!
   Observer: {fileID: 1330521164}
   Blockers: {fileID: 2135544253}
   DoHideObjects: 1
-  TrueMap: {fileID: 0}
-  FalseMap: {fileID: 0}
+  TrueMap: {fileID: 1417595834}
+  FalseMap: {fileID: 1747798148}
   RevealDuration: 2
   FadeDuration: 0.6
   RevealCooldown: 5
@@ -347071,7 +347129,7 @@ GameObject:
   - component: {fileID: 1555615835}
   - component: {fileID: 1555615834}
   - component: {fileID: 1555615836}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Ring1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -348188,7 +348246,7 @@ GameObject:
   - component: {fileID: 1562879429}
   - component: {fileID: 1562879428}
   - component: {fileID: 1562879427}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Ring1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -348345,7 +348403,7 @@ GameObject:
   - component: {fileID: 1563140733}
   - component: {fileID: 1563140732}
   - component: {fileID: 1563140731}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -361249,6 +361307,7 @@ GameObject:
   - component: {fileID: 1605257957}
   - component: {fileID: 1605257956}
   - component: {fileID: 1605257968}
+  - component: {fileID: 1605257969}
   m_Layer: 7
   m_Name: Guardian3_Map2
   m_TagString: Guardian
@@ -361554,6 +361613,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   frontAttack: {fileID: 9100000, guid: 82c1780e0bbb345b5a77e3792b477f90, type: 2}
   backAttack: {fileID: 0}
+--- !u!114 &1605257969
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1605257954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e50bb83eff7c2541bbc1e19dc8df497, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hiddenAlpha: 0.5
 --- !u!1 &1606728656
 GameObject:
   m_ObjectHideFlags: 0
@@ -382041,7 +382113,7 @@ GameObject:
   - component: {fileID: 1672011941}
   - component: {fileID: 1672011940}
   - component: {fileID: 1672011939}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -387729,7 +387801,7 @@ GameObject:
   - component: {fileID: 1723444901}
   - component: {fileID: 1723444900}
   - component: {fileID: 1723444899}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -390076,7 +390148,7 @@ GameObject:
   - component: {fileID: 1743398183}
   - component: {fileID: 1743398182}
   - component: {fileID: 1743398181}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -390510,7 +390582,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1747798149
 Transform:
   m_ObjectHideFlags: 0
@@ -397528,7 +397600,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1774782503}
   - component: {fileID: 1774782504}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Guard3_Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -412893,7 +412965,7 @@ GameObject:
   - component: {fileID: 1840355835}
   - component: {fileID: 1840355834}
   - component: {fileID: 1840355833}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -431691,7 +431763,7 @@ GameObject:
   - component: {fileID: 1887139115}
   - component: {fileID: 1887139114}
   - component: {fileID: 1887139113}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -432110,7 +432182,7 @@ GameObject:
   - component: {fileID: 1890777054}
   - component: {fileID: 1890777053}
   - component: {fileID: 1890777052}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Ring1 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -435088,7 +435160,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1933946775}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Rotate45
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -442476,7 +442548,7 @@ GameObject:
   - component: {fileID: 1963884427}
   - component: {fileID: 1963884426}
   - component: {fileID: 1963884425}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -445919,6 +445991,7 @@ GameObject:
   - component: {fileID: 2001845959}
   - component: {fileID: 2001845960}
   - component: {fileID: 2001845961}
+  - component: {fileID: 2001845962}
   m_Layer: 7
   m_Name: Guardian1_Map1
   m_TagString: Guardian
@@ -446272,6 +446345,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   visualTemplate: {fileID: 235979877}
   visualScaleMultiplier: 1
+--- !u!114 &2001845962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2001845946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e50bb83eff7c2541bbc1e19dc8df497, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hiddenAlpha: 0.5
 --- !u!1 &2001893370
 GameObject:
   m_ObjectHideFlags: 0
@@ -446368,7 +446454,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2002756041}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Rotate45
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -448420,7 +448506,7 @@ GameObject:
   - component: {fileID: 2019218093}
   - component: {fileID: 2019218092}
   - component: {fileID: 2019218091}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -471050,7 +471136,7 @@ GameObject:
   - component: {fileID: 2066397739}
   - component: {fileID: 2066397738}
   - component: {fileID: 2066397737}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -487133,6 +487219,7 @@ GameObject:
   - component: {fileID: 2079689463}
   - component: {fileID: 2079689462}
   - component: {fileID: 2079689461}
+  - component: {fileID: 2079689477}
   m_Layer: 7
   m_Name: Guardian2_Map1
   m_TagString: Guardian
@@ -487589,6 +487676,19 @@ MonoBehaviour:
   deathAnimationTime: 0
   storySaveId: 
   legacyStorySaveIds: []
+--- !u!114 &2079689477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2079689459}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e50bb83eff7c2541bbc1e19dc8df497, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hiddenAlpha: 0.5
 --- !u!1 &2080474026
 GameObject:
   m_ObjectHideFlags: 0
@@ -499830,7 +499930,7 @@ GameObject:
   - component: {fileID: 2110390486}
   - component: {fileID: 2110390485}
   - component: {fileID: 2110390484}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Lighting (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -500795,7 +500895,7 @@ GameObject:
   - component: {fileID: 2116225542}
   - component: {fileID: 2116225541}
   - component: {fileID: 2116225543}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Ring1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505948,6 +506048,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1526731898}
     m_Modifications:
+    - target: {fileID: 1805485942833870756, guid: c64256df31d754b41bf44db879f733b0, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3852777546084134809, guid: c64256df31d754b41bf44db879f733b0, type: 3}
       propertyPath: m_SortingOrder
       value: 9

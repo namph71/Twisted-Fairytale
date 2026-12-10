@@ -91,6 +91,8 @@ public class StoryManager : MonoBehaviour
     [SerializeField] private string FreeProgressMessage = "Free the Guardians ({freed}/{total})";
     [Tooltip("Hiện khi đã xong hết Guardian mà vẫn còn quái thường. {left}: số quái còn lại")]
     [SerializeField] private string RemainingMessage = "The corruption lingers... ({left} creatures remain)";
+    [SerializeField] private string GoToArenaMessage = "The darkness awaits where your journey began.";
+
 
     // ===== Dựng thế giới theo giai đoạn =====
 
@@ -241,8 +243,12 @@ public class StoryManager : MonoBehaviour
             LoadingScreen.IsVisible || FinalArenaEntrance == null) return;
 
         var player = PlayerController.Instance;
-        if (player == null || player.IsDead) return;
-
+        if (player == null) return;
+        if (player.IsDead)
+        {
+            leftFinalArenaEntrance = false; // hồi sinh có thể ngay trong vùng cổng: phải đi ra rồi vào lại
+            return;
+        }
         Vector2 offset = player.Rb.position - (Vector2)FinalArenaEntrance.position;
         bool outsideEntrance = offset.sqrMagnitude > FinalArenaEntranceRadius * FinalArenaEntranceRadius;
         if (outsideEntrance)
@@ -259,6 +265,7 @@ public class StoryManager : MonoBehaviour
     private IEnumerator EnterFinalArena()
     {
         IsPlayingCutscene = true;
+        StarAnnouncement.Instance?.ClearPinned(); // bước vào cổng: tắt dòng nhắc
         if (Data != null)
         {
             Data.ReachedFinalArena = true;
@@ -503,7 +510,11 @@ public class StoryManager : MonoBehaviour
             msg = RemainingMessage;
         else
         {
-            StarAnnouncement.Instance?.ClearPinned(); // xong hết: bỏ dòng ghim
+            // Xong hết: chỉ đường về cổng sang Map 3. Scene không có cổng (Map 3) thì bỏ ghim
+            if (FinalArenaEntrance != null && !string.IsNullOrEmpty(GoToArenaMessage))
+                StarAnnouncement.Instance?.SetPinned(GoToArenaMessage);
+            else
+                StarAnnouncement.Instance?.ClearPinned();
             return;
         }
 

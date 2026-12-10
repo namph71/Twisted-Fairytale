@@ -4903,7 +4903,7 @@ GameObject:
   - component: {fileID: 7691004390205475705}
   - component: {fileID: 7286404369797911398}
   - component: {fileID: 8011031294424271665}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Guard1_Spike_Map2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4970,6 +4970,20 @@ MonoBehaviour:
   delay: 1.5
   activeDuration: 0.25
   DetonateSound: {fileID: 8300000, guid: 96bbf34d7aee725449bb8a5f1a46bfbb, type: 3}
+--- !u!114 &8011031294424271665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4959403147108693716}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99630aa5476f449f9ddf736872e4d4c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shadow: {r: 0.012, g: 0.028, b: 0.09, a: 1}
+  highlight: {r: 0.19, g: 0.39, b: 0.95, a: 1}
 --- !u!1 &5958754209408805588
 GameObject:
   m_ObjectHideFlags: 0
@@ -5591,15 +5605,3 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &8011031294424271665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4959403147108693716}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 99630aa5476f449f9ddf736872e4d4c0, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:

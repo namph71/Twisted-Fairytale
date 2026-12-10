@@ -4902,7 +4902,7 @@ GameObject:
   - component: {fileID: 3567417058965419606}
   - component: {fileID: 7691004390205475705}
   - component: {fileID: 7286404369797911398}
-  m_Layer: 10
+  m_Layer: 0
   m_Name: Guard1_Spike
   m_TagString: Untagged
   m_Icon: {fileID: 0}

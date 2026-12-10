@@ -280,6 +280,7 @@ public class PlayerController : MonoBehaviour, IRespawnable
 
     internal void EndPerfectDodgeSlowMotion()
     {
+        ImpactFeedback.EndHitStopNow();
         if (slowRoutine == null) return;
         StopCoroutine(slowRoutine);
         RestoreTime();

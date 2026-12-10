@@ -201,4 +201,12 @@ public class ImpactFeedback : MonoBehaviour
         transform.localRotation = savedLocalRotation;
         shakeApplied = false;
     }
+    /// <summary>Kết thúc khựng hình NGAY, trả timeScale về như trước. Gọi trước khi cutscene ghi nhớ timeScale.</summary>
+    public static void EndHitStopNow()
+    {
+        ImpactFeedback f = Instance;
+        if (f == null || !f.inHitStop) return;
+        f.inHitStop = false;
+        Time.timeScale = f.savedTimeScale;
+    }
 }
