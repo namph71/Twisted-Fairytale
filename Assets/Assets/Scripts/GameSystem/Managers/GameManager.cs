@@ -15,7 +15,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Texture2D[] openingImages;
     [SerializeField, Min(0f)] private float openingImageDuration = 3f;
     [SerializeField] private LoadingScreen.Artwork loadingArtwork;
-
+    [Tooltip("Font dòng \"Tap to continue\" trong cảnh mở đầu")]
+    [SerializeField] private TMPro.TMP_FontAsset cutsceneFont;
     private bool startingNewGame;
 
 #if UNITY_EDITOR
@@ -79,7 +80,7 @@ public class GameManager : MonoBehaviour
     private IEnumerator PlayOpening()
     {
         yield return ImageCutscene.Play(transform, openingImages, openingImageDuration,
-            initialBlackDuration: 2f, keepLastFrameUntilSceneExit: true);
+            initialBlackDuration: 2f, keepLastFrameUntilSceneExit: true, hintFont: cutsceneFont);
 
         SaveManager.Instance?.ResetData();
 #if UNITY_EDITOR

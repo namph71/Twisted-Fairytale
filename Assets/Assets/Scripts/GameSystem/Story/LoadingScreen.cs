@@ -2,8 +2,13 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
+/// <summary>
+/// Màn hình loading dựng sẵn bằng prefab (Assets/Resources/LoadingScreen.prefab, root có LoadingScreenView).
+/// Cách gọi giữ nguyên như cũ: LoadScene(owner, artwork, sceneName) và Run(owner, artwork, transition).
+/// Artwork không còn dùng (hình nền nằm trong prefab), giữ lại để code cũ không phải sửa.
+/// Không có prefab thì vẫn chuyển scene bình thường, chỉ là không có màn loading.
+/// </summary>
 internal static class LoadingScreen
 {
     [Serializable]
@@ -13,118 +18,75 @@ internal static class LoadingScreen
         public Texture2D[] ProgressImages;
     }
 
-    private const float StageDuration = 0.22f;
-    private static GameObject overlay;
-    internal static bool IsVisible => overlay != null;
+    private const string PrefabPath = "LoadingScreen"; // Assets/Resources/LoadingScreen.prefab
+    private static LoadingScreenView current;
+    internal static bool IsVisible => current != null;
 
     internal static IEnumerator LoadScene(Transform owner, Artwork artwork, string sceneName)
     {
-        GameObject screen = Show(owner, artwork, out RawImage progressImage);
+        LoadingScreenView screen = Show();
         if (screen == null)
         {
             yield return SceneManager.LoadSceneAsync(sceneName);
             yield break;
         }
 
-        SetStage(progressImage, artwork, 0);
-        float stageReadyAt = Time.realtimeSinceStartup + StageDuration;
-        yield return null;
+        float shownAt = Time.realtimeSinceStartup;
+        yield return null; // cho màn loading kịp vẽ 1 frame trước khi bắt đầu load nặng
 
         AsyncOperation load = SceneManager.LoadSceneAsync(sceneName);
         if (load == null)
         {
-            UnityEngine.Object.Destroy(screen);
+            screen.Hide();
             yield break;
         }
-
         load.allowSceneActivation = false;
-        // Unity reserves the last tenth of AsyncOperation progress for scene activation.
-        while (load.progress < 0.9f * 0.5f || Time.realtimeSinceStartup < stageReadyAt)
-            yield return null;
 
-        SetStage(progressImage, artwork, 1);
-        stageReadyAt = Time.realtimeSinceStartup + StageDuration;
-        while (load.progress < 0.9f * 0.9f || Time.realtimeSinceStartup < stageReadyAt)
+        // Unity dừng progress ở 0.9 cho tới khi cho phép vào scene: quy 0..0.9 thành 0..1
+        while (load.progress < 0.9f || Time.realtimeSinceStartup - shownAt < screen.MinShowTime)
+        {
+            screen.SetProgress(load.progress / 0.9f);
             yield return null;
+        }
 
-        SetStage(progressImage, artwork, 2);
-        stageReadyAt = Time.realtimeSinceStartup + StageDuration;
-        while (load.progress < 0.9f || Time.realtimeSinceStartup < stageReadyAt)
-            yield return null;
+        screen.SetProgress(1f);
+        while (!screen.BarFull) yield return null; // đợi thanh chạy đầy rồi mới vào
 
+        screen.HideWhenSceneLoaded();
         load.allowSceneActivation = true;
         yield return load;
     }
 
+    /// <summary>Chuyển cảnh trong cùng scene: hiện loading, chạy transition ở giữa, rồi ẩn.</summary>
     internal static IEnumerator Run(Transform owner, Artwork artwork, Action transition)
     {
-        GameObject screen = Show(owner, artwork, out RawImage progressImage);
+        LoadingScreenView screen = Show();
         if (screen == null)
         {
             transition();
             yield break;
         }
 
-        SetStage(progressImage, artwork, 0);
-        yield return new WaitForSecondsRealtime(StageDuration);
-        SetStage(progressImage, artwork, 1);
-        yield return null;
+        screen.SetProgress(0.4f);
+        yield return new WaitForSecondsRealtime(screen.MinShowTime * 0.5f);
         transition();
-        yield return new WaitForSecondsRealtime(StageDuration);
-        SetStage(progressImage, artwork, 2);
-        yield return new WaitForSecondsRealtime(StageDuration);
-        UnityEngine.Object.Destroy(screen);
+        screen.SetProgress(1f);
+        while (!screen.BarFull) yield return null;
+        yield return new WaitForSecondsRealtime(screen.MinShowTime * 0.5f);
+        screen.Hide();
     }
 
-    private static void SetStage(RawImage image, Artwork artwork, int stage)
+    private static LoadingScreenView Show()
     {
-        if (artwork.ProgressImages == null || stage >= artwork.ProgressImages.Length) return;
-        Texture2D frame = artwork.ProgressImages[stage];
-        if (frame == null) return;
+        if (current != null) return current;
 
-        image.texture = frame;
-        image.GetComponent<AspectRatioFitter>().aspectRatio = (float)frame.width / frame.height;
-        image.enabled = true;
-    }
-
-    private static GameObject Show(Transform owner, Artwork artwork, out RawImage progressImage)
-    {
-        progressImage = null;
-        if (artwork?.Background == null) return null;
-
-        overlay = ImageCutscene.CreateOverlay(owner, "Loading Screen", out RawImage image, out AspectRatioFitter fitter);
-        overlay.GetComponent<Canvas>().sortingOrder = short.MaxValue;
-        image.texture = artwork.Background;
-        fitter.aspectRatio = (float)artwork.Background.width / artwork.Background.height;
-
-        var iconArea = new GameObject("Progress Area", typeof(RectTransform)).GetComponent<RectTransform>();
-        iconArea.SetParent(image.transform, false);
-        iconArea.anchorMin = new Vector2(0.35f, 0.25f);
-        iconArea.anchorMax = new Vector2(0.65f, 0.75f);
-        iconArea.offsetMin = Vector2.zero;
-        iconArea.offsetMax = Vector2.zero;
-
-        var icon = new GameObject("Progress Image", typeof(RawImage), typeof(AspectRatioFitter));
-        icon.transform.SetParent(iconArea, false);
-        icon.GetComponent<AspectRatioFitter>().aspectMode = AspectRatioFitter.AspectMode.FitInParent;
-        progressImage = icon.GetComponent<RawImage>();
-        progressImage.raycastTarget = false;
-        progressImage.enabled = false;
-
-        var label = new GameObject("Loading Label", typeof(Text)).GetComponent<Text>();
-        label.transform.SetParent(image.transform, false);
-        label.rectTransform.anchorMin = new Vector2(0.25f, 0.16f);
-        label.rectTransform.anchorMax = new Vector2(0.75f, 0.25f);
-        label.rectTransform.offsetMin = Vector2.zero;
-        label.rectTransform.offsetMax = Vector2.zero;
-        label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        label.text = "Loading…";
-        label.alignment = TextAnchor.MiddleCenter;
-        label.color = new Color(1f, 0.83f, 0.44f);
-        label.resizeTextForBestFit = true;
-        label.resizeTextMinSize = 12;
-        label.resizeTextMaxSize = 42;
-        label.raycastTarget = false;
-        return overlay;
+        LoadingScreenView prefab = Resources.Load<LoadingScreenView>(PrefabPath);
+        if (prefab == null)
+        {
+            Debug.LogWarning($"[LoadingScreen] Không thấy prefab Resources/{PrefabPath} (root phải có LoadingScreenView)");
+            return null;
+        }
+        current = UnityEngine.Object.Instantiate(prefab);
+        return current;
     }
 }

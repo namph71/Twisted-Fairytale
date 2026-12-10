@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6d2636f4e6cea2429797c7fa049668d, type: 3}
   m_Name: Touch4DistortedPlates
   m_EditorClassIdentifier: 
-  PuzzleName: touch4distortedplates
-  CollectingKeyword: plate
+  PuzzleName: touch4distortedgrass
+  CollectingKeyword: gras
   CollectingAmount: 4
   ActionName: Touched

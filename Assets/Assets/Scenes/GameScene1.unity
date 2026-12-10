@@ -34173,6 +34173,9 @@ MonoBehaviour:
   panel: {fileID: 1396225652}
   nameText: {fileID: 1717362142}
   teleportButton: {fileID: 913101299}
+  loadingArtwork:
+    Background: {fileID: 0}
+    ProgressImages: []
 --- !u!1 &305728198
 GameObject:
   m_ObjectHideFlags: 0
@@ -37583,6 +37586,14 @@ MonoBehaviour:
   - You have freed me, reader. Now free the other Guardians!
   FadeDuration: 1
   LineDuration: 2.5
+  bossImages: []
+  finalBossEntranceImages: []
+  finalBossDefeatedImages: []
+  finalArenaEntranceImage: {fileID: 0}
+  loadingArtwork:
+    Background: {fileID: 0}
+    ProgressImages: []
+  bossImageDuration: 3
   Map1Guardians: []
   Guardians:
   - {fileID: 1109364694}
