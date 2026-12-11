@@ -19,6 +19,9 @@ public class SoundManager : MonoBehaviour
     private const string AMBIENCE = "AmbienceVolume";
     private const string SFX = "SoundFXVolume";
     private const string UI = "UIVolume";
+    private const float CutsceneGameVolumeScale = 0.5f;
+    private const float CutsceneMusicVolumeScale = 0.25f;
+    private int activeCutscenes;
 
     // ===== 1. Music =====
     [Header("Music")]
@@ -260,7 +263,35 @@ public class SoundManager : MonoBehaviour
 
     private void SetVolume(string param, float value)
     {
-        audioMixer.SetFloat(param, value > 0.0001f ? Mathf.Log10(value) * 20f : -80f);
         PlayerPrefs.SetFloat(param, value);
+        ApplyVolume(param, value);
+    }
+
+    internal void BeginCutsceneAudio()
+    {
+        activeCutscenes++;
+        if (activeCutscenes == 1) ApplyGameVolumes();
+    }
+
+    internal void EndCutsceneAudio()
+    {
+        activeCutscenes--;
+        if (activeCutscenes == 0) ApplyGameVolumes();
+    }
+
+    private void ApplyGameVolumes()
+    {
+        ApplyVolume(MUSIC, GetMusicVolume());
+        ApplyVolume(AMBIENCE, GetAmbienceVolume());
+        ApplyVolume(SFX, GetSoundEffectsVolume());
+        ApplyVolume(UI, GetUISoundsVolume());
+    }
+
+    private void ApplyVolume(string param, float value)
+    {
+        if (audioMixer == null) return;
+        if (activeCutscenes > 0)
+            value *= param == MUSIC ? CutsceneMusicVolumeScale : CutsceneGameVolumeScale;
+        audioMixer.SetFloat(param, value > 0.0001f ? Mathf.Log10(value) * 20f : -80f);
     }
 }

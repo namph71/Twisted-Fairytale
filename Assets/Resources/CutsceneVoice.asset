@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d6f8e5da6554ef8b4767aac5b729118, type: 3}
+  m_Name: CutsceneVoice
+  m_EditorClassIdentifier:
+  clips:
+  - {fileID: 8300000, guid: 0ff84b7af1644dfa8a4ab0117182717b, type: 3}
+  - {fileID: 8300000, guid: e43fc6b3060d42548d1b3d32cbfe0f51, type: 3}
+  - {fileID: 8300000, guid: f9665a2bd0dd46309419248bb004aa82, type: 3}
+  - {fileID: 8300000, guid: a73f19261f3f49f290d9ea2f38bd6399, type: 3}
+  - {fileID: 8300000, guid: a9b6fef27e1b4d9fb6261e6d2dcf5786, type: 3}
+  - {fileID: 8300000, guid: 4cda22be651747999eea5e5f30daa98d, type: 3}
+  - {fileID: 8300000, guid: 3ec7f29cb54a419d87fd8eda33d63733, type: 3}
+  - {fileID: 8300000, guid: 946df699743a46fe84914cc4af2eb0ed, type: 3}
+  - {fileID: 8300000, guid: 8ffe9885273448f7bbb568bff5d58d1f, type: 3}
+  - {fileID: 8300000, guid: 8a22ef39ab4e4669bcf3449d1f7d6114, type: 3}
+  - {fileID: 8300000, guid: 23e2ebc220304b0b9d98af68b5b8510e, type: 3}
+  - {fileID: 8300000, guid: b5e077a1adbf4b27a33afb56a4c16d82, type: 3}
+  - {fileID: 8300000, guid: 5110ead53b2f4086b3e41aa340493fa3, type: 3}
+  - {fileID: 8300000, guid: 36a63290c71f4df98d79a5730f0c7141, type: 3}
+  - {fileID: 8300000, guid: 0b403fe22b40460e925210c7ca1951df, type: 3}
+  - {fileID: 8300000, guid: 78563f4821704a27959a452526097811, type: 3}
+  - {fileID: 8300000, guid: c96602a237e146f2a00f9940e325b96f, type: 3}
+  - {fileID: 8300000, guid: 95b7ecbf3a17489b9d9301d9cc8cf14b, type: 3}
+  - {fileID: 8300000, guid: fc85d60207884518a64893033de87678, type: 3}
+  - {fileID: 8300000, guid: 141c91d94c284decb0d5d428bb0cd5bb, type: 3}
+  - {fileID: 8300000, guid: 2919feb26e70497880c8769964ccbb0b, type: 3}
+  - {fileID: 8300000, guid: 2e626136980d4a5baade55d1b3562a88, type: 3}
+  - {fileID: 8300000, guid: 2457e118702b4715926ddff8bd2e02df, type: 3}
+  - {fileID: 8300000, guid: c1ac9fe551524eaa898ac4bac2d7221f, type: 3}
+  - {fileID: 8300000, guid: 0bf80be2c5f9441c9ac384ad05c475e1, type: 3}
+  - {fileID: 8300000, guid: 573e906535d04dc49e6a09ef777e4907, type: 3}
+  - {fileID: 8300000, guid: 57206521be6d484981de12a1e443e9ad, type: 3}
+  - {fileID: 8300000, guid: b6063e41e8e44823a5bc52bfaf21c288, type: 3}
+  - {fileID: 8300000, guid: cfaa5392257448a79c7e3b247e558200, type: 3}

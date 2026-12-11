@@ -11,6 +11,7 @@ internal static class ImageCutscene
 {
     private const float FadeDuration = 0.6f;      // màn đen phủ vào / tranh hiện dần / mờ dần bao lâu
     private const float HintFadeDuration = 0.35f;
+    private const float VoiceVolumeScale = 1.3f;
     private const string HintText = "Tap to continue";
 
     /// <summary>
@@ -24,7 +25,11 @@ internal static class ImageCutscene
     {
         if (frames == null || frames.Length == 0) yield break;
         GameObject overlay = CreateOverlay(owner, "Image Cutscene", out RawImage image, out AspectRatioFitter fitter);
+        overlay.AddComponent<CutsceneAudio>().Begin(SoundManager.Instance);
         TextMeshProUGUI hint = CreateHint(image.transform.parent, hintFont != null ? hintFont : SharedFont());
+        var voices = Resources.Load<CutsceneVoice>("CutsceneVoice");
+        var voiceSource = overlay.AddComponent<AudioSource>();
+        voiceSource.playOnAwake = false;
 
         // 1. Lớp phủ (màn đen) hiện dần thay vì bật phụt lên giữa lúc đang chơi
         var group = overlay.AddComponent<CanvasGroup>();
@@ -42,18 +47,26 @@ internal static class ImageCutscene
             if (frame == null) continue;
             image.texture = frame;
             fitter.aspectRatio = (float)frame.width / frame.height;
+            AudioClip voice = voices?.FindClip(frame);
+            if (voice != null)
+                voiceSource.PlayOneShot(voice, VoiceVolumeScale);
 
             // 2. Tranh hiện dần trên nền đen
             yield return image.DOFade(1f, FadeDuration).SetUpdate(true).SetLink(overlay).WaitForCompletion();
 
-            bool advancesAutomatically = automaticFrameIndices != null &&
+            bool advancesAutomatically = voice == null && automaticFrameIndices != null &&
                 System.Array.IndexOf(automaticFrameIndices, i) >= 0;
-            yield return new WaitForSecondsRealtime(advancesAutomatically ? 1f : duration);
+            if (voice != null)
+            {
+                while (voiceSource.isPlaying) yield return null;
+            }
+            else
+            {
+                yield return new WaitForSecondsRealtime(advancesAutomatically ? 1f : duration);
+            }
 
-            // Bức cuối giữ nguyên cho tới khi đổi scene (màn loading sẽ che lên)
-            if (keepLastFrameUntilSceneExit && i == last) yield break;
-
-            if (!advancesAutomatically)
+            bool keepFrame = keepLastFrameUntilSceneExit && i == last;
+            if (!advancesAutomatically && (!keepFrame || voice != null))
             {
                 // Đã xem đủ lâu: hiện "Tap to continue" ở góc trên phải, đợi người chơi bấm
                 ShowHint(hint, overlay);
@@ -63,6 +76,9 @@ internal static class ImageCutscene
                        Touchscreen.current?.primaryTouch.press.wasPressedThisFrame != true);
                 HideHint(hint, overlay);
             }
+
+            // Bức cuối giữ nguyên cho tới khi đổi scene (màn loading sẽ che lên)
+            if (keepFrame) yield break;
 
             // 3. Bức giữa: mờ về đen rồi sang bức kế. Bức cuối: tan cả lớp phủ, game hiện lại luôn
             if (i < last)
