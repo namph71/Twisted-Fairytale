@@ -12,6 +12,7 @@ public class PlayerReviveState : PlayerState
         player.PlayAnimation("Revival", restart: true);
         player.currentStateName = "Revive";
         SoundManager.Instance.PlaySFX(SoundManager.Instance.RevivalSound);
+        player.Voice.PlayRevive();
     }
 
     public override void LogicUpdate()

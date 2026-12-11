@@ -73,6 +73,10 @@ public class PlayerHP : MonoBehaviour, IDamageable, IHealth
             HP = 0f;
             player.Die();
         }
+        else if (amount > 0f)
+        {
+            player.Voice.TryHurt();
+        }
         HealthChanged?.Invoke(HP, MaxHealth, true);
         if (hurtRoutine != null) StopCoroutine(hurtRoutine);
         hurtRoutine = StartCoroutine(HurtEffect());

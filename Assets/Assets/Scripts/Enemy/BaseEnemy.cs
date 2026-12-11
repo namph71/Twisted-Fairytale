@@ -82,6 +82,7 @@ public class BaseEnemy : MonoBehaviour, IRespawnable
     {
         if (IsDead) return;
         IsDead = true;
+        if (TryGetComponent(out GuardianVoice guardianVoice)) guardianVoice.PlayDeath();
         GiveWeaponExperience?.Invoke(enemyData.WeaponExperience);
 
         // Guardian ở góc nhìn thật: được giải thoát vĩnh viễn, không hẹn hồi sinh

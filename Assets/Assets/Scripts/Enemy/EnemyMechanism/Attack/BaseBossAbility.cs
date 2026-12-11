@@ -9,11 +9,14 @@ public class BaseBossAbility : MonoBehaviour
     [SerializeField] protected bool RequireAwaken;
     protected BaseEnemy enemy;
     protected Animator animator;
+    private protected ArgusVoice argusVoice;
+    private protected GuardianVoice guardianVoice;
     protected GuardianSideSwitch sideSwitch;
     protected bool UsesGuardianHealthPhases => enemy.enemyData.UseGuardianHealthPhases;
     protected bool IsEnraged => health != null && health.IsEnraged;
+    protected bool IsAtOrBelowHalfHealth => health != null && health.IsAtOrBelowHalfHealth;
     protected bool HasEarthUpgrade => enemy.enemyData.UpgradeEarthAttacksBelowHalfHealth &&
-        health != null && health.CurrentHealth < health.MaxHealth * 0.5f;
+        IsAtOrBelowHalfHealth;
     protected float AttackCadenceMultiplier => enemy.enemyData.AttackCadenceMultiplier;
     protected float MinAttackAnimationInterval => UsesGuardianHealthPhases && !IsEnraged
         ? enemy.enemyData.GuardianCalmAttackInterval : 0f;
@@ -32,6 +35,8 @@ public class BaseBossAbility : MonoBehaviour
     {
         enemy = GetComponent<BaseEnemy>();
         animator = GetComponent<Animator>();
+        argusVoice = GetComponent<ArgusVoice>();
+        guardianVoice = GetComponent<GuardianVoice>();
         sideSwitch = GetComponent<GuardianSideSwitch>();
         health = GetComponent<EnemyHP>();
         attackAnimator = GetComponent<BossAttackAnimator>();
@@ -70,6 +75,8 @@ public class BaseBossAbility : MonoBehaviour
                 var target = enemy.TargetPlayer;
                 if (target != null && !target.IsDead)
                 {
+                    argusVoice?.PlayBeamAttack();
+                    guardianVoice?.PlayAttack2();
                     Vector2 center = IsOrbBoss ? target.Rb.position : target.AttackHitboxCenter;
                     HitDealer attackSpawned = Instantiate(Prefab, center, Prefab.transform.rotation);
                     if (IsOrbBoss && attackSpawned.TryGetComponent(out BeamArmGroup beams))

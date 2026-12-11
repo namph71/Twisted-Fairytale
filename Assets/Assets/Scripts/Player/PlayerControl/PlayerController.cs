@@ -83,6 +83,7 @@ public class PlayerController : MonoBehaviour, IRespawnable
     public PlayerMovement Movement { get; private set; }
     public PlayerAttack Attack { get; private set; }
     public PlayerWeapon Weapon { get; private set; }
+    internal PlayerVoice Voice { get; private set; }
     public Rigidbody2D Rb => Movement.Rb;
     public PlayerInputReader Input { get; private set; }
     public Animator Animator => animator;
@@ -136,6 +137,7 @@ public class PlayerController : MonoBehaviour, IRespawnable
         Movement = GetComponent<PlayerMovement>();
         Attack = GetComponent<PlayerAttack>();
         Weapon = GetComponent<PlayerWeapon>();
+        Voice = new PlayerVoice(gameObject);
         Input = GetComponent<PlayerInputReader>();
         if (animator == null) animator = GetComponentInChildren<Animator>();
         cam = Camera.main;
@@ -326,7 +328,7 @@ public class PlayerController : MonoBehaviour, IRespawnable
 
     public void Revive(Vector2 position)
     {
-        if (!IsDead) return;
+        if (!IsDead || DieState.WaitingForVoice) return;
         Movement.Teleport(position);
         Movement.ResetFacing();
         Machine.ChangeState(ReviveState);
@@ -349,7 +351,7 @@ public class PlayerController : MonoBehaviour, IRespawnable
         if (!autoRespawn) return;
 
         if (SpawnerManager.Instance != null)
-            SpawnerManager.Instance.ScheduleRespawn(this, respawnDelay);
+            SpawnerManager.Instance.ScheduleRespawn(this, DieState.HasDeathVoice ? 0f : respawnDelay);
         else
             Revive(InitialPosition); // scene không có SpawnerManager: hồi sinh ngay tại chỗ ban đầu
     }

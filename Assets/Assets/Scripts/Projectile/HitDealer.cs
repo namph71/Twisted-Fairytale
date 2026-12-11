@@ -10,6 +10,7 @@ public class HitDealer : MonoBehaviour
     private System.Action<PlayerHP> blockCounter;
     private PlayerAttack playerAttack;
     private bool isPlayerAttack;
+    private bool isBossAttack;
     private HashSet<BaseEnemy> guardianHits;
     private List<EarthEye> pendingEyeHits;
     private HashSet<IDamageable> alreadyHit = new();
@@ -26,6 +27,8 @@ public class HitDealer : MonoBehaviour
         blockCounter = null;
         playerAttack = null;
         isPlayerAttack = false;
+        isBossAttack = owner != null && (owner.TryGetComponent<BaseBossAbility>(out _) ||
+            owner.TryGetComponent<ShadowSwordsman>(out _));
         this.owner = owner; this.damage = damage; this.hitMask = hitMask;
     }
 
@@ -85,9 +88,15 @@ public class HitDealer : MonoBehaviour
         var target = GetTarget(col);
         if (target == null || !alreadyHit.Add(target)) return false;
         OnHit(target);
-        SoundManager.Instance.PlaySFX(SoundManager.Instance.Hit_Sound);
+        PlayAttackSFX(SoundManager.Instance.Hit_Sound);
 
         return true;
+    }
+
+    protected void PlayAttackSFX(AudioClip clip)
+    {
+        if (isBossAttack) SoundManager.Instance.PlayBossAbilitySFX(clip);
+        else SoundManager.Instance.PlaySFX(clip);
     }
     internal void SetBlockCounter(System.Action<PlayerHP> counter) => blockCounter = counter;
 

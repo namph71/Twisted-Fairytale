@@ -19,6 +19,7 @@ public class FeatherFang : BaseBossAbility
                 var target = enemy.TargetPlayer;
                 if (target != null && !target.IsDead && (sideSwitch == null || !sideSwitch.IsFeigningDeath))
                 {
+                    guardianVoice?.PlayAttack1();
                     if (sideSwitch != null)
                         normalFan = SpawnCenteredFan(target, enemy.transform.position,
                             blocker => StartCoroutine(ReflectFan(blocker, Prefab.damage)));

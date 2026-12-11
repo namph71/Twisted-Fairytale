@@ -13,7 +13,8 @@ public class ActivateOrbs : BaseBossAbility
     private EnemyHP bossHealth;
     private ShadowSwordsman shadow;
     private float nextOrbSquareTime;
-    internal bool IsUpgraded { get; private set; }
+    private bool upgradeActive;
+    internal bool IsUpgraded => upgradeActive && IsAtOrBelowHalfHealth;
 
     protected override void Awake()
     {
@@ -37,7 +38,7 @@ public class ActivateOrbs : BaseBossAbility
     {
         while (true)
         {
-            if (CanUse && enemy.TargetPlayer != null)
+            if (CanUse && enemy.TargetPlayer != null && !IsUpgraded)
             {
                 Orb orb = FindRandomInactiveOrb();
                 if (orb != null)
@@ -77,29 +78,56 @@ public class ActivateOrbs : BaseBossAbility
     {
         orb.GetComponent<BaseEnemy>().TargetPlayer = enemy.TargetPlayer;
         orb.gameObject.SetActive(true);
+        argusVoice?.OnOrbActivated();
     }
 
     private void OnOrbDefeated(GameObject source)
     {
         if (enemy.IsDead || bossHealth == null) return;
         bossHealth.TakeDamage(DamagePerDefeatedOrb, source, false);
-        if (enemy.IsDead || IsUpgraded || !AllFourOrbsDefeated()) return;
+    }
 
-        IsUpgraded = true;
+    private void EnterLowHealthPhase(PlayerController target)
+    {
+        upgradeActive = true;
+        argusVoice?.OnOrbPhaseUpgraded();
         if (shadowSword != null)
         {
-            shadow = ShadowSwordsman.Spawn(enemy, PlayerController.Instance, OrbPositions[0].transform.position,
-                shadowSword, shadowEffectMaterial);
+            foreach (Orb orb in OrbPositions)
+                if (orb != null) orb.gameObject.SetActive(false);
+            shadow = ShadowSwordsman.Spawn(enemy, target, OrbPositions[0].transform.position, shadowSword,
+                shadowEffectMaterial);
             return;
         }
 
         nextOrbSquareTime = Time.time + OrbSquareInterval;
         foreach (Orb orb in OrbPositions)
         {
+            if (orb == null || !orb.TryGetComponent(out BaseEnemy orbEnemy)) continue;
             orb.UpgradedOwner = this;
-            var orbEnemy = orb.GetComponent<BaseEnemy>();
-            orbEnemy.TargetPlayer = enemy.TargetPlayer;
-            orbEnemy.Respawn(orb.transform.position);
+            orbEnemy.TargetPlayer = target;
+            if (orbEnemy.IsDead) orbEnemy.Respawn(orb.transform.position);
+            else orb.gameObject.SetActive(true);
+        }
+    }
+
+    private void ExitLowHealthPhase()
+    {
+        upgradeActive = false;
+        if (shadow != null)
+        {
+            shadow.gameObject.SetActive(false);
+            Destroy(shadow.gameObject);
+            shadow = null;
+        }
+
+        foreach (Orb orb in OrbPositions)
+        {
+            if (orb == null || !orb.TryGetComponent(out BaseEnemy orbEnemy)) continue;
+            orb.UpgradedOwner = null;
+            orbEnemy.TargetPlayer = null;
+            if (orbEnemy.IsDead) orbEnemy.Respawn(orb.transform.position);
+            orb.gameObject.SetActive(false);
         }
     }
 
@@ -119,16 +147,14 @@ public class ActivateOrbs : BaseBossAbility
         }
     }
 
-    private bool AllFourOrbsDefeated()
-    {
-        if (OrbPositions.Length != 4) return false;
-        foreach (Orb orb in OrbPositions)
-            if (orb == null || !orb.TryGetComponent(out BaseEnemy orbEnemy) || !orbEnemy.IsDead) return false;
-        return true;
-    }
-
     private void Update()
     {
+        if (enemy.IsDead) return;
+        if (upgradeActive && !IsAtOrBelowHalfHealth) ExitLowHealthPhase();
+        var target = enemy.TargetPlayer;
+        if (!upgradeActive && IsAtOrBelowHalfHealth && target != null && !target.IsDead)
+            EnterLowHealthPhase(target);
+
         if (!IsUpgraded || shadowSword != null || Prefab == null || enemy.TargetPlayer == null || enemy.TargetPlayer.IsDead ||
             Time.time < nextOrbSquareTime) return;
 

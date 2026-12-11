@@ -55,7 +55,7 @@ public sealed class EarthEye : MonoBehaviour, IDamageable, IHealth
             Boss.TrackAttack(effect);
             Destroy(effect, 1f);
         }
-        SoundManager.Instance?.PlaySFX(zoneExplosionSound);
+        SoundManager.Instance?.PlayBossAbilitySFX(zoneExplosionSound);
         var player = PlayerController.Instance;
         if (player == null || player.IsDead || !attack.IsInArena(player.Rb.position)) yield break;
 

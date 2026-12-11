@@ -53,8 +53,16 @@ public class PlayerAttackState : PlayerState
                                  : WeaponSound.NormalAttack;
             SoundManager.Instance?.PlayWeaponSound(hitSound);
 
-            if (isUltimate) SpawnUltimate();
-            else SpawnNormal();
+            if (isUltimate)
+            {
+                player.Voice.PlayUltimate(weapon.CurrentWeaponEquipped.weaponData.Type);
+                SpawnUltimate();
+            }
+            else
+            {
+                player.Voice.TryAttack();
+                SpawnNormal();
+            }
         }
 
         if (StateTime >= Mathf.Min(current.HitEnd, current.Duration) && player.TryEvade()) return;

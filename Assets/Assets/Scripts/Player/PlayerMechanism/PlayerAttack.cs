@@ -2,7 +2,7 @@
 using UnityEngine;
 
 // Tự chọn mục tiêu (soft lock), logic như bản gốc:
-//   Mỗi frame tìm con sẽ bị đánh (preview) -> con đó có outline.
+//   Mỗi frame tìm con sẽ bị đánh (preview) -> chỉ quái thường có outline.
 //   Lúc ra đòn chọn lại; đã khoá thì giữ qua các nhát combo trong lockMemory giây,
 //   trừ khi nó chết hoặc ra xa hơn lockRange × keepRangeMultiplier.
 [RequireComponent(typeof(PlayerController))]
@@ -14,6 +14,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private float keepRangeMultiplier = 1.3f;
     [SerializeField] private float lockMemory = 1.5f;
     [SerializeField] private float lungeStopDistance = 0.6f;
+    [SerializeField, Min(0f)] private float earthEyePriorityRange = 3f;
 
     [Header("Highlight")]
     [SerializeField] private Material defaultMaterial;
@@ -24,7 +25,6 @@ public class PlayerAttack : MonoBehaviour
     private readonly List<Collider2D> hits = new();
     private ContactFilter2D filter;
     private float lastAimTime = float.NegativeInfinity;
-    private Transform preview;      // con đang được nhắm, cập nhật mỗi frame
     private Transform highlighted;  // con đang có outline
     private decimal fractionalDamage;
 
@@ -32,8 +32,10 @@ public class PlayerAttack : MonoBehaviour
 
     private void Update()
     {
-        preview = autoTarget && !PlayerController.Instance.IsDead ? PickTarget() : null;
-        SetHighlight(preview);
+        Transform target = autoTarget && !PlayerController.Instance.IsDead ? PickTarget() : null;
+        bool showOutline = target != null && target.TryGetComponent(out BaseEnemy enemy) &&
+            !enemy.TryGetComponent<BaseBossAbility>(out _);
+        SetHighlight(showOutline ? target : null);
     }
 
     private void OnDisable() => SetHighlight(null);
@@ -55,26 +57,56 @@ public class PlayerAttack : MonoBehaviour
 
     private Transform PickTarget()
     {
-        // 1. Giữ mục tiêu đang khoá (combo không bị nhảy mục tiêu)
-        if (CurrentTarget != null && Time.time - lastAimTime <= lockMemory &&
-            IsValid(CurrentTarget, lockRange * keepRangeMultiplier))
-            return CurrentTarget;
-
-        // 2. Chọn mới: gần nhất trong tầm
+        Vector2 origin = PlayerController.Instance.Rb.position;
         filter.SetLayerMask(targetMask);
         hits.Clear();
-        Physics2D.OverlapCircle(PlayerController.Instance.Rb.position, lockRange, filter, hits);
+        Physics2D.OverlapCircle(origin, lockRange, filter, hits);
 
+        EarthEye nearbyEye = null;
+        BaseEnemy nearbyHind = null;
+        float eyeDistance = Mathf.Infinity;
+        float hindDistance = Mathf.Infinity;
+        float priorityRangeSquared = earthEyePriorityRange * earthEyePriorityRange;
         Transform best = null;
         float bestDist = float.MaxValue;
         foreach (Collider2D col in hits)
         {
+            if (col.TryGetComponent(out EarthEye eye) && eye.CurrentHealth > 0f &&
+                eye.Boss != null && !eye.Boss.IsDead)
+            {
+                float distance = ScreenDelta(col.ClosestPoint(origin)).sqrMagnitude;
+                if (distance <= priorityRangeSquared && distance < eyeDistance)
+                {
+                    nearbyEye = eye;
+                    eyeDistance = distance;
+                }
+                continue;
+            }
+
             BaseEnemy enemy = col.GetComponentInParent<BaseEnemy>();
-            if (enemy == null || !IsValid(enemy.transform, lockRange)) continue;
+            if (enemy == null || enemy.IsDead) continue;
+            if (enemy.enemyData.UpgradeEarthAttacksBelowHalfHealth)
+            {
+                float distance = ScreenDelta(col.ClosestPoint(origin)).sqrMagnitude;
+                if (distance <= priorityRangeSquared && distance < hindDistance)
+                {
+                    nearbyHind = enemy;
+                    hindDistance = distance;
+                }
+            }
 
             float d = ScreenDelta(enemy.transform.position).sqrMagnitude;
-            if (d < bestDist) { bestDist = d; best = enemy.transform; }
+            if (d <= lockRange * lockRange && d < bestDist) { bestDist = d; best = enemy.transform; }
         }
+
+        if (nearbyEye != null)
+            return nearbyHind != null ? nearbyHind.transform : nearbyEye.transform;
+
+        // Giữ combo khi không có mắt ở gần cần đổi mục tiêu.
+        if (CurrentTarget != null && CurrentTarget.TryGetComponent<BaseEnemy>(out _) &&
+            Time.time - lastAimTime <= lockMemory && IsValid(CurrentTarget, lockRange * keepRangeMultiplier))
+            return CurrentTarget;
+
         return best;
     }
 

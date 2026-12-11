@@ -35,6 +35,7 @@ public class SquareRings : BaseBossAbility
     [SerializeField] private Color flashColor = Color.white;
     [SerializeField] private float flashDuration = 0.15f;
     [SerializeField] private AudioClip BlastSound;
+    [SerializeField, Range(0f, 2f)] private float blastVolumeScale = 1f;
     [Header("Pha tắt")]
     [SerializeField] private float fadeOutDuration = 0.3f;
     [Tooltip("Ring trượt tiếp lên bao nhiêu đơn vị khi tan biến")]
@@ -47,6 +48,7 @@ public class SquareRings : BaseBossAbility
     private Color[] baseColors;
     private Vector3[] basePositions; // localPosition gốc
     private Coroutine[] cycles;
+    private int lastBlastFrame = -1;
 
     protected override void Awake()
     {
@@ -136,6 +138,8 @@ public class SquareRings : BaseBossAbility
         {
             if (CanUse && enemy.TargetPlayer != null && TryStartStandardAttackAnimation())
             {
+                argusVoice?.PlayRingAttack();
+                guardianVoice?.PlayAttack2();
                 if (HasOrbUpgrade || HasEarthUpgrade) yield return CastUpgradedRings(HasOrbUpgrade);
                 else yield return CastFixedRings();
 
@@ -226,7 +230,11 @@ public class SquareRings : BaseBossAbility
         t.DOLocalMove(basePos, appear).SetEase(Ease.OutCubic).SetLink(t.gameObject);
         sr.DOFade(pulseAlpha, warnPulseSpeed).SetDelay(appear)
             .SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine).SetLink(sr.gameObject);
-        SoundManager.Instance.PlaySFX(BlastSound);
+        if (lastBlastFrame != Time.frameCount)
+        {
+            lastBlastFrame = Time.frameCount;
+            SoundManager.Instance.PlayBossAbilitySFX(BlastSound, blastVolumeScale);
+        }
         yield return new WaitForSeconds(warnDuration);
 
         // ===== Nổ: loé sáng rồi chuyển mượt về màu gốc đặc, bật hitbox =====

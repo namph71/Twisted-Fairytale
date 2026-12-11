@@ -65,7 +65,7 @@ public class DelayedAOEDealer : HitDealer
         }
         areas.Clear();
         overlaps.Clear();
-        SoundManager.Instance.PlaySFX(DetonateSound);
+        PlayAttackSFX(DetonateSound);
         Destroy(gameObject, activeDuration); // 0 = huỷ cuối frame này
     }
     protected override void OnTriggerEnter2D(Collider2D col)

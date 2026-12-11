@@ -58,6 +58,7 @@ public class TripleTarget : BaseBossAbility
             var target = enemy.TargetPlayer;
             if (target != null && !target.IsDead && !enemy.IsDead)
             {
+                if (i == 0) guardianVoice?.PlayAttack2();
                 SpawnExplosion(target.AttackHitboxCenter);
                 if (extraExplosions)
                 {

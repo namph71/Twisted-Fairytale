@@ -8,7 +8,8 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
     private const float HurtFlashDuration = 0.15f;
     private static readonly WaitForSeconds HurtWait = new(HurtFlashDuration);
     private float HP;
-    public bool IsEnraged { get; private set; }
+    internal bool IsAtOrBelowHalfHealth => HP > 0f && HP <= MaxHealth * EnrageHealthFraction;
+    public bool IsEnraged => enemy.enemyData.UseGuardianHealthPhases && IsAtOrBelowHalfHealth;
     [SerializeField] private Color HurtColor;
     [SerializeField] private GameObject HitEffect;
     private BaseEnemy enemy;
@@ -44,6 +45,7 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
         if (source == this.gameObject || enemy.IsDead) return;
         if (sideSwitch != null && sideSwitch.IsFeigningDeath) return;
         float previousHealth = HP;
+        bool wasEnraged = IsEnraged;
         HP -= amount;
         if (sideSwitch != null)
         {
@@ -59,9 +61,8 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
             if (TryGetComponent(out Orb orb)) orb.NotifyDefeated(source);
             return;
         }
-        if (enemy.enemyData.UseGuardianHealthPhases && !IsEnraged && HP <= MaxHealth * EnrageHealthFraction)
+        if (!wasEnraged && IsEnraged)
         {
-            IsEnraged = true;
             if (source != null && source.GetComponentInParent<PlayerController>() is PlayerController attacker && !attacker.IsDead)
                 attacker.Movement.KnockBack(attacker.Rb.position - (Vector2)transform.position, 68f, 0.825f,
                     carryMomentum: true);
@@ -76,16 +77,24 @@ public class EnemyHP : MonoBehaviour, IDamageable, IHealth
 
     public void RegainHP(float amount)
     {
+        bool wasBelowHalf = IsAtOrBelowHalfHealth;
         HP = Mathf.Min(HP + amount, MaxHealth);
+        if (wasBelowHalf && !IsAtOrBelowHalfHealth) ResetLowHealthAbilities();
         HealthChanged?.Invoke(HP, MaxHealth, false);
     }
 
     /// <summary>Đầy máu theo giai đoạn hiện tại (hồi sinh, bước vào góc nhìn thật).</summary>
     public void ResetHealth()
     {
-        IsEnraged = false;
         HP = MaxHealth;
+        ResetLowHealthAbilities();
         HealthChanged?.Invoke(HP, MaxHealth, false);
+    }
+
+    private void ResetLowHealthAbilities()
+    {
+        if (sideSwitch != null) sideSwitch.ResetLowHealthPhase();
+        if (earthAttack != null) earthAttack.ResetLowHealthPhase();
     }
     private IEnumerator HurtEffect()
     {

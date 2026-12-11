@@ -91,7 +91,7 @@ public class SurpriseLightning : BaseBossAbility
 
         // ===== 1. Ngắm: bám theo player, sáng và dày dần =====
         aimLine.enabled = true;
-        SoundManager.Instance?.PlaySFX(SoundManager.Instance?.Lightning_Charge_Sound);
+        SoundManager.Instance?.PlayBossAbilitySFX(SoundManager.Instance?.Lightning_Charge_Sound);
 
         for (float t = 0f; t < aimTime; t += Time.deltaTime)
         {
@@ -119,7 +119,7 @@ public class SurpriseLightning : BaseBossAbility
         if (player == null || player.IsDead || (sideSwitch != null && sideSwitch.IsFeigningDeath)) yield break;
         Vector2 to = TargetPos(player);
 
-        SoundManager.Instance?.PlaySFX(SoundManager.Instance?.Lightning_Blast_Sound);
+        SoundManager.Instance?.PlayBossAbilitySFX(SoundManager.Instance?.Lightning_Blast_Sound);
         SpawnBlast(to);
 
         // Gọi thẳng vào máu như HomingProjectile: không qua hitbox nên không có perfect dodge, giữ F thì đỡ được

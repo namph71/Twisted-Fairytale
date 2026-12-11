@@ -27,10 +27,12 @@ public sealed class FeatherFall : BaseBossAbility
                 if (sideSwitch != null && enemy.TargetPlayer != null) yield return sideSwitch.PlayAttack();
 
                 float scale = 1f;
-                bool upgraded = sideSwitch != null && sideSwitch.HasAwakenedFromFeignedDeath;
+                bool upgraded = sideSwitch != null && IsAtOrBelowHalfHealth;
                 int maxDrops = upgraded ? UpgradedMaxDrops : ExtraDropChances.Length + 1;
                 if (DropAtTarget(scale))
                 {
+                    if (sideSwitch != null) guardianVoice?.PlayAttack2();
+                    else guardianVoice?.PlayAttack1();
                     for (int dropIndex = 1; dropIndex < maxDrops; dropIndex++)
                     {
                         float chance = upgraded ? (UpgradedMaxDrops - dropIndex) / (float)UpgradedMaxDrops
@@ -38,6 +40,7 @@ public sealed class FeatherFall : BaseBossAbility
                         if (chance < 1f && Random.value >= chance) break;
 
                         yield return new WaitForSeconds(dropInterval);
+                        if (upgraded && !IsAtOrBelowHalfHealth) break;
                         scale *= scalePerDrop;
                         if (!DropAtTarget(scale)) break;
                     }

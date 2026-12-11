@@ -212,6 +212,10 @@ public class StoryManager : MonoBehaviour
     {
         bossesFinishingAttacks++;
         yield return boss.WaitForAttacksToFinish();
+        if (boss != null && boss.TryGetComponent(out GuardianVoice voice))
+        {
+            while (voice != null && Time.unscaledTime < voice.DeathVoiceEndsAt) yield return null;
+        }
         bossesFinishingAttacks--;
         QueueBossImages(ImageCutscene.Play(transform, new[] { image }, bossImageDuration));
     }

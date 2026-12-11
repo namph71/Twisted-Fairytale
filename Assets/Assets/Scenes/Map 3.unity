@@ -5304,7 +5304,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 0bab18109cc0d434fa35ed3a525ef1e2, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 0.9
   Loop: 0
@@ -12200,7 +12200,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: -2606526758116520206, guid: edf9b5fdb16c49849b8b05e080d9f005, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 0bab18109cc0d434fa35ed3a525ef1e2, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 0.9
   Loop: 0
@@ -17507,7 +17507,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 0bab18109cc0d434fa35ed3a525ef1e2, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 0.9
   Loop: 0
@@ -28673,7 +28673,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 0bab18109cc0d434fa35ed3a525ef1e2, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 0.9
   Loop: 0
@@ -76715,7 +76715,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 0bab18109cc0d434fa35ed3a525ef1e2, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 0.9
   Loop: 0
@@ -97453,7 +97453,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 0bab18109cc0d434fa35ed3a525ef1e2, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 0.9
   Loop: 0
@@ -124916,7 +124916,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 0bab18109cc0d434fa35ed3a525ef1e2, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 0.9
   Loop: 0
@@ -134644,7 +134644,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: -2606526758116520206, guid: edf9b5fdb16c49849b8b05e080d9f005, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 0bab18109cc0d434fa35ed3a525ef1e2, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 0.9
   Loop: 0
@@ -180028,7 +180028,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 0bab18109cc0d434fa35ed3a525ef1e2, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 0.9
   Loop: 0
@@ -216208,7 +216208,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: -2606526758116520206, guid: edf9b5fdb16c49849b8b05e080d9f005, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 0bab18109cc0d434fa35ed3a525ef1e2, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 0.9
   Loop: 0
@@ -221459,7 +221459,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: -2606526758116520206, guid: edf9b5fdb16c49849b8b05e080d9f005, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 0bab18109cc0d434fa35ed3a525ef1e2, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 0.9
   Loop: 0
@@ -293959,7 +293959,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 0bab18109cc0d434fa35ed3a525ef1e2, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 0.9
   Loop: 0
@@ -326708,6 +326708,7 @@ GameObject:
   - component: {fileID: 8000000239}
   - component: {fileID: 8101000001}
   - component: {fileID: 8101000002}
+  - component: {fileID: 8101000010}
   m_Layer: 7
   m_Name: Boss1
   m_TagString: Untagged
@@ -326715,6 +326716,24 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &8101000010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8000000237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb6d46db1a0746a9a37de8b4bcc89113, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  start: {fileID: 8300000, guid: d7e5decd443c0417993b23e8add10bcb, type: 3}
+  attack1: {fileID: 8300000, guid: 3d6087d93b15a4de08d476fbcddeea37, type: 3}
+  attack2: {fileID: 8300000, guid: e45055c0bee93499ca4d1cd11c633dad, type: 3}
+  defend: {fileID: 8300000, guid: 51059648d161a480aa9467d0b2740aad, type: 3}
+  taunt: {fileID: 8300000, guid: 3ad05055a96b340fcbd55c6fa485985d, type: 3}
+  funny: {fileID: 8300000, guid: 26df25072bca64293bf048f80759f475, type: 3}
 --- !u!4 &8000000238
 Transform:
   m_ObjectHideFlags: 0
@@ -326830,6 +326849,7 @@ MonoBehaviour:
   flashColor: {r: 0.57, g: 0.98, b: 1, a: 1}
   flashDuration: 0.08
   BlastSound: {fileID: 8300000, guid: 074cee5e8624aa4428300be00e1d2bd2, type: 3}
+  blastVolumeScale: 1.2
   fadeOutDuration: 0.25
   fadeOutRise: 0.25
 --- !u!114 &8000000244

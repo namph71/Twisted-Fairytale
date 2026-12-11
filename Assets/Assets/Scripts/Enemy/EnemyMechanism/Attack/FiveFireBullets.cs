@@ -13,6 +13,7 @@ public class FiveFireBullets : BaseBossAbility
         {
             if (CanUse && HasTarget && TryStartStandardAttackAnimation())
             {
+                guardianVoice?.PlayAttack2();
                 for (int i = 0; i < BulletNumbers; i++)
                 {
                     if (!HasTarget || !enemy.IsAttackDelayComplete) break;

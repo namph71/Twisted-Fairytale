@@ -6,11 +6,14 @@
 ///
 /// Trình tự:
 ///   Enter        -> dừng lại, tắt va chạm, chơi animation Die, bắn event Died
-///   sau deathSequenceTime -> bắn event DeathSequenceFinished (hiện màn Game Over, load checkpoint...)
+///   sau lời thoại và khoảng chờ -> bắn event DeathSequenceFinished
 /// </summary>
 public class PlayerDieState : PlayerState
 {
     private bool sequenceFinished;
+    private float? voiceEndedAt;
+    internal bool HasDeathVoice { get; private set; }
+    internal bool WaitingForVoice => HasDeathVoice && !sequenceFinished;
 
     public PlayerDieState(PlayerController p, PlayerStateMachine m) : base(p, m) { }
 
@@ -24,6 +27,8 @@ public class PlayerDieState : PlayerState
         player.Rb.simulated = false;    // tắt va chạm: enemy đi xuyên qua, không bị đẩy xác
 
         player.PlayAnimation("Die", restart: true);
+        voiceEndedAt = null;
+        HasDeathVoice = player.Voice.PlayDeath();
         player.RaiseDied();
     }
 
@@ -31,12 +36,17 @@ public class PlayerDieState : PlayerState
     {
         base.LogicUpdate();
 
-        // Không đọc input, không chuyển state: chết là chết.
-        if (!sequenceFinished && StateTime >= player.deathSequenceTime)
+        if (sequenceFinished) return;
+        if (HasDeathVoice)
         {
-            sequenceFinished = true;
-            player.RaiseDeathSequenceFinished();
+            if (player.Voice.IsPlaying) return;
+            voiceEndedAt ??= Time.unscaledTime;
+            if (Time.unscaledTime < voiceEndedAt.Value + 1f || Time.timeScale == 0f) return;
         }
+        else if (StateTime < player.deathSequenceTime) return;
+
+        sequenceFinished = true;
+        player.RaiseDeathSequenceFinished();
     }
 
     public override void Exit()

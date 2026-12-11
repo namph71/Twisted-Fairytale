@@ -38553,6 +38553,7 @@ MonoBehaviour:
   keepRangeMultiplier: 1.3
   lockMemory: 1
   lungeStopDistance: 0.6
+  earthEyePriorityRange: 3
   defaultMaterial: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   outlineMaterial: {fileID: 2100000, guid: 9a9732962f54c4d4f8870a1ef9130b26, type: 2}
 --- !u!114 &135560503
@@ -60066,6 +60067,7 @@ GameObject:
   - component: {fileID: 272558298}
   - component: {fileID: 272558311}
   - component: {fileID: 272558312}
+  - component: {fileID: 8101000012}
   m_Layer: 7
   m_Name: Guardian1_Map2
   m_TagString: Guardian
@@ -98308,7 +98310,7 @@ Transform:
   m_GameObject: {fileID: 422503484}
   serializedVersion: 2
   m_LocalRotation: {x: 0.05807752, y: -0.4727668, z: 0.48334834, w: -0.73450184}
-  m_LocalPosition: {x: 0.4521351, y: 378.14536, z: 45.449707}
+  m_LocalPosition: {x: -15.1, y: 388.9, z: 45.449707}
   m_LocalScale: {x: 5.0310388, y: 3.6026056, z: 3.6026053}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -105958,6 +105960,7 @@ GameObject:
   - component: {fileID: 452919722}
   - component: {fileID: 452919734}
   - component: {fileID: 452919735}
+  - component: {fileID: 8101000015}
   m_Layer: 7
   m_Name: Guardian3_Map1
   m_TagString: Guardian
@@ -106082,6 +106085,7 @@ MonoBehaviour:
   flashColor: {r: 1, g: 1, b: 1, a: 1}
   flashDuration: 0.15
   BlastSound: {fileID: 8300000, guid: 101106cd810615041bb13f121e59a2d7, type: 3}
+  blastVolumeScale: 1
   fadeOutDuration: 0.3
   fadeOutRise: 0.25
 --- !u!114 &452919726
@@ -294338,6 +294342,7 @@ GameObject:
   - component: {fileID: 1333301848}
   - component: {fileID: 1333301849}
   - component: {fileID: 1333301850}
+  - component: {fileID: 8101000014}
   m_Layer: 7
   m_Name: Guardian2_Map2
   m_TagString: Guardian
@@ -321669,7 +321674,7 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 14.05, y: 13.24}
+    oldSize: {x: 12.23, y: 12.89}
     newSize: {x: 14.05, y: 13.24}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -322864,8 +322869,8 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 23
-  m_Sprite: {fileID: 21300000, guid: ff8069e5fbb344232b3b3afc98ee202f, type: 3}
+  m_SortingOrder: 21
+  m_Sprite: {fileID: 21300000, guid: 7b0c0c64f25c34977a4480e99d94ef7c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -328886,7 +328891,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1417595835
 Transform:
   m_ObjectHideFlags: 0
@@ -336424,6 +336429,7 @@ GameObject:
   - component: {fileID: 1443121750}
   - component: {fileID: 1443121763}
   - component: {fileID: 1443121764}
+  - component: {fileID: 8101000010}
   m_Layer: 7
   m_Name: Boss1
   m_TagString: Untagged
@@ -336546,6 +336552,7 @@ MonoBehaviour:
   flashColor: {r: 0.57, g: 0.98, b: 1, a: 1}
   flashDuration: 0.08
   BlastSound: {fileID: 8300000, guid: 074cee5e8624aa4428300be00e1d2bd2, type: 3}
+  blastVolumeScale: 1
   fadeOutDuration: 0.25
   fadeOutRise: 0.25
 --- !u!114 &1443121755
@@ -362674,6 +362681,7 @@ GameObject:
   - component: {fileID: 1605257969}
   - component: {fileID: 1605257970}
   - component: {fileID: 1605257971}
+  - component: {fileID: 8101000016}
   m_Layer: 7
   m_Name: Guardian3_Map2
   m_TagString: Guardian
@@ -363986,6 +363994,7 @@ MonoBehaviour:
   flashColor: {r: 1, g: 1, b: 1, a: 1}
   flashDuration: 0.15
   BlastSound: {fileID: 8300000, guid: 101106cd810615041bb13f121e59a2d7, type: 3}
+  blastVolumeScale: 1
   fadeOutDuration: 0.3
   fadeOutRise: 0.25
 --- !u!1 &1606728656
@@ -392211,7 +392220,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1747798149
 Transform:
   m_ObjectHideFlags: 0
@@ -411575,7 +411584,7 @@ Transform:
   m_GameObject: {fileID: 1808582739}
   serializedVersion: 2
   m_LocalRotation: {x: 0.05807752, y: -0.4727668, z: 0.48334834, w: -0.73450184}
-  m_LocalPosition: {x: -5.786929, y: 376.47113, z: 52.88416}
+  m_LocalPosition: {x: -16, y: 391.8, z: 52.88416}
   m_LocalScale: {x: 5.0310388, y: 3.6026056, z: 3.6026053}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -447302,6 +447311,7 @@ GameObject:
   - component: {fileID: 2001845961}
   - component: {fileID: 2001845962}
   - component: {fileID: 2001845963}
+  - component: {fileID: 8101000011}
   m_Layer: 7
   m_Name: Guardian1_Map1
   m_TagString: Guardian
@@ -488778,6 +488788,7 @@ GameObject:
   - component: {fileID: 2079689461}
   - component: {fileID: 2079689477}
   - component: {fileID: 2079689478}
+  - component: {fileID: 8101000013}
   m_Layer: 7
   m_Name: Guardian2_Map1
   m_TagString: Guardian
@@ -508264,6 +508275,126 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8b7975634d63ca46811fa210c3fe9a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &8101000010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1443121748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb6d46db1a0746a9a37de8b4bcc89113, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  start: {fileID: 8300000, guid: 2be1069a163ac4f78bb03e332a562012, type: 3}
+  attack1: {fileID: 8300000, guid: d12a6608d214a4eb68d3fffac6977bb5, type: 3}
+  attack2: {fileID: 8300000, guid: a04989be690764538a9a7ebb4d42c951, type: 3}
+  defend: {fileID: 8300000, guid: 7cfd36da817884fbf99e0c82cd83d1bb, type: 3}
+  taunt: {fileID: 8300000, guid: a1d6b54f6562e40a2a65985a7df3dd05, type: 3}
+  funny: {fileID: 8300000, guid: 26df25072bca64293bf048f80759f475, type: 3}
+--- !u!114 &8101000011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2001845946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea6e3c6047dd4eeb9398c6bc91937fbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  opening: {fileID: 8300000, guid: 1e6b86810d6ae499e9f69ff72067b799, type: 3}
+  attack1: {fileID: 8300000, guid: 366a6cc9efc94467ea1a51c75130859c, type: 3}
+  attack2: {fileID: 8300000, guid: 2e17ea0909b8b4b0482c5a13eaf00535, type: 3}
+  halfHealth: {fileID: 8300000, guid: 4cc0b231b5b7b4e58b6d7de32d0af023, type: 3}
+  defeated: {fileID: 8300000, guid: 71ef10c80f0684ab581cded486a52c0a, type: 3}
+--- !u!114 &8101000012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 272558296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea6e3c6047dd4eeb9398c6bc91937fbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  opening: {fileID: 8300000, guid: c6ea59e3aea46407f9ffbb06bec7bd7f, type: 3}
+  attack1: {fileID: 8300000, guid: 5ddeb9c579f63411797d90e752a37c4b, type: 3}
+  attack2: {fileID: 8300000, guid: 4f3658e0138a746c19fc28c3529e5a78, type: 3}
+  halfHealth: {fileID: 8300000, guid: 4cc0b231b5b7b4e58b6d7de32d0af023, type: 3}
+  defeated: {fileID: 8300000, guid: a52b631422cef4554afd2c7bcf35fbad, type: 3}
+--- !u!114 &8101000013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2079689459}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea6e3c6047dd4eeb9398c6bc91937fbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  opening: {fileID: 8300000, guid: d0b864fd7299f4c5686eabf995cf3ac1, type: 3}
+  attack1: {fileID: 8300000, guid: 7b9869b7d36bf49fc8d5b0e1b9132f7a, type: 3}
+  attack2: {fileID: 8300000, guid: 4761f911af92b4c738acce00db19ac76, type: 3}
+  halfHealth: {fileID: 8300000, guid: 815640612d99d4cec9d3e1f48db3b98b, type: 3}
+  defeated: {fileID: 8300000, guid: f86aa44e6643149f4b9f8f78992fa806, type: 3}
+--- !u!114 &8101000014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1333301829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea6e3c6047dd4eeb9398c6bc91937fbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  opening: {fileID: 8300000, guid: 9c9555dcafff64a7c9c18ea403eaa5b2, type: 3}
+  attack1: {fileID: 8300000, guid: fd8716852e3d447298bd2e427c9bf772, type: 3}
+  attack2: {fileID: 8300000, guid: 96f2bcf5655ac49599cce4c2744e6c0c, type: 3}
+  halfHealth: {fileID: 8300000, guid: 815640612d99d4cec9d3e1f48db3b98b, type: 3}
+  defeated: {fileID: 8300000, guid: ab555df7743a5494d8c087c1234f40ac, type: 3}
+--- !u!114 &8101000015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 452919720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea6e3c6047dd4eeb9398c6bc91937fbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  opening: {fileID: 8300000, guid: 50b1c11feae554412b888774dbf5ad59, type: 3}
+  attack1: {fileID: 8300000, guid: 9a1582580823d410d86daf83f56c366c, type: 3}
+  attack2: {fileID: 8300000, guid: 5ba1f94168381431e83ce1bb07774c59, type: 3}
+  halfHealth: {fileID: 8300000, guid: 092dc8613754f41329f88a63c0b3fc56, type: 3}
+  defeated: {fileID: 8300000, guid: 8ae3e88e4e0054bf896acb0a6c661467, type: 3}
+--- !u!114 &8101000016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1605257954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea6e3c6047dd4eeb9398c6bc91937fbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  opening: {fileID: 8300000, guid: 8002899dbf63c4122be51cceb59313e1, type: 3}
+  attack1: {fileID: 8300000, guid: 649778143596d43e1a256523a3ec1dc9, type: 3}
+  attack2: {fileID: 8300000, guid: f8db11aa7a1d642959072522de500d19, type: 3}
+  halfHealth: {fileID: 8300000, guid: 092dc8613754f41329f88a63c0b3fc56, type: 3}
+  defeated: {fileID: 8300000, guid: 7a57fc6ff53b541899f02b6647612565, type: 3}
 --- !u!95 &1160356261631345646
 Animator:
   serializedVersion: 7

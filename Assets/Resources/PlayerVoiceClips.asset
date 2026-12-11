@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56e3b7eb24484d6986f888aafd308b5f, type: 3}
+  m_Name: PlayerVoiceClips
+  m_EditorClassIdentifier:
+  Attack: {fileID: 8300000, guid: a9babc830177a41329eeb86cc7eb6998, type: 3}
+  Hurt: {fileID: 8300000, guid: 4562fdb9a38274fce8378124105887f0, type: 3}
+  Die: {fileID: 8300000, guid: f089cb931abd6436c955aaf83fb6959e, type: 3}
+  Revive: {fileID: 8300000, guid: d61a99a7f8fd64c4f8a007903482e4c6, type: 3}
+  GreatswordUltimate: {fileID: 8300000, guid: d3189a55270a44a32b168268b3aec08e, type: 3}
+  SpearUltimate: {fileID: 8300000, guid: 1c5ff89cfddae4ab5ae4b83ad59ae59b, type: 3}
+  SwordUltimate: {fileID: 8300000, guid: bb26e234845414466b118b566b77d7c2, type: 3}

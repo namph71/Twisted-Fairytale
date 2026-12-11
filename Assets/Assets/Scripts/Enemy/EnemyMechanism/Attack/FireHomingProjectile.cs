@@ -74,6 +74,7 @@ public class FireHomingProjectile : BaseBossAbility
         var target = enemy.TargetPlayer;
         if (!CanUse || target == null || target.IsDead || enemy.IsDead) return;
 
+        guardianVoice?.PlayAttack1();
         FireAtTarget(target, 0f);
     }
 

@@ -72,6 +72,7 @@ public sealed class DamagingTileAttack : BaseBossAbility
                 while (Time.time < landAt && IsTargetInArena(target)) yield return null;
                 if (Time.time >= landAt && IsTargetInArena(target) && CanCreateZone && CanPlaceZone(landingPosition))
                 {
+                    guardianVoice?.PlayAttack1();
                     ShowZone(landingPosition);
                     while (isSlamming) yield return null;
                     lastCastEndedAt = Time.time;
@@ -100,7 +101,7 @@ public sealed class DamagingTileAttack : BaseBossAbility
         {
             SetEyeSlamHeight(SlamHeight(1f));
             var player = PlayerController.Instance;
-            SoundManager.Instance?.PlaySFX(eyePrefab.ZoneExplosionSound);
+            SoundManager.Instance?.PlayBossAbilitySFX(eyePrefab.ZoneExplosionSound);
             if (player != null && !player.IsDead && IsInArena(player.Rb.position) &&
                 IsInsideAnyZone(player.Rb.position, slamRadius))
             {
@@ -274,7 +275,7 @@ public sealed class DamagingTileAttack : BaseBossAbility
         EarthEye eye = Instantiate(eyePrefab, zone.transform, false);
         eye.Init(this, HasEarthUpgrade ? 30f : 20f);
         zones.Add(eye);
-        SoundManager.Instance?.PlaySFX(earthImpactSound);
+        SoundManager.Instance?.PlayBossAbilitySFX(earthImpactSound);
 
         var player = PlayerController.Instance;
         if (player != null && !player.IsDead && IsInArena(player.Rb.position) &&
@@ -298,8 +299,14 @@ public sealed class DamagingTileAttack : BaseBossAbility
     private void OnDisable()
     {
         ClearZones();
+        ResetLowHealthPhase();
+    }
+
+    internal void ResetLowHealthPhase()
+    {
         damageSinceBonusEye = 0f;
         pendingBonusEyes = 0;
+        SetSlowedPlayer(null);
     }
 
     private void ClearZones()

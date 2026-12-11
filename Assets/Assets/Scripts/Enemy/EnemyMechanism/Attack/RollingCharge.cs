@@ -28,7 +28,6 @@ public sealed class RollingCharge : BaseBossAbility
     private bool rolling;
     private bool hitPlayer;
     private bool hasFinishedRoll;
-    private bool IsRollingEnraged => bossHealth != null && bossHealth.CurrentHealth <= bossHealth.MaxHealth * 0.5f;
 
     protected override void Awake()
     {
@@ -52,10 +51,11 @@ public sealed class RollingCharge : BaseBossAbility
         while (true)
         {
             var target = enemy.TargetPlayer;
-            float cooldown = IsRollingEnraged ? Cooldown * EnragedCooldownMultiplier : Cooldown;
+            float cooldown = IsAtOrBelowHalfHealth ? Cooldown * EnragedCooldownMultiplier : Cooldown;
             if (Time.time - lastRollEnded >= cooldown && CanUse && target != null && !target.IsDead &&
                 arena != null && attackAnimator.TryPlay(back: true, hold: true))
             {
+                guardianVoice?.PlayAttack2();
                 rolling = true;
                 hitPlayer = false;
                 Vector2 start = body.position;

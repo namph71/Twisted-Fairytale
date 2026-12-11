@@ -21,6 +21,7 @@ public class SoundManager : MonoBehaviour
     private const string UI = "UIVolume";
     private const float CutsceneGameVolumeScale = 0.5f;
     private const float CutsceneMusicVolumeScale = 0.25f;
+    private const float BossAbilityVolumeScale = 0.25f;
     private int activeCutscenes;
 
     // ===== 1. Music =====
@@ -208,10 +209,18 @@ public class SoundManager : MonoBehaviour
 
     public void PlayAmbience(AudioClip nextClip) => PlayLoop(AmbienceSource, nextClip);
 
-    public void PlaySFX(AudioClip clip)
+    public void PlaySFX(AudioClip clip) => PlayScaledSFX(clip, 1f);
+
+    private void PlayScaledSFX(AudioClip clip, float volumeScale)
     {
-        if (clip != null) SFXSource.PlayOneShot(clip);
+        if (clip != null) SFXSource.PlayOneShot(clip, volumeScale);
     }
+
+    internal void PlayBossAbilitySFX(AudioClip clip, float volumeScale = 1f)
+        => PlayScaledSFX(clip, BossAbilityVolumeScale * volumeScale);
+
+    internal void PlayBossVoice(AudioClip clip, float volumeScale)
+        => PlayScaledSFX(clip, volumeScale);
 
     public void PlayWeaponSound(WeaponSound sound)
     {

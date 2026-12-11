@@ -39,11 +39,11 @@ public sealed class GuardianSideSwitch : MonoBehaviour
     private SpriteRenderer sprite;
     private int frontSortingOrder;
     private bool hasFeignedDeath;
+    private Coroutine feignDeathRoutine;
     private bool parried;
     private HitDealer frontWave;
     private HitDealer backWave;
     internal bool IsFeigningDeath { get; private set; }
-    internal bool HasAwakenedFromFeignedDeath { get; private set; }
 
     private void Awake()
     {
@@ -69,7 +69,6 @@ public sealed class GuardianSideSwitch : MonoBehaviour
         activeAttack = null;
         activeAttackAnimation = 0;
         hasFeignedDeath = false;
-        HasAwakenedFromFeignedDeath = false;
         isBack = true;
         MoveTo(backLocalPosition);
         if (animator.isInitialized) animator.Play(IdleBack, 0, 0f);
@@ -77,11 +76,24 @@ public sealed class GuardianSideSwitch : MonoBehaviour
 
     private void OnDisable()
     {
+        ResetLowHealthPhase();
+    }
+
+    internal void ResetLowHealthPhase()
+    {
+        hasFeignedDeath = false;
+        if (feignDeathRoutine != null)
+        {
+            StopCoroutine(feignDeathRoutine);
+            feignDeathRoutine = null;
+        }
         if (!IsFeigningDeath) return;
         ClearFangWave();
         corpse.Hide();
         sprite.enabled = true;
         IsFeigningDeath = false;
+        if (animator.isActiveAndEnabled && animator.isInitialized)
+            animator.Play(isBack ? IdleBack : IdleFront, 0, 0f);
         FeignedDeathChanged?.Invoke(enemy, false);
     }
 
@@ -105,7 +117,7 @@ public sealed class GuardianSideSwitch : MonoBehaviour
         fang.CancelNormalFan();
         if (TryGetComponent(out FeatherFall fall)) fall.CancelVolley();
         FeignedDeathChanged?.Invoke(enemy, true);
-        StartCoroutine(FeignDeath());
+        feignDeathRoutine = StartCoroutine(FeignDeath());
     }
 
     private IEnumerator FeignDeath()
@@ -141,7 +153,6 @@ public sealed class GuardianSideSwitch : MonoBehaviour
             MoveTo(isBack ? backLocalPosition : frontLocalPosition);
             sprite.enabled = true;
             yield return PlayStateUntil(isBack ? RecallBack : RecallFront, 1f);
-            HasAwakenedFromFeignedDeath = true;
         }
         else
         {
@@ -149,6 +160,7 @@ public sealed class GuardianSideSwitch : MonoBehaviour
         }
         animator.Play(isBack ? IdleBack : IdleFront, 0, 0f);
         IsFeigningDeath = false;
+        feignDeathRoutine = null;
         FeignedDeathChanged?.Invoke(enemy, false);
     }
 

@@ -9686,6 +9686,7 @@ GameObject:
   - component: {fileID: 211181896}
   - component: {fileID: 211181895}
   - component: {fileID: 211181894}
+  - component: {fileID: 8101000011}
   m_Layer: 7
   m_Name: Eye of Twilight
   m_TagString: Untagged
@@ -9693,6 +9694,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &8101000011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 211181893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea6e3c6047dd4eeb9398c6bc91937fbc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  opening: {fileID: 8300000, guid: d0b864fd7299f4c5686eabf995cf3ac1, type: 3}
+  attack1: {fileID: 8300000, guid: 7b9869b7d36bf49fc8d5b0e1b9132f7a, type: 3}
+  attack2: {fileID: 8300000, guid: 4761f911af92b4c738acce00db19ac76, type: 3}
+  halfHealth: {fileID: 8300000, guid: 815640612d99d4cec9d3e1f48db3b98b, type: 3}
+  defeated: {fileID: 8300000, guid: f86aa44e6643149f4b9f8f78992fa806, type: 3}
 --- !u!114 &211181894
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27955,6 +27973,7 @@ GameObject:
   - component: {fileID: 624406100}
   - component: {fileID: 624406099}
   - component: {fileID: 624406098}
+  - component: {fileID: 8101000010}
   m_Layer: 7
   m_Name: Guardian1
   m_TagString: Untagged
@@ -27962,6 +27981,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &8101000010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 624406097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea6e3c6047dd4eeb9398c6bc91937fbc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  opening: {fileID: 8300000, guid: 1e6b86810d6ae499e9f69ff72067b799, type: 3}
+  attack1: {fileID: 8300000, guid: 366a6cc9efc94467ea1a51c75130859c, type: 3}
+  attack2: {fileID: 8300000, guid: 2e17ea0909b8b4b0482c5a13eaf00535, type: 3}
+  halfHealth: {fileID: 8300000, guid: 4cc0b231b5b7b4e58b6d7de32d0af023, type: 3}
+  defeated: {fileID: 8300000, guid: 71ef10c80f0684ab581cded486a52c0a, type: 3}
 --- !u!114 &624406098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44778,6 +44814,7 @@ GameObject:
   - component: {fileID: 931734047}
   - component: {fileID: 931734046}
   - component: {fileID: 931734045}
+  - component: {fileID: 8101000012}
   m_Layer: 7
   m_Name: Guardian3
   m_TagString: Untagged
@@ -44785,6 +44822,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &8101000012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 931734044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea6e3c6047dd4eeb9398c6bc91937fbc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  opening: {fileID: 8300000, guid: 50b1c11feae554412b888774dbf5ad59, type: 3}
+  attack1: {fileID: 8300000, guid: 9a1582580823d410d86daf83f56c366c, type: 3}
+  attack2: {fileID: 8300000, guid: 5ba1f94168381431e83ce1bb07774c59, type: 3}
+  halfHealth: {fileID: 8300000, guid: 092dc8613754f41329f88a63c0b3fc56, type: 3}
+  defeated: {fileID: 8300000, guid: 8ae3e88e4e0054bf896acb0a6c661467, type: 3}
 --- !u!114 &931734045
 MonoBehaviour:
   m_ObjectHideFlags: 0
