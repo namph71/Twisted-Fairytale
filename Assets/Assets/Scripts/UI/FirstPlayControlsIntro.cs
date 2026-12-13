@@ -1,9 +1,8 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
-[RequireComponent(typeof(Canvas))]
 public sealed class FirstPlayControlsIntro : MonoBehaviour
 {
     [Serializable]
@@ -11,24 +10,30 @@ public sealed class FirstPlayControlsIntro : MonoBehaviour
     {
         public RectTransform Target;
         public string Title;
-        public string Description;
+        [TextArea] public string Description;
     }
 
-    [SerializeField] private Font titleFont;
-    [SerializeField] private Font bodyFont;
     [SerializeField] private Step[] steps;
 
-    private const float StepDuration = 2f;
+    [Header("UI dựng sẵn trong Canvas")]
+    [SerializeField] private RectTransform overlay;
+    [SerializeField] private RectTransform dimTop;
+    [SerializeField] private RectTransform dimBottom;
+    [SerializeField] private RectTransform dimLeft;
+    [SerializeField] private RectTransform dimRight;
+    [SerializeField] private RectTransform frame;
+    [SerializeField] private RectTransform controlTag;
+    [SerializeField] private TMP_Text title;
+    [SerializeField] private TMP_Text description;
+
     private const float Margin = 12f;
-    private static readonly Color Gold = new Color32(244, 202, 118, 255);
+    private const float FramePadding = 5f;
+    // Chạm quá sớm (vd chạm 2 lần liền) không bị tính, tránh lướt qua bước mới
+    private const float MinStepTime = 0.3f;
     private readonly Vector3[] corners = new Vector3[4];
-
-    private RectTransform overlay;
-    private RectTransform frame;
-    private RectTransform controlTag;
-    private Text title;
-    private Text description;
-
+    private Coroutine running;
+    private bool tapped;
+    private bool paused;
     private static bool CanShow => !LoadingScreen.IsVisible && Time.timeScale > 0f &&
         StoryManager.Instance?.BlocksPlayerInput != true;
 
@@ -51,122 +56,95 @@ public sealed class FirstPlayControlsIntro : MonoBehaviour
     }
 #endif
 
-    private IEnumerator Start()
+    private static bool AlreadySeen => PlayerPrefs.GetInt(SaveKeys.ControlsIntroSeen) != 0;
+
+    private void Awake() => overlay.gameObject.SetActive(false);
+
+    private void Start()
     {
 #if UNITY_EDITOR
-        if (Map2BossTest.IsRunning) yield break;
+        if (Map2BossTest.IsRunning) return;
         bool replayRequested = UnityEditor.SessionState.GetBool(ReplayRequestedKey, false) ||
             System.IO.File.Exists(ReplayRequestPath);
-        if (replayRequested)
-        {
-            ResetSeenFlag();
-            Debug.Log("[Controls Intro] Đã đặt cờ về 0 trong Unity trước khi hiển thị.", this);
-        }
-        else if (AlreadySeen)
-        {
-            Debug.Log("[Controls Intro] Bỏ qua vì cờ đã xem đang bằng 1.", this);
-            yield break;
-        }
+        if (replayRequested) ResetSeenFlag();
+        else if (AlreadySeen) return;
 #else
-        if (AlreadySeen) yield break;
+        if (AlreadySeen) return;
 #endif
+        running = StartCoroutine(Play());
+    }
 
-        // Let the gameplay canvas lay out after the transition before positioning the first tag.
+    // Nút "?" gọi hàm này (OnClick trong Inspector)
+    public void Replay()
+    {
+        if (running != null) StopCoroutine(running);
+        Resume();
+        running = StartCoroutine(Play());
+    }
+
+    // TapCatcher gọi hàm này (OnClick trong Inspector)
+    public void Next() => tapped = true;
+
+    private IEnumerator Play()
+    {
         while (!CanShow) yield return null;
         yield return null;
+
+        // Dừng game trong lúc hướng dẫn để người chơi không bị đánh khi đang đọc
+        Time.timeScale = 0f;
+        paused = true;
+        overlay.gameObject.SetActive(true);
+
+        bool shown = false;
         foreach (Step step in steps)
         {
             if (step.Target == null || !step.Target.gameObject.activeInHierarchy) continue;
-            if (overlay == null)
-            {
-                CreateOverlay();
-                Canvas.ForceUpdateCanvases();
-#if UNITY_EDITOR
-                Debug.Log("[Controls Intro] Bắt đầu hiển thị hướng dẫn trong GameScene.", this);
-#endif
-            }
-
+            shown = true;
             title.text = step.Title;
             description.text = step.Description;
-            float elapsed = 0f;
-            while (step.Target != null && step.Target.gameObject.activeInHierarchy && elapsed < StepDuration)
-            {
-                bool visible = CanShow;
-                overlay.gameObject.SetActive(visible);
-                if (visible)
-                {
-                    PlaceTag(step.Target);
-                    elapsed += Time.unscaledDeltaTime;
-                }
+            tapped = false;
+            float shownFor = 0f;
 
+            while (step.Target != null && step.Target.gameObject.activeInHierarchy)
+            {
+                PlaceTag(step.Target);
+                shownFor += Time.unscaledDeltaTime;
+                if (tapped)
+                {
+                    if (shownFor >= MinStepTime) break;
+                    tapped = false;
+                }
                 yield return null;
             }
         }
 
-        if (overlay != null)
-        {
-            PlayerPrefs.SetInt(SaveKeys.ControlsIntroSeen, 1);
-            PlayerPrefs.Save();
-#if UNITY_EDITOR
-            UnityEditor.SessionState.EraseBool(ReplayRequestedKey);
-            if (System.IO.File.Exists(ReplayRequestPath)) System.IO.File.Delete(ReplayRequestPath);
-            Debug.Log("[Controls Intro] Đã hoàn tất hướng dẫn và lưu cờ bằng 1.", this);
-#endif
-            RemoveOverlay();
-        }
-    }
+        overlay.gameObject.SetActive(false);
+        Resume();
+        running = null;
+        if (!shown) yield break;
 
-    private static bool AlreadySeen => PlayerPrefs.GetInt(SaveKeys.ControlsIntroSeen) != 0;
+        PlayerPrefs.SetInt(SaveKeys.ControlsIntroSeen, 1);
+        PlayerPrefs.Save();
+#if UNITY_EDITOR
+        UnityEditor.SessionState.EraseBool(ReplayRequestedKey);
+        if (System.IO.File.Exists(ReplayRequestPath)) System.IO.File.Delete(ReplayRequestPath);
+#endif
+    }
 
     private void OnDisable()
     {
         StopAllCoroutines();
-        RemoveOverlay();
+        running = null;
+        Resume();
+        if (overlay != null) overlay.gameObject.SetActive(false);
     }
 
-    private void RemoveOverlay()
+    private void Resume()
     {
-        if (overlay == null) return;
-        Destroy(overlay.gameObject);
-        overlay = null;
+        if (!paused) return;
+        paused = false;
+        Time.timeScale = 1f;
     }
-
-    private void CreateOverlay()
-    {
-        overlay = new GameObject("First Play Controls", typeof(RectTransform))
-            .GetComponent<RectTransform>();
-        overlay.SetParent(transform, false);
-        overlay.SetAsLastSibling();
-        overlay.pivot = new Vector2(0.5f, 0.5f);
-        overlay.anchorMin = Vector2.zero;
-        overlay.anchorMax = Vector2.one;
-        overlay.offsetMin = overlay.offsetMax = Vector2.zero;
-
-        frame = new GameObject("Control Highlight", typeof(RectTransform)).GetComponent<RectTransform>();
-        frame.SetParent(overlay, false);
-        frame.anchorMin = frame.anchorMax = new Vector2(0.5f, 0.5f);
-        for (int side = 0; side < 2; side++)
-        {
-            RectTransform horizontal = AddImage(frame, "Horizontal Edge", Gold);
-            horizontal.anchorMin = new Vector2(0f, side);
-            horizontal.anchorMax = new Vector2(1f, side);
-            horizontal.pivot = new Vector2(0.5f, side);
-            horizontal.sizeDelta = new Vector2(0f, 3f);
-
-            RectTransform vertical = AddImage(frame, "Vertical Edge", Gold);
-            vertical.anchorMin = new Vector2(side, 0f);
-            vertical.anchorMax = new Vector2(side, 1f);
-            vertical.pivot = new Vector2(side, 0.5f);
-            vertical.sizeDelta = new Vector2(3f, 0f);
-        }
-
-        controlTag = AddImage(overlay, "Control Tag", new Color32(22, 19, 31, 249));
-        controlTag.anchorMin = controlTag.anchorMax = new Vector2(0.5f, 0.5f);
-        title = AddText("Title", titleFont, 29, Gold, new Vector2(12f, -7f), new Vector2(-12f, -42f));
-        description = AddText("Description", bodyFont, 23, Color.white,
-            new Vector2(12f, -42f), new Vector2(-12f, -106f));
-    }
-
     private void PlaceTag(RectTransform target)
     {
         target.GetWorldCorners(corners);
@@ -178,47 +156,31 @@ public sealed class FirstPlayControlsIntro : MonoBehaviour
             min = Vector2.Min(min, point);
             max = Vector2.Max(max, point);
         }
-
-        frame.anchoredPosition = (min + max) * 0.5f;
-        frame.sizeDelta = max - min + Vector2.one * 10f;
+        min -= Vector2.one * FramePadding;
+        max += Vector2.one * FramePadding;
 
         Rect bounds = overlay.rect;
-        controlTag.sizeDelta = new Vector2(Mathf.Min(435f, bounds.width - 2f * Margin), 112f);
-        Vector2 half = controlTag.sizeDelta * 0.5f;
-        // Bottom controls get a tag above them, and top controls get one below.
-        float y = frame.anchoredPosition.y < bounds.center.y
-            ? max.y + Margin + half.y
-            : min.y - Margin - half.y;
+        SetRect(frame, min.x, min.y, max.x, max.y);
+
+        // 4 mảng tối bao quanh lỗ: trên, dưới, trái, phải
+        SetRect(dimTop, bounds.xMin, max.y, bounds.xMax, bounds.yMax);
+        SetRect(dimBottom, bounds.xMin, bounds.yMin, bounds.xMax, min.y);
+        SetRect(dimLeft, bounds.xMin, min.y, min.x, max.y);
+        SetRect(dimRight, max.x, min.y, bounds.xMax, max.y);
+
+        Vector2 half = controlTag.rect.size * 0.5f;
+        Vector2 center = (min + max) * 0.5f;
+        // Nút ở nửa dưới thì ô chữ nằm trên, nút ở nửa trên thì ô chữ nằm dưới
+        float y = center.y < bounds.center.y ? max.y + Margin + half.y : min.y - Margin - half.y;
         controlTag.anchoredPosition = new Vector2(
-            Mathf.Clamp(frame.anchoredPosition.x, bounds.xMin + half.x + Margin, bounds.xMax - half.x - Margin),
+            Mathf.Clamp(center.x, bounds.xMin + half.x + Margin, bounds.xMax - half.x - Margin),
             Mathf.Clamp(y, bounds.yMin + half.y + Margin, bounds.yMax - half.y - Margin));
     }
 
-    private static RectTransform AddImage(Transform parent, string objectName, Color color)
+    private static void SetRect(RectTransform rect, float xMin, float yMin, float xMax, float yMax)
     {
-        Image image = new GameObject(objectName, typeof(Image)).GetComponent<Image>();
-        image.rectTransform.SetParent(parent, false);
-        image.color = color;
-        image.raycastTarget = false;
-        return image.rectTransform;
-    }
-
-    private Text AddText(string objectName, Font font, int size, Color color, Vector2 start, Vector2 end)
-    {
-        Text label = new GameObject(objectName, typeof(Text)).GetComponent<Text>();
-        label.rectTransform.SetParent(controlTag, false);
-        label.rectTransform.anchorMin = new Vector2(0f, 1f);
-        label.rectTransform.anchorMax = Vector2.one;
-        label.rectTransform.offsetMin = new Vector2(start.x, end.y);
-        label.rectTransform.offsetMax = new Vector2(end.x, start.y);
-        label.font = font;
-        label.fontSize = size;
-        label.color = color;
-        label.alignment = TextAnchor.MiddleCenter;
-        label.resizeTextForBestFit = true;
-        label.resizeTextMinSize = 16;
-        label.resizeTextMaxSize = size;
-        label.raycastTarget = false;
-        return label;
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = new Vector2((xMin + xMax) * 0.5f, (yMin + yMax) * 0.5f);
+        rect.sizeDelta = new Vector2(Mathf.Max(0f, xMax - xMin), Mathf.Max(0f, yMax - yMin));
     }
 }
