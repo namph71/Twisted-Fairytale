@@ -269778,44 +269778,45 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a523f890d414861bd33d1431c809acc, type: 3}
   m_Name: ''
   m_EditorClassIdentifier: ''
-  font: {fileID: 12800000, guid: e3265ab4bf004d28a9537516768c1c75, type: 3}
+  titleFont: {fileID: 12800000, guid: db8d8dc6103114098a190617a8111df9, type: 3}
+  bodyFont: {fileID: 12800000, guid: 45051d5d816ef4b8d84119f09ef942fb, type: 3}
   steps:
   - Target: {fileID: 8100090050}
-    Title: Di chuyển
-    Description: Kéo cần để di chuyển nhân vật.
+    Title: Move
+    Description: Drag the joystick to move.
   - Target: {fileID: 2028770887}
-    Title: Tấn công
-    Description: Chạm để đánh. Cấp vũ khí 5 mở đòn mạnh khi giữ.
+    Title: Attack
+    Description: Tap to strike. At weapon level 5, hold for a heavy attack.
   - Target: {fileID: 2013330308}
-    Title: Hồi đòn đánh
-    Description: Vòng hồi hiển thị thời gian chờ giữa các đòn.
+    Title: Attack Cooldown
+    Description: The ring shows when you can attack again.
   - Target: {fileID: 2111006947}
-    Title: Đỡ đòn
-    Description: Chạm để giơ khiên và đỡ đòn.
+    Title: Block
+    Description: Tap to raise your guard and block incoming attacks.
   - Target: {fileID: 1205581900}
-    Title: Lướt / Né
-    Description: Đang chạy thì lướt, đứng yên thì né.
+    Title: Dash / Dodge
+    Description: Tap while running to dash or while standing still to dodge.
   - Target: {fileID: 1106118701}
-    Title: Tuyệt kỹ (Ulti)
-    Description: Mở khóa khi vũ khí đang dùng đạt cấp 10.
+    Title: Ultimate
+    Description: Unlocks at level 10 for your equipped weapon.
   - Target: {fileID: 794568372}
-    Title: Đổi vũ khí
-    Description: Chạm để mở danh sách vũ khí.
+    Title: Switch Weapons
+    Description: Tap to open the weapon selector.
   - Target: {fileID: 8100000047}
-    Title: Thẻ bài
-    Description: Mở bộ thẻ và dùng sao để mua thẻ.
+    Title: Marginalia Cards
+    Description: Spend stars to buy cards that enhance your abilities.
   - Target: {fileID: 2129105051}
-    Title: Nâng cấp nhân vật
-    Description: Dùng sao để nâng chỉ số nhân vật.
+    Title: Upgrade Stats
+    Description: Spend stars to improve your stats.
   - Target: {fileID: 1785555824}
-    Title: Bình máu
-    Description: Chạm để hồi máu khi còn bình.
+    Title: Health Potion
+    Description: Tap to use a potion and restore health.
   - Target: {fileID: 249714505}
-    Title: Bình thể lực
-    Description: Chạm để hồi thể lực khi còn bình.
+    Title: Stamina Potion
+    Description: Tap to use a potion and restore stamina.
   - Target: {fileID: 563596276}
-    Title: Cài đặt
-    Description: Tạm dừng, chỉnh âm lượng hoặc về menu.
+    Title: Settings
+    Description: Pause, adjust the volume, or return to the menu.
 --- !u!114 &1168223882
 MonoBehaviour:
   m_ObjectHideFlags: 0

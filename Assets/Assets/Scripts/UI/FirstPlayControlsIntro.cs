@@ -14,7 +14,8 @@ public sealed class FirstPlayControlsIntro : MonoBehaviour
         public string Description;
     }
 
-    [SerializeField] private Font font;
+    [SerializeField] private Font titleFont;
+    [SerializeField] private Font bodyFont;
     [SerializeField] private Step[] steps;
 
     private const float StepDuration = 2f;
@@ -161,8 +162,8 @@ public sealed class FirstPlayControlsIntro : MonoBehaviour
 
         controlTag = AddImage(overlay, "Control Tag", new Color32(22, 19, 31, 249));
         controlTag.anchorMin = controlTag.anchorMax = new Vector2(0.5f, 0.5f);
-        title = AddText("Title", 27, Gold, FontStyle.Bold, new Vector2(12f, -7f), new Vector2(-12f, -42f));
-        description = AddText("Description", 23, Color.white, FontStyle.Normal,
+        title = AddText("Title", titleFont, 29, Gold, new Vector2(12f, -7f), new Vector2(-12f, -42f));
+        description = AddText("Description", bodyFont, 23, Color.white,
             new Vector2(12f, -42f), new Vector2(-12f, -106f));
     }
 
@@ -202,7 +203,7 @@ public sealed class FirstPlayControlsIntro : MonoBehaviour
         return image.rectTransform;
     }
 
-    private Text AddText(string objectName, int size, Color color, FontStyle style, Vector2 start, Vector2 end)
+    private Text AddText(string objectName, Font font, int size, Color color, Vector2 start, Vector2 end)
     {
         Text label = new GameObject(objectName, typeof(Text)).GetComponent<Text>();
         label.rectTransform.SetParent(controlTag, false);
@@ -212,7 +213,6 @@ public sealed class FirstPlayControlsIntro : MonoBehaviour
         label.rectTransform.offsetMax = new Vector2(end.x, start.y);
         label.font = font;
         label.fontSize = size;
-        label.fontStyle = style;
         label.color = color;
         label.alignment = TextAnchor.MiddleCenter;
         label.resizeTextForBestFit = true;
