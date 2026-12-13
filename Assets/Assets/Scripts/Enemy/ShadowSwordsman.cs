@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public sealed class ShadowSwordsman : MonoBehaviour
 {
@@ -77,7 +77,11 @@ public sealed class ShadowSwordsman : MonoBehaviour
         }
 
         foreach (var sprite in shadow.animator.GetComponentsInChildren<SpriteRenderer>(true))
+        {
             sprite.color = Blacken(sprite.color);
+            // Slash phải trống từ đầu, chỉ hiện khi clip chém ghi đè
+            if (sprite.name.StartsWith("Slash", System.StringComparison.OrdinalIgnoreCase)) sprite.sprite = null;
+        }
 
         root.AddComponent<EnemyHP>();
         shadow.boss = boss;

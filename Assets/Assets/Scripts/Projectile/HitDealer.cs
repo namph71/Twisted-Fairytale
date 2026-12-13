@@ -5,7 +5,7 @@ public class HitDealer : MonoBehaviour
 {
     protected GameObject owner;
     [field: SerializeField] public float damage { get; protected set; }
-    protected LayerMask hitMask;
+    [SerializeField] protected LayerMask hitMask;
     public bool RestoresStaminaOnBlock { get; set; }
     private System.Action<PlayerHP> blockCounter;
     private PlayerAttack playerAttack;

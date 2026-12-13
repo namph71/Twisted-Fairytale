@@ -5113,7 +5113,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -1.902, y: -1.908, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7281837}
@@ -5132,6 +5132,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <damage>k__BackingField: 15
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!60 &5252915
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -5283,7 +5286,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -1, y: -0, z: -0, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_LocalScale: {x: 0.125, y: 0.125, z: 0.125}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1520289449}
@@ -10837,7 +10840,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -1.803, y: 1.894, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1903477833}
@@ -10856,6 +10859,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <damage>k__BackingField: 15
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!60 &26915123
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -12179,7 +12185,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -1, y: -0, z: -0, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.125, y: 0.125, z: 1}
+  m_LocalScale: {x: 0.125, y: 0.125, z: 0.125}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 478441731}
@@ -17486,7 +17492,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -1, y: -0, z: -0, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.25, y: 0.25, z: 1}
+  m_LocalScale: {x: 0.125, y: 0.125, z: 0.125}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1747737457}
@@ -28652,7 +28658,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -1, y: -0, z: -0, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_LocalScale: {x: 0.125, y: 0.125, z: 0.125}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 352203110}
@@ -33576,7 +33582,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.162, y: 0.016, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1395107930}
@@ -33595,6 +33601,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <damage>k__BackingField: 15
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!60 &211893785
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -44829,7 +44838,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.894, y: 1.894, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 426336437}
@@ -44848,6 +44857,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <damage>k__BackingField: 15
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!60 &290882449
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -76694,7 +76706,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -1, y: -0, z: -0, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_LocalScale: {x: 0.125, y: 0.125, z: 0.125}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1671586301}
@@ -97432,7 +97444,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -1, y: -0, z: -0, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.25, y: 0.25, z: 1}
+  m_LocalScale: {x: 0.125, y: 0.125, z: 0.125}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 272297388}
@@ -112753,6 +112765,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <damage>k__BackingField: 15
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!60 &545263699
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -113728,6 +113743,7 @@ MonoBehaviour:
   keepRangeMultiplier: 1.3
   lockMemory: 1
   lungeStopDistance: 0.6
+  earthEyePriorityRange: 3
   defaultMaterial: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   outlineMaterial: {fileID: 2100000, guid: 9a9732962f54c4d4f8870a1ef9130b26, type: 2}
 --- !u!114 &613952533
@@ -124895,7 +124911,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -1, y: -0, z: -0, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.25, y: 0.25, z: 1}
+  m_LocalScale: {x: 0.125, y: 0.125, z: 0.125}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2021646668}
@@ -131738,6 +131754,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <damage>k__BackingField: 15
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!1 &783973197
 GameObject:
   m_ObjectHideFlags: 0
@@ -131767,7 +131786,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.001, y: 1.161, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 671406322}
@@ -131786,6 +131805,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <damage>k__BackingField: 15
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!60 &783973200
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -134623,7 +134645,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -1, y: -0, z: -0, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.125, y: 0.125, z: 1}
+  m_LocalScale: {x: 0.125, y: 0.125, z: 0.125}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1867129589}
@@ -140075,6 +140097,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <damage>k__BackingField: 15
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!60 &1017470787
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -145920,7 +145945,7 @@ TilemapRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
-  m_ChunkCullingBounds: {x: 7.91, y: 5.73, z: 0}
+  m_ChunkCullingBounds: {x: 7.9114285, y: 5.733584, z: 0}
   m_MaxChunkCount: 16
   m_MaxFrameAge: 16
   m_SortOrder: 3
@@ -147056,6 +147081,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <damage>k__BackingField: 15
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!1 &1087749886
 GameObject:
   m_ObjectHideFlags: 0
@@ -147333,7 +147361,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.883, y: -1.908, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 210180509}
@@ -147352,6 +147380,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <damage>k__BackingField: 15
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!60 &1092565849
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -180007,7 +180038,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -1, y: -0, z: -0, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.25, y: 0.25, z: 1}
+  m_LocalScale: {x: 0.125, y: 0.125, z: 0.125}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1290323903}
@@ -200946,6 +200977,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <damage>k__BackingField: 15
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!60 &1501179903
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -215924,6 +215958,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <damage>k__BackingField: 15
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!60 &1580733764
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -216187,7 +216224,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -1, y: -0, z: -0, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.125, y: 0.125, z: 1}
+  m_LocalScale: {x: 0.125, y: 0.125, z: 0.125}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2049047875}
@@ -221438,7 +221475,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -1, y: -0, z: -0, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.125, y: 0.125, z: 1}
+  m_LocalScale: {x: 0.125, y: 0.125, z: 0.125}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2035796227}
@@ -293938,7 +293975,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -1, y: -0, z: -0, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_LocalScale: {x: 0.125, y: 0.125, z: 0.125}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 413332206}
@@ -299440,7 +299477,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.035, y: -1.169, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 498708870}
@@ -299459,6 +299496,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <damage>k__BackingField: 15
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!60 &1940136252
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -320560,7 +320600,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -1.177, y: -0.046, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 132430862}
@@ -320579,6 +320619,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <damage>k__BackingField: 15
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!60 &2041874608
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -326282,6 +326325,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <damage>k__BackingField: 15
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!60 &2108492937
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -326716,24 +326762,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &8101000010
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8000000237}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bb6d46db1a0746a9a37de8b4bcc89113, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  start: {fileID: 8300000, guid: d7e5decd443c0417993b23e8add10bcb, type: 3}
-  attack1: {fileID: 8300000, guid: 3d6087d93b15a4de08d476fbcddeea37, type: 3}
-  attack2: {fileID: 8300000, guid: e45055c0bee93499ca4d1cd11c633dad, type: 3}
-  defend: {fileID: 8300000, guid: 51059648d161a480aa9467d0b2740aad, type: 3}
-  taunt: {fileID: 8300000, guid: 3ad05055a96b340fcbd55c6fa485985d, type: 3}
-  funny: {fileID: 8300000, guid: 26df25072bca64293bf048f80759f475, type: 3}
 --- !u!4 &8000000238
 Transform:
   m_ObjectHideFlags: 0
@@ -327963,6 +327991,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hiddenAlpha: 0.5
   shape: {fileID: 0}
+--- !u!114 &8101000010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8000000237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb6d46db1a0746a9a37de8b4bcc89113, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  start: {fileID: 8300000, guid: d7e5decd443c0417993b23e8add10bcb, type: 3}
+  attack1: {fileID: 8300000, guid: 3d6087d93b15a4de08d476fbcddeea37, type: 3}
+  attack2: {fileID: 8300000, guid: e45055c0bee93499ca4d1cd11c633dad, type: 3}
+  defend: {fileID: 8300000, guid: 51059648d161a480aa9467d0b2740aad, type: 3}
+  taunt: {fileID: 8300000, guid: 3ad05055a96b340fcbd55c6fa485985d, type: 3}
+  funny: {fileID: 8300000, guid: 26df25072bca64293bf048f80759f475, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
