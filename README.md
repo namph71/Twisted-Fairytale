@@ -5,7 +5,7 @@
 ---
 
 <p align="center">
-  <img width="800" alt="Twisted Fairytale" src="https://github.com/user-attachments/assets/2160ca0b-a4ed-4f2f-b38a-461aab0c6df2">
+  <img width="1920" height="1080" alt="34" src="https://github.com/user-attachments/assets/094fa6d4-5c9c-40e9-8371-7aa668bc14e8" />
 </p>
 
 <p align="center">
