@@ -36,6 +36,16 @@ public class SaveManager : MonoBehaviour
         }
 
         Load();
+
+        // Preserve the first-play status when New Game replaces the story save.
+#if UNITY_EDITOR
+        if (Map2BossTest.IsRunning) return;
+#endif
+        if (persistToDisk && !PlayerPrefs.HasKey(SaveKeys.ControlsIntroSeen))
+        {
+            PlayerPrefs.SetInt(SaveKeys.ControlsIntroSeen, HasSave() ? 1 : 0);
+            PlayerPrefs.Save();
+        }
     }
 
     // ===== Save / Load =====

@@ -85,6 +85,7 @@ public class GameManager : MonoBehaviour
         SaveManager.Instance?.ResetData();
 #if UNITY_EDITOR
         loadingNewGame = true;
+        Debug.Log($"[Controls Intro] Menu → New Game, cờ trước khi tải scene: {PlayerPrefs.GetInt(SaveKeys.ControlsIntroSeen)}.", this);
 #endif
         yield return LoadingScreen.LoadScene(transform, loadingArtwork, GameSceneName);
     }
@@ -96,6 +97,9 @@ public class GameManager : MonoBehaviour
 
         var data = SaveManager.Instance?.Data;
         bool resumeFinalArena = data != null && data.ReachedFinalArena && data.StoryPhase == (int)StoryPhase.TrueStory;
+#if UNITY_EDITOR
+        Debug.Log($"[Controls Intro] Menu → Continue, cờ trước khi tải scene: {PlayerPrefs.GetInt(SaveKeys.ControlsIntroSeen)}.", this);
+#endif
         StartCoroutine(LoadingScreen.LoadScene(transform, loadingArtwork,
             resumeFinalArena ? StoryManager.FinalArenaScene : GameSceneName));
     }

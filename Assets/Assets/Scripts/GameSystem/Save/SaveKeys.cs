@@ -6,4 +6,5 @@ public static class SaveKeys
     public static string MasterVolume = "MasterVolume";
     public static string MusicVolume = "MusicVolume";
     public static string SfxVolume = "SfxVolume";
+    public const string ControlsIntroSeen = "ControlsIntroSeen";
 }
